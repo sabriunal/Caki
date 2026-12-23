@@ -5,6 +5,14 @@
 A Kirigami toolbox for developers. The name comes from *Çakı*, Turkish for
 pocket knife, and in Turkish the application is called Çakı.
 
+**[sabriunal.github.io/Caki](https://sabriunal.github.io/Caki/)** has more screenshots and
+the installation.
+
+<picture>
+  <source srcset="data/screenshots/dark.png" media="(prefers-color-scheme: dark)">
+  <img src="data/screenshots/light.png" alt="Caki after converting a Flatpak manifest from JSON to YAML">
+</picture>
+
 ## Contributing
 
 Please open a request in the [issue tracker](https://github.com/sabriunal/Caki/issues).

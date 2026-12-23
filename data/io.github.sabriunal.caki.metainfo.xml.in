@@ -37,7 +37,7 @@
     </screenshot>
   </screenshots>
   <launchable type="desktop-id">io.github.sabriunal.caki.desktop</launchable>
-  <url type="homepage">https://github.com/sabriunal/Caki</url>
+  <url type="homepage">https://sabriunal.github.io/Caki/</url>
   <url type="bugtracker">https://github.com/sabriunal/Caki/issues</url>
   <url type="vcs-browser">https://github.com/sabriunal/Caki</url>
   <provides>

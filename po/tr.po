@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 01:55+0300\n"
+"POT-Creation-Date: 2026-12-24 02:11+0300\n"
 "PO-Revision-Date: 2026-12-23 23:00+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Turkish\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: data/io.github.sabriunal.caki.desktop.in:3
-#: data/io.github.sabriunal.caki.metainfo.xml.in:6 src/ui/application.cpp:26
+#: data/io.github.sabriunal.caki.metainfo.xml.in:6 src/ui/application.cpp:25
 #: src/ui/qml/Main.qml:12 src/ui/qml/Main.qml:58
 msgid "Caki"
 msgstr "Çakı"
@@ -387,15 +387,15 @@ msgstr "XML sözdizimi geçerli"
 msgid "XML matches the schema"
 msgstr "XML şemaya uygun"
 
-#: src/ui/application.cpp:26
+#: src/ui/application.cpp:25
 msgid "A pocket knife for developers."
 msgstr "Geliştiriciler için bir cep çakısı."
 
-#: src/ui/application.cpp:32
+#: src/ui/application.cpp:31
 msgid "flatpak-json2yaml, the basis of the JSON → YAML conversion"
 msgstr "flatpak-json2yaml, JSON → YAML dönüşümünün temeli"
 
-#: src/ui/application.cpp:33
+#: src/ui/application.cpp:32
 msgid "js-beautify, which indents JavaScript and CSS"
 msgstr "JavaScript ve CSS girintilerini yapan js-beautify"
 

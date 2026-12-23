@@ -1,8 +1,8 @@
 # Development notes
 
 Notes for everyone who works on Caki, people and coding agents alike. Keep the
-[README](README.md) short: what the application is, where to send requests, credits and
-license. Everything else belongs here. Update this file when a change makes a line untrue.
+[README](README.md) short: what the application is, one screenshot, where to send requests,
+credits and license. Everything else belongs here. Update this file when a change makes a line untrue.
 
 ## What the tools do
 

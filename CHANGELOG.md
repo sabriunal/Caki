@@ -3,6 +3,10 @@
 What changed for the people who use Caki, newest version first. Changes that are not
 released yet are under "Unreleased".
 
+## Unreleased
+
+- The About page and the software center link to the new web page
+
 ## 0.1.0 – 2026-12-24
 
 The first version.

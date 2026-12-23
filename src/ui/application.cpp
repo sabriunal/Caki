@@ -22,11 +22,10 @@ void caki::setupApplication()
 {
     setupTranslations();
 
-    const QString homepage = u"https://github.com/sabriunal/Caki"_s;
     KAboutData about(u"caki"_s, _("Caki"), QStringLiteral(VERSION), _("A pocket knife for developers."), KAboutLicense::GPL_V3, u"© 2026 Sabri Ünal"_s);
     about.setLicense(KAboutLicense::GPL_V3, KAboutLicense::OrLaterVersions);
-    about.setHomepage(homepage);
-    about.setBugAddress((homepage + "/issues"_L1).toUtf8());
+    about.setHomepage(u"https://sabriunal.github.io/Caki/"_s);
+    about.setBugAddress("https://github.com/sabriunal/Caki/issues");
     about.setDesktopFileName(QStringLiteral(APP_ID));
     about.addAuthor(u"Sabri Ünal"_s);
     about.addCredit(u"Christoph Reiter"_s, _("flatpak-json2yaml, the basis of the JSON → YAML conversion"), {}, u"https://github.com/flatpak/flatpak-builder-tools"_s);
