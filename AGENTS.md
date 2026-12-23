@@ -1,0 +1,286 @@
+# Development notes
+
+Notes for everyone who works on Caki, people and coding agents alike. Keep the
+[README](README.md) short: what the application is, where to send requests, credits and
+license. Everything else belongs here. Update this file when a change makes a line untrue.
+
+## What the tools do
+
+| Tool | What it does |
+| --- | --- |
+| JSON ↔ YAML | Both directions on one page; also reads Flatpak manifests with comments |
+| Format XML | Indents or minifies; leaves mixed content and `xml:space` alone |
+| Validate XML | Syntax and, optionally, XSD, RELAX NG (`.rng`) or DTD |
+| Format JSON | Indents, minifies, sorts; keeps the spelling of numbers such as `1.10` |
+| Validate JSON | Syntax and duplicate keys |
+| Beautify JavaScript, CSS | Indents, then checks that the code itself did not change |
+| Minify JavaScript, CSS | Removes comments and whitespace; does not rename anything |
+
+Undo brings the text from before a tool back. Comments are lost when converting.
+
+## Decisions to keep
+
+- C++ and Qt 6. The application was in Python first and was rewritten to make the Flatpak
+  smaller, so do not add anything that has to be bundled if the KDE runtime has it. Never
+  use PySide. The interface is QML with **Kirigami** and Kirigami Addons, and follows the
+  current KDE design.
+- The source language is English; every visible string is translatable. The name is
+  "Caki" in English and "Çakı" in Turkish. Do not go back to the former name, "chaki".
+- Every tool has a **single editor** whose text is changed in place. There is no
+  input/output split view.
+- The sidebar order is fixed and does not depend on the language; JSON ↔ YAML is first.
+- The default indent is 4 spaces.
+- The buttons above the editor are on the left and have text beside their icons by default.
+  That and the color theme are in the settings, not in the sidebar. Themes are chosen from
+  cards with a preview, not from a drop-down list.
+- JSON → YAML puts a blank line before each module of a Flatpak manifest.
+- Meson builds the application.
+
+## Changelog
+
+Add every change that users notice to `CHANGELOG.md`, under a heading `## Unreleased` at the
+top, together with the change itself. Leave out changes that only matter to the code.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `src/core/` | Tool contract and the format code. Uses Qt Core and Qt Qml, no interface |
+| `src/tools/` | The tools; `tools.cpp` has the list of them |
+| `src/js-beautify/` | js-beautify 2.0.3, unchanged; see "Formats" below |
+| `src/ui/backend.cpp` | `Backend`, the context object of QML |
+| `src/ui/toolcontroller.cpp` | `ToolController`, one for each tool: text, options, files, running |
+| `src/ui/theme.cpp` | Color themes; makes a KDE color scheme for each syntax theme such as Dracula |
+| `src/ui/decorations.cpp` | Line numbers and line marks of the editor |
+| `src/ui/application.cpp` | Style, icon theme and QML engine; shared by `main.cpp` and the tests |
+| `src/ui/qml/` | `Main` (window, sidebar), `ToolPage`, `ToolView`, `OptionsBar`, `CodeEditor`, `SettingsPage`, `ThemeCard` |
+| `src/caki.qrc` | QML and js-beautify, which are compiled into the program |
+| `data/` | Desktop file, metainfo and icons |
+| `po/` | Translations, including those of the desktop file and metainfo |
+| `data/flatpak/` | Templates of the web page, `.flatpakref` and `.flatpakrepo` |
+| `tools/` | Release script and the script for the screenshots |
+| `tests/` | `coretest`, `webtest`, `potest` need no interface; `uitest` drives the real QML |
+
+The version is only in `meson.build`.
+
+## Building
+
+The SDK of the Flatpak has everything that is needed:
+
+```sh
+flatpak run --filesystem="$PWD" --share=network --command=bash --devel org.kde.Sdk//6.11
+meson setup build -Dui_tests=true
+meson compile -C build
+```
+
+The application is distributed as a Flatpak. To build and install that:
+
+```sh
+flatpak-builder --user --install --force-clean --install-deps-from=flathub build-dir io.github.sabriunal.caki.yml
+flatpak run io.github.sabriunal.caki
+```
+
+Without the SDK, the development files of Qt 6 (Base, Declarative), KConfig,
+KCoreAddons, KColorScheme, libxml2 and libyaml are needed to build, and Kirigami, Kirigami
+Addons, KSyntaxHighlighting and qqc2-desktop-style to run.
+
+## Adding a tool
+
+1. Write a class derived from `Tool` in `src/tools/`. For a new file, add its function to
+   `tools.h` and `tools.cpp`, and the file to `src/meson.build`.
+2. Add new files with translatable strings to `po/POTFILES`, which is sorted by name.
+3. Add its id to `toolsAndTheirOrder` in `tests/coretest.cpp`, and tests for it.
+4. Run `po/update.sh` and translate the new strings.
+
+The sidebar, option controls, background execution and error display need no change.
+
+```cpp
+class Base64Decode : public Tool
+{
+public:
+    Base64Decode()
+    {
+        id = u"base64-decode"_s;
+        name = _("Decode Base64");
+        category = categories::encoding();
+        description = _("Decodes Base64 text.");
+        action = _("Decode");
+        converts = true;
+        options = {Option::boolean(u"urlsafe"_s, _("URL safe"))};
+    }
+
+    Result run(const QString &text, const QVariantMap &options) const override
+    {
+        QByteArray::Base64Options flags = QByteArray::AbortOnBase64DecodingErrors;
+        flags.setFlag(QByteArray::Base64UrlEncoding, options[u"urlsafe"_s].toBool());
+        const auto decoded = QByteArray::fromBase64Encoding(text.trimmed().toLatin1(), flags);
+        if (!decoded) {
+            throw ToolError(_("This is not Base64"));
+        }
+        return {QString::fromUtf8(*decoded), {}};
+    }
+};
+```
+
+- Option types: `boolean`, `choice`, `format`, `file`
+- `action` is the label of the button that replaces the text with the output
+- Set `converts = true` if the output is in another format than the input
+- Tools that only validate set `hasOutput = false`
+- For errors with a known position, use `ToolError(message, line, column)` or
+  `ToolError(message, text, offset)`
+- `icon` is a Breeze icon name.
+- Categories and their order are in `core/categories.h`.
+- If the formats depend on the options, override `languages()`, `suffix()`,
+  `hiddenOptions()` and `optionsForFile()`, as `converttools.cpp` does.
+- `run()` is called in a background thread, so it must not touch the interface.
+- An unexpected exception is shown as an error message; it does not end the application.
+
+## How tools run
+
+- `ToolController` waits 250 ms after typing, then runs the tool in one background thread.
+  Each change raises a revision number, and results of older revisions are dropped.
+- While typing, only errors are shown. The text changes on request: the action button,
+  Ctrl+Enter, opening a file, pasting with the button, or changing an option.
+- Text is read with `toRawText()`, because `toPlainText()` turns no-break spaces into
+  plain ones. Text is replaced through a `QTextCursor`, so that it can be undone.
+- `m_applied` is the text the tool produced last and `m_original` the one before it. They
+  tell output from input, also after undo and redo.
+- `Backend::shutdown()` stops the controllers and waits for the thread, so that closing the
+  window right after typing is safe.
+
+## Pitfalls
+
+**Syntax highlighting**
+
+- Changing the definition or theme of text that is already there takes quadratic time:
+  2 s for 4,000 lines and more than 25 s for 8,000. It is fast while the document reports
+  a change, so `CodeEditor` does it between `beginChange()` and `endChange()`. For a new
+  theme the text is replaced with itself, which leaves an undo step.
+- `SyntaxHighlighter` crashes if its `textEdit` becomes null. Point it to the spare
+  `TextEdit` instead.
+- Highlighting is off above 500,000 characters, 20,000 lines or 10,000 characters in a
+  line (`isHeavy`). It has to go off *before* such text arrives, which is why the
+  keyboard shortcuts for paste, undo and redo are intercepted.
+- Undo and paste from the context menu are not intercepted, so huge text can still block
+  the interface for a moment there.
+
+**Formats**
+
+- `core/json.cpp` is our own reader, because `QJsonDocument` loses the spelling of numbers,
+  the order of the keys and duplicate keys.
+- libyaml only splits YAML into events. `yamlreader.cpp` gives them their types after the
+  1.2 core schema: `on`, `yes` and dates are strings. `yamlwriter.cpp` follows PyYAML, so
+  that the output is the same as that of flatpak-json2yaml.
+- The CSS and JavaScript minifiers are our own. rjsmin and rcssmin were tried and
+  silently changed the meaning of some code. When in doubt, keep the space or line break.
+- The beautifiers run js-beautify in a `QJSEngine`, and then compare the tokens before
+  and after. If they differ, the tool reports an error instead of returning broken code.
+- `RegExp.prototype.source` of Qt 6.11 escapes a slash that is escaped already. With that,
+  js-beautify loops forever at the first block comment; `beautifier.cpp` repairs it.
+- To update js-beautify, replace the files with `js/lib/beautify.js` and
+  `js/lib/beautify-css.js` of its npm package.
+- libxml2 must not load anything from outside of the document, except the schema that the
+  user has picked.
+
+**Interface**
+
+- `org.kde.desktop` draws with QStyle, so the application needs `QApplication`;
+  `QGuiApplication` is not enough.
+- `QStyleHints.setColorScheme()` has no effect with the KDE platform theme.
+  `theme.cpp` does what `KColorSchemeManager` does: a property with the path of the color
+  scheme, and a palette.
+- To add a color theme, add it to the list in `theme.cpp`. `name` must be a theme of
+  KSyntaxHighlighting; the scheme for the interface is derived and written to the cache.
+- Give `pushDialogLayer()` a finished page. With a component Kirigami creates the page
+  outside of any window and prints warnings.
+- The QML engine must be deleted before the `Backend` it is bound to; see `main()`.
+- `StartupWMClass` is `caki`, the class of the window on X11. Wayland uses the application id.
+- In a delegate `currentIndex` means that of the view, hence `contextIndex` in `Main.qml`.
+
+**Messages in the terminal that are harmless**
+
+- `kf.solid.backends.udisks2: Failed to fetch all devices`: the sandbox hides the disks.
+  `setupStyle()` filters it out. Do not give the application access to UDisks2 for this.
+- `QObject::installEventFilter(): Cannot filter events for objects in a different thread`
+  with an empty `""` line, once, when the About page opens.
+
+## Testing
+
+```sh
+meson test -C build
+```
+
+`uitest` and `screenshots` are only built with `-Dui_tests=true`. They need a system, or
+SDK, that has Kirigami. Building the Flatpak runs the other tests.
+
+- Tests run in English; `tests/meson.build` sees to that.
+- `uitest` fails on any warning that our QML files cause. `build/tests/uitest NAME` runs one
+  of its functions; set `QT_QPA_PLATFORM=offscreen` and `QT_QUICK_BACKEND=software`.
+- The desktop file and the metainfo are checked as well.
+- Drag and drop and the look on a real screen can only be checked by hand.
+
+## Flatpak
+
+- Runtime `org.kde.Platform` 6.11, which has every library that Caki uses. Nothing is bundled.
+- Files are opened through portals, so the application has no access to the file system.
+
+## Releases
+
+The source is at <https://github.com/sabriunal/Caki>, the Flatpak repository and its page at
+<https://sabriunal.github.io/Caki/>. The path is case-sensitive.
+
+Users install it from there, and get updates with `flatpak update`:
+
+```sh
+flatpak install --user https://sabriunal.github.io/Caki/io.github.sabriunal.caki.flatpakref
+```
+
+A release on GitHub also has the application as a single file.
+
+1. Change `version` in `meson.build`, give "Unreleased" in `CHANGELOG.md` the version and
+   date, and add a `<release>` with the main points to the metainfo.
+2. If the interface changed, run `tools/screenshots.sh build` on the host, with a `build`
+   that has the UI tests. It uses a hidden KWin and the installed Flatpak, and writes the
+   three pictures in `data/screenshots/`: light, dark and a collage of other themes, and the
+   same in Turkish in `tr/` for the web page. They show the desktop
+   layout only. The metainfo names them at the web page, so they are only found once a
+   release is published.
+3. Publish a release on GitHub with the text from `CHANGELOG.md`. Its tag is the version
+   alone, such as `0.1.0`.
+
+`.github/workflows/release.yml` then runs `tools/flatpak-release.sh`, which builds and signs
+the repository and makes the page. It needs GitHub Pages set to "GitHub Actions" and the
+armoured private key in the secret `FLATPAK_GPG_PRIVATE_KEY`. Never commit the key. The
+environment `github-pages` has to allow tags, because a release runs on its tag. The
+script works in `_release/`, and can be tried with a `file://` URL and a temporary key.
+
+### The web page
+
+`data/flatpak/index.html.in` is the whole page, without anything from other servers. Every
+text is there twice, in elements with `lang="en"` and `lang="tr"`; `?lang=tr` in the address
+picks a language. It does not count or list the tools, because more will come,
+and does not present Caki as an application for text only, because it will not stay one.
+
+## Translating
+
+- `po/POTFILES` lists the files with translatable strings, for Damned Lies and similar
+  tools. `tests/potest.cpp` tells if one is missing.
+- After changing strings run `po/update.sh`, or `meson compile -C build caki-update-po`.
+- xgettext does not know QML and reads it as C; its warning about that is harmless.
+  C++ uses `_()` and `ngettext()`, QML uses `i18n()`. Placeholders are written `{name}`.
+- The desktop file and metainfo get their translations from `po/` too. Do not write
+  `Name[tr]` or `xml:lang` into the `.in` files.
+
+To start a new language, for example German:
+
+```sh
+po/update.sh
+msginit -i po/caki.pot -o po/de.po -l de
+echo de >> po/LINGUAS
+```
+
+## Licenses
+
+The application is GPL-3.0-or-later. These notices are in `LICENSES/`, are installed and
+must stay: flatpak-json2yaml (the JSON → YAML conversion), PyYAML (`yamlwriter.cpp`) and
+js-beautify, all MIT.

@@ -1,0 +1,58 @@
+import QtQuick
+import QtQuick.Controls as QQC2
+import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
+
+Kirigami.Page {
+    id: page
+
+    readonly property var tool: tools[currentIndex]
+    readonly property var view: stack.children[currentIndex]?.item ?? null
+
+    objectName: "toolPage"
+    title: tool.name
+    padding: 0
+
+    onToolChanged: errorMessage.visible = false
+
+    Connections {
+        target: page.tool
+        function onFileError(message: string): void {
+            errorMessage.text = message;
+            errorMessage.visible = message.length > 0;
+        }
+    }
+
+    header: Kirigami.InlineMessage {
+        id: errorMessage
+        objectName: "errorMessage"
+        position: Kirigami.InlineMessage.Position.Header
+        type: Kirigami.MessageType.Error
+        showCloseButton: true
+    }
+
+    // Every tool keeps its own input; views are created on first use.
+    StackLayout {
+        id: stack
+
+        anchors.fill: parent
+        currentIndex: page.tool ? tools.indexOf(page.tool) : 0
+
+        Repeater {
+            model: tools
+
+            Loader {
+                required property var modelData
+                required property int index
+                readonly property bool current: index === stack.currentIndex
+
+                active: false
+                onCurrentChanged: active = active || current
+                Component.onCompleted: active = active || current
+                sourceComponent: ToolView {
+                    tool: modelData
+                }
+            }
+        }
+    }
+}

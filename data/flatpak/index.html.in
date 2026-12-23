@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffd5d2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#4a151b" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Caki formats, validates, converts and minifies JSON, YAML, XML, JavaScript and CSS on the Linux desktop.">
+<meta property="og:title" content="Caki">
+<meta property="og:description" content="A pocket knife for developers">
+<meta property="og:image" content="@URL@/images/light.png">
+<title>Caki</title>
+<link rel="canonical" href="@URL@/">
+<link rel="icon" href="images/icon.svg">
+<script>
+  // ?lang=tr in the address, the language chosen here before, or that of the browser.
+  // Without scripts the page is in English.
+  let language = navigator.language.startsWith("tr") ? "tr" : "en";
+  try { language = localStorage.getItem("caki-language") ?? language; } catch { /* private window */ }
+  language = new URLSearchParams(location.search).get("lang") ?? language;
+  if (language !== "tr") language = "en";
+  document.documentElement.lang = language;
+</script>
+<style>
+  /* The neutral colors are those of Breeze; the band has the color of the metainfo. */
+  :root {
+    --band: #ffd5d2; --band-ink: #3a0d12; --page: #fff; --panel: #eff0f1; --view: #fff;
+    --line: #cfd3d6; --ink: #232629; --muted: #596269; --red: #b81b27; --on-red: #fff;
+    --mono: "Noto Sans Mono", "Hack", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --band: #4a151b; --band-ink: #ffe9e7; --page: #202326; --panel: #292c30; --view: #141618;
+      --line: #43494e; --ink: #fcfcfc; --muted: #a9b2b8; --red: #ff8a8c; --on-red: #2c0a0d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html[lang="en"] [lang="tr"], html[lang="tr"] [lang="en"], [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.6 "Noto Sans", system-ui, sans-serif; }
+  .wrap { max-width: 71rem; margin: 0 auto; padding: 0 1.5rem; }
+  a { color: var(--red); text-underline-offset: 0.2em; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; border-radius: 4px; }
+  img { display: block; max-width: 100%; height: auto; }
+
+  .band { background: var(--band); color: var(--band-ink); padding-bottom: 17rem; }
+  .band a:not(.button), .band button { color: inherit; }
+  nav.wrap { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; justify-content: flex-end; align-items: center; padding-top: 1rem; padding-bottom: 1rem; }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  nav button { background: none; border: 1px solid currentColor; border-radius: 5px; padding: 0.2rem 0.8rem; }
+  .intro { text-align: center; padding-top: 1.5rem; }
+  .intro img { width: 9.5rem; margin: 0 auto 0.5rem; }
+  h1 { font-size: clamp(3rem, 7vw, 4.25rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
+  .lead { font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.45; max-width: 36rem; margin: 0.75rem auto 1.75rem; text-wrap: balance; }
+  .lead strong { display: block; font-size: 1.15em; margin-bottom: 0.35rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+  .button { display: inline-block; border: 1px solid var(--red); border-radius: 6px; padding: 0.65rem 1.6rem; font-weight: 600; text-decoration: none; background: var(--red); color: var(--on-red); }
+  .button.second { background: transparent; border-color: currentColor; color: var(--band-ink); }
+  .button:hover { filter: brightness(1.12); }
+  .facts { font-size: 0.95rem; margin: 1.1rem 0 0; }
+  .window { margin: -16rem 0 -2rem; }
+  .window img { margin: 0 auto; }
+
+  section { padding: 4rem 0 0; }
+  h2 { font-size: clamp(1.7rem, 3.5vw, 2.2rem); line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 0.75rem; text-wrap: balance; }
+  section > p { max-width: 42rem; margin: 0 0 1.75rem; color: var(--muted); }
+
+  code { font-family: var(--mono); }
+  .install { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem 3rem; }
+  .install p { margin: 0 0 1rem; }
+  .command { display: flex; align-items: center; gap: 0.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.7rem 0.7rem 0.7rem 1rem; margin: 0.35rem 0 1.5rem; }
+  .command code { flex: 1; min-width: 0; font-size: 0.85rem; overflow-wrap: anywhere; }
+  .command button { flex: none; background: var(--view); border: 1px solid var(--line); border-radius: 5px; padding: 0.25rem 0.8rem; font-size: 0.875rem; }
+  footer { margin-top: 5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between; padding-top: 1.5rem; padding-bottom: 2rem; }
+
+  @media (max-width: 50rem) {
+    nav { justify-content: center; }
+    .band { padding-bottom: 9rem; }
+    .window { margin-top: -8rem; margin-bottom: 0; }
+    .window picture { margin: 0 -1.5rem; display: block; }
+    html[lang="en"] .window [lang="tr"], html[lang="tr"] .window [lang="en"] { display: none; }
+    .install { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<header class="band">
+  <nav class="wrap">
+    <a href="#themes"><span lang="en">Themes</span><span lang="tr">Temalar</span></a>
+    <a href="#install"><span lang="en">Install</span><span lang="tr">Kurulum</span></a>
+    <a href="https://github.com/sabriunal/Caki">GitHub</a>
+    <button id="language" type="button" hidden></button>
+  </nav>
+  <div class="intro wrap">
+    <img src="images/icon.svg" width="152" height="152" alt="">
+    <h1><span lang="en">Caki</span><span lang="tr">Çakı</span></h1>
+    <p class="lead" lang="en"><strong>A pocket knife for developers</strong> Formats, validates, converts and minifies JSON, YAML, XML, JavaScript and CSS.</p><p class="lead" lang="tr"><strong>Geliştiriciler için bir cep çakısı</strong> JSON, YAML, XML, JavaScript ve CSS metinlerini biçimlendirir, doğrular, dönüştürür ve küçültür.</p>
+    <div class="actions">
+      <a class="button" href="io.github.sabriunal.caki.flatpakref"><span lang="en">Install</span><span lang="tr">Kur</span></a>
+      <a class="button second" href="https://github.com/sabriunal/Caki"><span lang="en">Source code</span><span lang="tr">Kaynak kod</span></a>
+    </div>
+    <p class="facts"><span lang="en">Version</span><span lang="tr">Sürüm</span> <a href="https://github.com/sabriunal/Caki/releases/tag/@VERSION@">@VERSION@</a> · <span lang="en">Linux, as a Flatpak</span><span lang="tr">Linux için, Flatpak olarak</span> · <span lang="en">Free software</span><span lang="tr">Özgür yazılım</span></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="window">
+      <picture lang="en">
+        <source srcset="images/dark.png" media="(prefers-color-scheme: dark)">
+        <img src="images/light.png" width="1090" height="798" alt="Caki after converting a Flatpak manifest from JSON to YAML">
+      </picture>
+      <picture lang="tr">
+        <source srcset="images/tr/dark.png" media="(prefers-color-scheme: dark)">
+        <img src="images/tr/light.png" width="1090" height="798" alt="Bir Flatpak manifestosunu JSON’dan YAML’ye dönüştürdükten sonra Çakı">
+      </picture>
+  </div>
+
+  <section id="themes">
+    <h2 lang="en">In the colors you code in</h2><h2 lang="tr">Kod yazdığın renklerde</h2>
+    <p lang="en">Dracula, Nord, Solarized, gruvbox, Catppuccin, Tokyo Night and more: 17 themes color the whole window, not only the text. Or let Caki follow your desktop.</p><p lang="tr">Dracula, Nord, Solarized, gruvbox, Catppuccin, Tokyo Night ve daha fazlası: 17 tema yalnızca metni değil, bütün pencereyi renklendirir. İstersen Çakı masaüstünün renklerine uyar.</p>
+      <picture lang="en">
+        <img src="images/themes.png" width="2000" height="1061" alt="Caki in six color themes" loading="lazy">
+      </picture>
+      <picture lang="tr">
+        <img src="images/tr/themes.png" width="2000" height="1061" alt="Altı ayrı renk temasıyla Çakı" loading="lazy">
+      </picture>
+  </section>
+
+  <section id="install">
+    <h2 lang="en">Install</h2><h2 lang="tr">Kurulum</h2>
+    <div class="install">
+      <div>
+        <p lang="en">The Install button opens Caki in your software center. If that does not work, use the command. Your system needs <a href="https://flatpak.org/setup/">Flatpak</a>.</p><p lang="tr">Kur düğmesi Çakı’yı yazılım merkezinde açar. Açılmazsa komutu kullan. Sisteminde <a href="https://flatpak.org/setup/">Flatpak</a> kurulu olmalı.</p>
+        <p><a class="button" href="io.github.sabriunal.caki.flatpakref"><span lang="en">Install</span><span lang="tr">Kur</span></a></p>
+      </div>
+      <div>
+        <span lang="en">Install with a command</span><span lang="tr">Komutla kur</span>
+        <div class="command"><code>flatpak install --user @URL@/io.github.sabriunal.caki.flatpakref</code><button type="button" hidden></button></div>
+        <span lang="en">Get new versions</span><span lang="tr">Yeni sürümleri al</span>
+        <div class="command"><code>flatpak update</code><button type="button" hidden></button></div>
+        <p lang="en">Caki comes from a signed repository, and the KDE runtime it needs from Flathub. A <a href="https://github.com/sabriunal/Caki/releases">single file</a> for offline installation is there too.</p><p lang="tr">Çakı imzalı bir depodan, gereken KDE çalışma ortamı Flathub’dan gelir. Elden kurulum için <a href="https://github.com/sabriunal/Caki/releases">tek dosyalık</a> sürümü de var.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 lang="en">Missing a tool?</h2><h2 lang="tr">Eksik bir araç mı var?</h2>
+    <p lang="en">Requests and errors are welcome in the <a href="https://github.com/sabriunal/Caki/issues">issue tracker</a>.</p><p lang="tr">İsteklerini ve bulduğun hataları <a href="https://github.com/sabriunal/Caki/issues">hata takip listesine</a> yazabilirsin.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sabri Ünal · GPL-3.0-or-later</span>
+    <span lang="en">Written with <a href="https://claude.com/claude-code">Claude Code</a>, with Qt and KDE Frameworks</span><span lang="tr"><a href="https://claude.com/claude-code">Claude Code</a> ile, Qt ve KDE Frameworks kullanılarak yazıldı</span>
+  </div>
+</footer>
+
+<script>
+  const TEXTS = {
+    en: { title: "Caki", switch: "Türkçe", copy: "Copy", copied: "Copied", select: "Select it" },
+    tr: { title: "Çakı", switch: "English", copy: "Kopyala", copied: "Kopyalandı", select: "Elle seç" },
+  };
+  const switcher = document.getElementById("language");
+  const copyButtons = document.querySelectorAll(".command button");
+
+  function show() {
+    const texts = TEXTS[language];
+    document.documentElement.lang = language;
+    document.title = texts.title;
+    switcher.textContent = texts.switch;
+    switcher.lang = "";
+    for (const button of copyButtons) button.textContent = texts.copy;
+  }
+  switcher.addEventListener("click", () => {
+    language = language === "tr" ? "en" : "tr";
+    try { localStorage.setItem("caki-language", language); } catch { /* private window */ }
+    // Otherwise the address would bring the other language back.
+    if (location.search) history.replaceState(null, "", location.pathname + location.hash);
+    show();
+  });
+
+  for (const button of copyButtons) {
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.previousElementSibling.textContent);
+        button.textContent = TEXTS[language].copied;
+      } catch {
+        button.textContent = TEXTS[language].select;
+      }
+      setTimeout(show, 1800);
+    });
+    button.hidden = false;
+  }
+  switcher.hidden = false;
+  show();
+</script>
+</body>
+</html>

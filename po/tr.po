@@ -1,0 +1,540 @@
+# Turkish translation of Çakı.
+msgid ""
+msgstr ""
+"Project-Id-Version: caki\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 01:55+0300\n"
+"PO-Revision-Date: 2026-12-23 23:00+0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/io.github.sabriunal.caki.desktop.in:3
+#: data/io.github.sabriunal.caki.metainfo.xml.in:6 src/ui/application.cpp:26
+#: src/ui/qml/Main.qml:12 src/ui/qml/Main.qml:58
+msgid "Caki"
+msgstr "Çakı"
+
+#: data/io.github.sabriunal.caki.desktop.in:4
+msgid "Developer Toolbox"
+msgstr "Geliştirici Alet Çantası"
+
+#: data/io.github.sabriunal.caki.desktop.in:5
+msgid "Format, validate and convert JSON, YAML, XML, JavaScript and CSS"
+msgstr "JSON, YAML, XML, JavaScript ve CSS araçları"
+
+#: data/io.github.sabriunal.caki.desktop.in:10
+msgid "json;yaml;xml;javascript;css;formatter;minify;beautify;prettify;validator;lint;xsd;converter;flatpak;manifest;"
+msgstr "json;yaml;xml;javascript;css;biçimlendir;küçült;güzelleştir;düzenle;doğrula;denetle;xsd;dönüştür;flatpak;manifesto;"
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:7
+msgid "Format, validate and convert code"
+msgstr "Kodu biçimlendir, doğrula ve dönüştür"
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:12
+msgid ""
+"Caki is a pocket knife for developers: one small application with many tools "
+"for everyday text chores. It works offline, right in the editor, and undo "
+"brings the original text back."
+msgstr ""
+"Çakı, geliştiriciler için bir cep çakısıdır: gündelik metin işleri için çok "
+"araçlı, küçük bir uygulama. İnternet gerektirmez, metni düzenleyicide "
+"yerinde değiştirir; geri alınca özgün metin geri gelir."
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:14
+msgid ""
+"Convert between JSON and YAML, including Flatpak manifests with comments"
+msgstr ""
+"Yorum içeren Flatpak manifestoları dahil, JSON ile YAML arasında dönüştürme"
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:15
+msgid ""
+"Format JSON and XML without altering numbers, key order or mixed content"
+msgstr ""
+"Sayıları, anahtar sırasını ve karışık içeriği bozmadan JSON ve XML "
+"biçimlendirme"
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:16
+msgid "Validate JSON and XML, optionally against XSD, RELAX NG or DTD schemas"
+msgstr ""
+"JSON ve XML doğrulama; XML için isteğe bağlı XSD, RELAX NG veya DTD şemaları"
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:17
+msgid "Beautify and minify JavaScript and CSS"
+msgstr "JavaScript ve CSS güzelleştirme ve küçültme"
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:18
+msgid "Pick a color theme such as Dracula, Nord or Solarized"
+msgstr "Dracula, Nord veya Solarized gibi renk temaları"
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:28
+msgid "A Flatpak manifest converted from JSON to YAML"
+msgstr "JSON’dan YAML’ye dönüştürülmüş bir Flatpak manifestosu"
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:32
+msgid "The same in the dark theme"
+msgstr "Aynı dönüşüm, koyu temada"
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:36
+msgid "Some of the color themes"
+msgstr "Renk temalarından bazıları"
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:57
+msgid "The first version."
+msgstr "İlk sürüm."
+
+#: src/core/brackets.cpp:8
+msgid "Unmatched bracket: {bracket}"
+msgstr "Eşi olmayan ayraç: {bracket}"
+
+#: src/core/categories.h:10
+msgid "Convert"
+msgstr "Dönüştürme"
+
+#: src/core/categories.h:11
+msgid "Formatters"
+msgstr "Biçimlendiriciler"
+
+#: src/core/categories.h:12
+msgid "Validators"
+msgstr "Doğrulayıcılar"
+
+#: src/core/categories.h:13
+msgid "Minifiers"
+msgstr "Küçültücüler"
+
+#: src/core/categories.h:14
+msgid "Beautifiers"
+msgstr "Güzelleştiriciler"
+
+#: src/core/css.cpp:40 src/core/javascript.cpp:127
+msgid "Unterminated comment"
+msgstr "Kapatılmamış yorum"
+
+#: src/core/css.cpp:40 src/core/javascript.cpp:407 src/core/json.cpp:202
+#: src/core/json.cpp:212
+msgid "Unterminated string"
+msgstr "Kapatılmamış dizge"
+
+#: src/core/css.cpp:146 src/core/javascript.cpp:530
+msgid "This code cannot be formatted without changing its meaning"
+msgstr "Bu kod, anlamı değişmeden biçimlendirilemiyor"
+
+#: src/core/javascript.cpp:214
+msgid "Unexpected character"
+msgstr "Beklenmeyen karakter"
+
+#: src/core/javascript.cpp:298 src/core/json.cpp:9
+msgid "The document is nested too deeply."
+msgstr "Belge çok derin iç içe geçmiş."
+
+#: src/core/json.cpp:54
+msgid "Comment removed: {comment}"
+msgstr "Yorum kaldırıldı: {comment}"
+
+#: src/core/json.cpp:86
+msgid "Extra data after the end of the document"
+msgstr "Belge bittikten sonra fazladan veri var"
+
+#: src/core/json.cpp:145
+msgid "{value} is not a valid JSON value"
+msgstr "{value} geçerli bir JSON değeri değil"
+
+#: src/core/json.cpp:170
+msgid "Expected a value"
+msgstr "Bir değer bekleniyordu"
+
+#: src/core/json.cpp:209
+msgid "Unescaped control character in a string"
+msgstr "Dizgede kaçışsız denetim karakteri var"
+
+#: src/core/json.cpp:242
+msgid "Invalid \\uXXXX escape sequence"
+msgstr "Geçersiz \\uXXXX kaçış dizisi"
+
+#: src/core/json.cpp:248
+msgid "Invalid escape sequence"
+msgstr "Geçersiz kaçış dizisi"
+
+#: src/core/json.cpp:264
+msgid "Expected a key in double quotes"
+msgstr "Çift tırnak içinde bir anahtar bekleniyordu"
+
+#: src/core/json.cpp:268
+msgid "Duplicate key in the same object: {key}"
+msgstr "Aynı nesnede yinelenen anahtar: {key}"
+
+#: src/core/json.cpp:273
+msgid "Expected ':'"
+msgstr "':' bekleniyordu"
+
+#: src/core/json.cpp:278
+msgid "Trailing comma at the end of an object"
+msgstr "Nesnenin son öğesinden sonra virgül olamaz"
+
+#: src/core/json.cpp:295
+msgid "Trailing comma at the end of an array"
+msgstr "Dizinin son öğesinden sonra virgül olamaz"
+
+#: src/core/json.cpp:310
+msgid "Expected ','"
+msgstr "',' bekleniyordu"
+
+#: src/core/tool.cpp:44
+msgid "The text contains invalid Unicode characters"
+msgstr "Metin geçersiz Unicode karakterleri içeriyor"
+
+#: src/core/tool.cpp:70 src/tools/converttools.cpp:23
+msgid "2 spaces"
+msgstr "2 boşluk"
+
+#: src/core/tool.cpp:70 src/tools/converttools.cpp:23
+msgid "4 spaces"
+msgstr "4 boşluk"
+
+#: src/core/tool.cpp:70
+msgid "Tab"
+msgstr "Sekme"
+
+#: src/core/tool.cpp:72
+msgid "None (minify)"
+msgstr "Yok (küçült)"
+
+#: src/core/tool.cpp:74 src/tools/converttools.cpp:23
+msgid "Indent"
+msgstr "Girinti"
+
+#: src/core/tool.cpp:127
+msgid "Unexpected error: {error}"
+msgstr "Beklenmeyen hata: {error}"
+
+#: src/core/tool.h:115
+msgid "Format"
+msgstr "Biçimlendir"
+
+#: src/core/xml.cpp:154
+msgid "Invalid schema: {error}"
+msgstr "Şema geçersiz: {error}"
+
+#: src/core/xml.cpp:186
+msgid "Could not read the schema: {error}"
+msgstr "Şema dosyası okunamadı: {error}"
+
+#: src/core/yamlreader.cpp:116
+msgid "Character not allowed in YAML"
+msgstr "YAML'da izin verilmeyen karakter"
+
+#: src/core/yamlreader.cpp:241 src/core/yamlreader.cpp:338
+msgid "The document grows too large when aliases are expanded"
+msgstr "Belge, takma adlar açıldığında çok büyüyor"
+
+#: src/core/yamlreader.cpp:250
+msgid "A self-referencing structure cannot be converted to JSON"
+msgstr "Kendine başvuran yapı JSON'a çevrilemez"
+
+#: src/core/yamlreader.cpp:273
+msgid "YAML tag without a JSON equivalent: {tag}"
+msgstr "JSON karşılığı olmayan YAML etiketi: {tag}"
+
+#: src/core/yamlreader.cpp:280
+msgid "A JSON key cannot be a list or a mapping"
+msgstr "JSON anahtarı liste ya da eşlem olamaz"
+
+#: src/core/yamlreader.cpp:299
+msgid "Duplicate key, last value used: {key}"
+msgstr "Yinelenen anahtar, son değer kullanıldı: {key}"
+
+#: src/core/yamlreader.cpp:406
+msgid "Number without a JSON equivalent: {number}"
+msgstr "JSON karşılığı olmayan sayı: {number}"
+
+#: src/core/yamlreader.cpp:431
+msgid "{count} YAML document was combined into a single JSON array"
+msgid_plural "{count} YAML documents were combined into a single JSON array"
+msgstr[0] "{count} YAML belgesi tek bir JSON dizisinde birleştirildi"
+msgstr[1] "{count} YAML belgesi tek bir JSON dizisinde birleştirildi"
+
+#: src/tools/converttools.cpp:18
+msgid ""
+"Made for Flatpak manifests: accepts JSON comments and keeps the key order."
+msgstr ""
+"Flatpak manifestoları için: JSON yorumlarını kabul eder, anahtar sırasını "
+"korur."
+
+#: src/tools/converttools.cpp:19
+msgid "Convert Text"
+msgstr "Dönüştür"
+
+#: src/tools/converttools.cpp:22
+msgid "Direction"
+msgstr "Yön"
+
+#: src/tools/jsontools.cpp:11
+msgid "Allow comments"
+msgstr "Yorumlara izin ver"
+
+#: src/tools/jsontools.cpp:27
+msgid "Format JSON"
+msgstr "JSON Biçimlendir"
+
+#: src/tools/jsontools.cpp:29
+msgid "Indents or minifies JSON. Number spelling and key order are kept."
+msgstr ""
+"JSON'u girintiler ya da küçültür. Sayıların yazımını ve anahtar sırasını "
+"korur."
+
+#: src/tools/jsontools.cpp:34
+msgid "Sort keys"
+msgstr "Anahtarları sırala"
+
+#: src/tools/jsontools.cpp:35
+msgid "Escape non-ASCII"
+msgstr "ASCII dışını kaçır"
+
+#: src/tools/jsontools.cpp:57
+msgid "Validate JSON"
+msgstr "JSON Doğrula"
+
+#: src/tools/jsontools.cpp:59
+msgid "Checks the JSON syntax and reports duplicate keys."
+msgstr "JSON sözdizimini denetler, yinelenen anahtarları bildirir."
+
+#: src/tools/jsontools.cpp:68
+msgid "JSON syntax is valid"
+msgstr "JSON sözdizimi geçerli"
+
+#: src/tools/webtools.cpp:16
+msgid "Beautify"
+msgstr "Güzelleştir"
+
+#: src/tools/webtools.cpp:28
+msgid "Minify"
+msgstr "Küçült"
+
+#: src/tools/webtools.cpp:39
+msgid "{before} → {after} bytes ({percent}% of the original)"
+msgstr "{before} → {after} bayt (özgün boyutun %{percent} kadarı)"
+
+#: src/tools/webtools.cpp:53
+msgid "Beautify JavaScript"
+msgstr "JavaScript Güzelleştir"
+
+#: src/tools/webtools.cpp:54
+msgid "Indents JavaScript and checks that the code itself did not change."
+msgstr "JavaScript'i girintiler ve kodun değişmediğini denetler."
+
+#: src/tools/webtools.cpp:71
+msgid "Beautify CSS"
+msgstr "CSS Güzelleştir"
+
+#: src/tools/webtools.cpp:72
+msgid "Indents CSS and checks that the styles themselves did not change."
+msgstr "CSS'i girintiler ve biçemlerin değişmediğini denetler."
+
+#: src/tools/webtools.cpp:89
+msgid "Minify JavaScript"
+msgstr "JavaScript Küçült"
+
+#: src/tools/webtools.cpp:90
+msgid ""
+"Removes comments and whitespace. Names are not shortened; /*! comments are "
+"kept."
+msgstr "Yorumları ve boşlukları siler. Adlar kısaltılmaz; /*! yorumları kalır."
+
+#: src/tools/webtools.cpp:107
+msgid "Minify CSS"
+msgstr "CSS Küçült"
+
+#: src/tools/webtools.cpp:108
+msgid "Removes comments and whitespace; /*! comments are kept."
+msgstr "Yorumları ve boşlukları siler; /*! yorumları kalır."
+
+#: src/tools/xmltools.cpp:16
+msgid "Format XML"
+msgstr "XML Biçimlendir"
+
+#: src/tools/xmltools.cpp:18
+msgid "Indents or minifies XML. Whitespace in mixed content is left alone."
+msgstr ""
+"XML'i girintiler ya da küçültür. Karışık içeriğin boşluklarına dokunmaz."
+
+#: src/tools/xmltools.cpp:37
+msgid "Validate XML"
+msgstr "XML Doğrula"
+
+#: src/tools/xmltools.cpp:39
+msgid "Checks the syntax and, optionally, an XSD, RELAX NG or DTD schema."
+msgstr ""
+"Sözdizimini, istenirse XSD, RELAX NG ya da DTD şemasına uygunluğu denetler."
+
+#: src/tools/xmltools.cpp:42
+msgid "Schema"
+msgstr "Şema"
+
+#: src/tools/xmltools.cpp:42
+msgid "XML schemas"
+msgstr "XML şemaları"
+
+#: src/tools/xmltools.cpp:52
+msgid "XML syntax is valid"
+msgstr "XML sözdizimi geçerli"
+
+#: src/tools/xmltools.cpp:52
+msgid "XML matches the schema"
+msgstr "XML şemaya uygun"
+
+#: src/ui/application.cpp:26
+msgid "A pocket knife for developers."
+msgstr "Geliştiriciler için bir cep çakısı."
+
+#: src/ui/application.cpp:32
+msgid "flatpak-json2yaml, the basis of the JSON → YAML conversion"
+msgstr "flatpak-json2yaml, JSON → YAML dönüşümünün temeli"
+
+#: src/ui/application.cpp:33
+msgid "js-beautify, which indents JavaScript and CSS"
+msgstr "JavaScript ve CSS girintilerini yapan js-beautify"
+
+#: src/ui/backend.cpp:78
+msgid "Color Theme"
+msgstr "Renk Teması"
+
+#: src/ui/backend.cpp:80
+msgid "Follow System"
+msgstr "Sistemi İzle"
+
+#: src/ui/backend.cpp:81
+msgid "Light"
+msgstr "Açık"
+
+#: src/ui/backend.cpp:82
+msgid "Dark"
+msgstr "Koyu"
+
+#: src/ui/backend.cpp:84
+msgid "Dark Themes"
+msgstr "Koyu Temalar"
+
+#: src/ui/backend.cpp:85
+msgid "Light Themes"
+msgstr "Açık Temalar"
+
+#: src/ui/qml/Main.qml:74
+msgid "Tools"
+msgstr "Araçlar"
+
+#: src/ui/qml/Main.qml:114 src/ui/qml/SettingsPage.qml:13
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: src/ui/qml/Main.qml:121
+msgid "About Caki"
+msgstr "Çakı Hakkında"
+
+#: src/ui/qml/OptionsBar.qml:108
+msgid "Choose…"
+msgstr "Seç…"
+
+#: src/ui/qml/OptionsBar.qml:117
+msgid "Remove"
+msgstr "Kaldır"
+
+#: src/ui/qml/SettingsPage.qml:16
+msgid "Buttons"
+msgstr "Düğmeler"
+
+#: src/ui/qml/SettingsPage.qml:21
+msgid "Show text beside the icons"
+msgstr "Simgelerin yanında metin göster"
+
+#: src/ui/qml/SettingsPage.qml:22
+msgid "For the buttons above the editor"
+msgstr "Düzenleyicinin üstündeki düğmeler için"
+
+#: src/ui/qml/ToolView.qml:19
+msgid "Save…"
+msgstr "Kaydet…"
+
+#: src/ui/qml/ToolView.qml:30
+msgid "Copy"
+msgstr "Kopyala"
+
+#: src/ui/qml/ToolView.qml:37
+msgid "Copied"
+msgstr "Kopyalandı"
+
+#: src/ui/qml/ToolView.qml:48
+msgid "Change the text here (Ctrl+Enter)"
+msgstr "Metni burada değiştir (Ctrl+Enter)"
+
+#: src/ui/qml/ToolView.qml:54
+msgid "Open…"
+msgstr "Aç…"
+
+#: src/ui/qml/ToolView.qml:62
+msgid "Paste"
+msgstr "Yapıştır"
+
+#: src/ui/qml/ToolView.qml:63
+msgid "Replace the text with the clipboard"
+msgstr "Metni panodakiyle değiştir"
+
+#: src/ui/qml/ToolView.qml:69
+msgid "Clear"
+msgstr "Temizle"
+
+#: src/ui/qml/ToolView.qml:78
+msgid "Open File"
+msgstr "Dosya Aç"
+
+#: src/ui/qml/ToolView.qml:83
+msgid "Save File"
+msgstr "Dosyayı Kaydet"
+
+#: src/ui/qml/ToolView.qml:132
+msgid "Text"
+msgstr "Metin"
+
+#: src/ui/qml/ToolView.qml:134
+msgid "Paste text or drop a file here…"
+msgstr "Metni buraya yapıştır ya da bir dosya bırak…"
+
+#: src/ui/toolcontroller.cpp:46
+msgid "Line {line}, column {column}"
+msgstr "Satır {line}, sütun {column}"
+
+#: src/ui/toolcontroller.cpp:46
+msgid "Line {line}"
+msgstr "Satır {line}"
+
+#: src/ui/toolcontroller.cpp:329
+msgid "… {count} more message"
+msgid_plural "… {count} more messages"
+msgstr[0] "… {count} ileti daha var"
+msgstr[1] "… {count} ileti daha var"
+
+#: src/ui/toolcontroller.cpp:387 src/ui/toolcontroller.cpp:392
+msgid "Could not open the file: {error}"
+msgstr "Dosya açılamadı: {error}"
+
+#: src/ui/toolcontroller.cpp:397
+msgid "Not a text file, or its encoding is unknown:"
+msgstr "Dosya metin değil ya da kodlaması tanınmıyor:"
+
+#: src/ui/toolcontroller.cpp:438
+msgid "output"
+msgstr "çıktı"
+
+#: src/ui/toolcontroller.cpp:456
+msgid ""
+"The text cannot be written in the encoding given in the XML declaration. "
+"Change the declaration to UTF-8."
+msgstr "Metin, XML bildirimindeki kodlamayla yazılamıyor. Bildirimi UTF-8 yap."
+
+#: src/ui/toolcontroller.cpp:463
+msgid "Could not save the file: {error}"
+msgstr "Dosya kaydedilemedi: {error}"

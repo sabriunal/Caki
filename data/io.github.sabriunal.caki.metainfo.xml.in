@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.sabriunal.caki</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Caki</name>
+  <summary>Format, validate and convert code</summary>
+  <developer id="io.github.sabriunal">
+    <name translate="no">Sabri Ünal</name>
+  </developer>
+  <description>
+    <p>Caki is a pocket knife for developers: one small application with many tools for everyday text chores. It works offline, right in the editor, and undo brings the original text back.</p>
+    <ul>
+      <li>Convert between JSON and YAML, including Flatpak manifests with comments</li>
+      <li>Format JSON and XML without altering numbers, key order or mixed content</li>
+      <li>Validate JSON and XML, optionally against XSD, RELAX NG or DTD schemas</li>
+      <li>Beautify and minify JavaScript and CSS</li>
+      <li>Pick a color theme such as Dracula, Nord or Solarized</li>
+    </ul>
+  </description>
+  <branding>
+    <color type="primary" scheme_preference="light">#ffd5d2</color>
+    <color type="primary" scheme_preference="dark">#5a1a20</color>
+  </branding>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://sabriunal.github.io/Caki/images/light.png</image>
+      <caption>A Flatpak manifest converted from JSON to YAML</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://sabriunal.github.io/Caki/images/dark.png</image>
+      <caption>The same in the dark theme</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://sabriunal.github.io/Caki/images/themes.png</image>
+      <caption>Some of the color themes</caption>
+    </screenshot>
+  </screenshots>
+  <launchable type="desktop-id">io.github.sabriunal.caki.desktop</launchable>
+  <url type="homepage">https://github.com/sabriunal/Caki</url>
+  <url type="bugtracker">https://github.com/sabriunal/Caki/issues</url>
+  <url type="vcs-browser">https://github.com/sabriunal/Caki</url>
+  <provides>
+    <binary>caki</binary>
+  </provides>
+  <recommends>
+    <display_length compare="ge">768</display_length>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </recommends>
+  <translation type="gettext">caki</translation>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-24">
+      <url type="details">https://github.com/sabriunal/Caki/releases/tag/0.1.0</url>
+      <description>
+        <p>The first version.</p>
+      </description>
+    </release>
+  </releases>
+</component>

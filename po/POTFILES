@@ -1,0 +1,23 @@
+# Files with translatable strings, sorted by name
+data/io.github.sabriunal.caki.desktop.in
+data/io.github.sabriunal.caki.metainfo.xml.in
+src/core/brackets.cpp
+src/core/categories.h
+src/core/css.cpp
+src/core/javascript.cpp
+src/core/json.cpp
+src/core/tool.cpp
+src/core/tool.h
+src/core/xml.cpp
+src/core/yamlreader.cpp
+src/tools/converttools.cpp
+src/tools/jsontools.cpp
+src/tools/webtools.cpp
+src/tools/xmltools.cpp
+src/ui/application.cpp
+src/ui/backend.cpp
+src/ui/qml/Main.qml
+src/ui/qml/OptionsBar.qml
+src/ui/qml/SettingsPage.qml
+src/ui/qml/ToolView.qml
+src/ui/toolcontroller.cpp

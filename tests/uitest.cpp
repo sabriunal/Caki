@@ -1,0 +1,621 @@
+// Drives the real QML interface.
+
+#include "tools/tools.h"
+#include "ui/application.h"
+#include "ui/theme.h"
+
+#include <QApplication>
+#include <QClipboard>
+#include <QPalette>
+#include <QQuickItem>
+#include <QQuickTextDocument>
+#include <QQuickWindow>
+#include <QStandardPaths>
+#include <QTemporaryDir>
+#include <QTest>
+
+using namespace caki;
+
+namespace {
+
+QStringList messages; // what Qt printed during the test
+
+void collect(QtMsgType, const QMessageLogContext &, const QString &message)
+{
+    messages.append(message);
+}
+
+QList<QQuickItem *> itemsOf(QQuickItem *root)
+{
+    QList<QQuickItem *> found{root};
+    for (qsizetype i = 0; i < found.size(); ++i) {
+        found += found[i]->childItems();
+    }
+    return found;
+}
+
+QQuickItem *find(QQuickItem *root, const QString &name)
+{
+    for (QQuickItem *item : itemsOf(root)) {
+        if (item->objectName() == name) {
+            return item;
+        }
+    }
+    qFatal("There is no %s", qPrintable(name));
+}
+
+class Window
+{
+public:
+    Window()
+        : backend(createTools())
+        , engine(createEngine(backend))
+        , root(engine->rootObjects().isEmpty() ? nullptr : qobject_cast<QQuickWindow *>(engine->rootObjects().first()))
+    {
+    }
+
+    ToolController *select(const QString &id)
+    {
+        for (int i = 0; i < backend.controllers().size(); ++i) {
+            if (backend.controllers()[i]->toolId() == id) {
+                backend.setCurrentIndex(i);
+                QTest::qWait(20);
+                return backend.controllers()[i];
+            }
+        }
+        qFatal("There is no tool %s", qPrintable(id));
+    }
+
+    QQuickItem *page() const { return root->findChild<QQuickItem *>(u"toolPage"_s); }
+
+    /// An item of the view of the current tool
+    QQuickItem *item(const QString &name) const { return find(page()->property("view").value<QQuickItem *>(), name); }
+    QQuickItem *editor() const { return item(u"input"_s); }
+    QQuickItem *area() const { return item(u"inputArea"_s); }
+    bool isHighlighted() const { return editor()->property("highlighted").toBool(); }
+
+    Backend backend;
+    std::unique_ptr<QQmlApplicationEngine> engine;
+    QQuickWindow *root;
+};
+
+void write(const QString &path, const QByteArray &data)
+{
+    QFile file(path);
+    QVERIFY(file.open(QIODevice::WriteOnly));
+    file.write(data);
+}
+
+QByteArray read(const QString &path)
+{
+    QFile file(path);
+    return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
+}
+
+QString severity(const ToolController *controller)
+{
+    const QVariantList found = controller->diagnostics();
+    return found.isEmpty() ? QString() : found.first().toMap()[u"severity"_s].toString();
+}
+
+} // namespace
+
+class UiTest : public QObject
+{
+    Q_OBJECT
+
+    std::unique_ptr<QTemporaryDir> folder;
+    std::unique_ptr<Window> window;
+
+    QString path(const QString &name) const { return folder->filePath(name); }
+
+    struct Dialog {
+        QQuickItem *page = nullptr;
+        QWindow *window = nullptr;
+    };
+
+    /// Opens a dialog from the sidebar.
+    Dialog openDialog(const QString &button, const QString &page)
+    {
+        QMetaObject::invokeMethod(find(window->root->contentItem(), button), "clicked");
+        QTest::qWait(500);
+        Dialog dialog{window->root->findChild<QQuickItem *>(page)};
+        for (QWindow *other : QGuiApplication::topLevelWindows()) {
+            if (other->isVisible() && other != window->root) {
+                dialog.window = other;
+            }
+        }
+        return dialog;
+    }
+
+private Q_SLOTS:
+    void init()
+    {
+        if (qEnvironmentVariable("CAKI_SKIP").split(u',').contains(QString::fromLatin1(QTest::currentTestFunction()))) {
+            QSKIP("Runs in another process");
+        }
+        // Leave the real settings alone.
+        folder = std::make_unique<QTemporaryDir>();
+        QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, folder->filePath(u"settings"_s));
+        messages.clear();
+        qInstallMessageHandler(collect);
+        window = std::make_unique<Window>();
+        QVERIFY2(window->root, qPrintable(messages.join(u'\n')));
+    }
+
+    void cleanup()
+    {
+        window.reset();
+        qInstallMessageHandler(nullptr);
+        const QStringList ours = messages.filter(u"qrc:/qml"_s);
+        QVERIFY2(ours.isEmpty(), qPrintable(ours.join(u'\n')));
+    }
+
+    void everyToolOpens()
+    {
+        for (const ToolController *controller : window->backend.controllers()) {
+            window->select(controller->toolId());
+            QCOMPARE(window->page()->property("title").toString(), controller->name());
+            QVERIFY(window->area()->isVisible());
+        }
+    }
+
+    void typing()
+    {
+        ToolController *controller = window->select(u"json-format"_s);
+        QQuickItem *area = window->area();
+        area->forceActiveFocus();
+        for (const Qt::Key key : {Qt::Key_BracketLeft, Qt::Key_1, Qt::Key_BracketRight}) {
+            QTest::keyClick(window->root, key);
+        }
+        QTRY_VERIFY(controller->isReady());
+        QCOMPARE(controller->text(), u"[1]"_s); // not touched while typing
+        QTest::keyClick(window->root, Qt::Key_Return, Qt::ControlModifier);
+        QTRY_COMPARE(controller->text(), u"[\n    1\n]\n"_s);
+        QCOMPARE(area->property("cursorPosition").toInt(), 0);
+        QMetaObject::invokeMethod(area, "undo");
+        QCOMPARE(controller->text(), u"[1]"_s);
+    }
+
+    void minifyInPlace()
+    {
+        const QString original = u"a { b: \"x\u00a0y\" }"_s;
+        const QString minified = u"a{b:\"x\u00a0y\"}\n"_s;
+        const QString source = path(u"style.css"_s);
+        write(source, original.toUtf8());
+        ToolController *controller = window->select(u"css-minify"_s);
+        controller->load(QUrl::fromLocalFile(source));
+        QTRY_COMPARE(controller->text(), minified);
+        QTest::qWait(400);
+        const QVariantList message = controller->diagnostics();
+        QCOMPARE(severity(controller), u"ok"_s);
+        QVERIFY(controller->isReady() && !controller->canApply());
+        controller->apply(); // must not minify, and measure, a second time
+        QTest::qWait(50);
+        QCOMPARE(controller->diagnostics(), message);
+        controller->copy();
+        QCOMPARE(QGuiApplication::clipboard()->text(), minified);
+        const QUrl target = controller->suggestedFile();
+        QCOMPARE(target.toLocalFile(), path(u"style.min.css"_s));
+        controller->save(target);
+        QCOMPARE(read(target.toLocalFile()), minified.toUtf8());
+        QCOMPARE(read(source), original.toUtf8());
+
+        QMetaObject::invokeMethod(window->area(), "undo");
+        QTRY_VERIFY(controller->isReady() && controller->canApply());
+        QCOMPARE(controller->text(), original);
+        QVERIFY(controller->diagnostics().isEmpty());
+        QCOMPARE(controller->suggestedFile().toLocalFile(), source);
+
+        // The same text loaded again is measured anew.
+        write(source, minified.toUtf8());
+        controller->load(QUrl::fromLocalFile(source));
+        QTRY_VERIFY(!controller->diagnostics().isEmpty());
+        QVERIFY(controller->diagnostics().first().toMap()[u"text"_s].toString().contains("100%"_L1));
+    }
+
+    void beautifyInPlace_data()
+    {
+        QTest::addColumn<QString>("tool");
+        QTest::addColumn<QString>("text");
+        QTest::newRow("JavaScript") << u"js-beautify"_s << u"if(a){b()}"_s;
+        QTest::newRow("CSS") << u"css-beautify"_s << u"a{b:c}"_s;
+    }
+
+    void beautifyInPlace()
+    {
+        QFETCH(QString, tool);
+        QFETCH(QString, text);
+        ToolController *controller = window->select(tool);
+        controller->replaceText(text);
+        QTRY_VERIFY(controller->isReady());
+        QCOMPARE(controller->text(), text);
+        controller->apply();
+        QTRY_VERIFY(controller->text().contains("\n    b"_L1));
+        controller->setOption(u"indent"_s, u"2"_s);
+        QTRY_VERIFY(controller->text().contains("\n  b"_L1));
+        controller->replaceText(u"a { ("_s);
+        controller->apply();
+        QTRY_VERIFY(!controller->diagnostics().isEmpty());
+        QCOMPARE(controller->text(), u"a { ("_s);
+        // An option that was changed meanwhile applies to the text from before.
+        controller->setOption(u"indent"_s, u"4"_s);
+        QMetaObject::invokeMethod(window->area(), "undo");
+        QTRY_VERIFY(controller->canApply() && controller->isReady());
+        controller->apply();
+        QTRY_VERIFY(controller->text().contains("\n    b"_L1));
+    }
+
+    void fileErrorsAreShown()
+    {
+        ToolController *controller = window->select(u"json-format"_s);
+        const QString binary = path(u"x"_s);
+        write(binary, QByteArray("\xff\xfe\x00\xd8\x01", 5));
+        const QQuickItem *message = window->root->findChild<QQuickItem *>(u"errorMessage"_s);
+        for (const QString &file : {path(u"missing"_s), folder->path(), binary}) {
+            controller->load(QUrl::fromLocalFile(file));
+            QVERIFY(message->isVisible());
+            QVERIFY(message->property("text").toString().contains(file));
+        }
+        write(binary, "[]");
+        controller->load(QUrl::fromLocalFile(binary));
+        QVERIFY(message->property("text").toString().isEmpty());
+        QTRY_VERIFY(controller->isReady());
+        controller->save(QUrl::fromLocalFile(folder->path()));
+        QVERIFY(message->property("text").toString().contains(folder->path()));
+    }
+
+    void errorClickMovesCursor()
+    {
+        ToolController *controller = window->select(u"json-validate"_s);
+        controller->replaceText(u"{\n \"a\" 1}"_s);
+        QTRY_VERIFY(!controller->diagnostics().isEmpty());
+        QQuickItem *list = window->item(u"messages"_s);
+        QTRY_COMPARE(list->property("count").toInt(), 1);
+        QQuickItem *delegate = nullptr;
+        QTRY_VERIFY(QMetaObject::invokeMethod(list, "itemAtIndex", Q_RETURN_ARG(QQuickItem *, delegate), Q_ARG(int, 0)) && delegate);
+        QMetaObject::invokeMethod(delegate, "clicked");
+        QCOMPARE(window->area()->property("cursorPosition").toInt(), 7);
+    }
+
+    void optionsRerunAndPersist()
+    {
+        ToolController *controller = window->select(u"json-format"_s);
+        controller->replaceText(u"{\"b\":1,\"a\":2}"_s);
+        QTRY_VERIFY(controller->isReady());
+        controller->setOption(u"indent"_s, u"none"_s);
+        QTRY_COMPARE(controller->text(), u"{\"b\":1,\"a\":2}\n"_s);
+        controller->setOption(u"sort"_s, true);
+        QTRY_COMPARE(controller->text(), u"{\"a\":2,\"b\":1}\n"_s);
+        const Window other;
+        QCOMPARE(other.backend.controllers()[other.backend.currentIndex()]->toolId(), u"json-format"_s);
+        QCOMPARE(other.item(u"option-indent"_s)->property("currentValue").toString(), u"none"_s);
+        QVERIFY(other.item(u"option-sort"_s)->property("checked").toBool());
+    }
+
+    void formatInPlace()
+    {
+        ToolController *controller = window->select(u"json-format"_s);
+        controller->setOption(u"comments"_s, true);
+        const QString source = path(u"a.json"_s);
+        write(source, "{\"a\":1 /* x */}");
+        controller->load(QUrl::fromLocalFile(source));
+        QTRY_COMPARE(controller->text(), u"{\n    \"a\": 1\n}\n"_s);
+        QCOMPARE(severity(controller), u"warning"_s);
+        QCOMPARE(controller->diagnostics().first().toMap()[u"line"_s].toInt(), 0);
+        QTest::qWait(400);
+        QVERIFY(!controller->diagnostics().isEmpty()); // still tells which comment is gone
+        controller->save(controller->suggestedFile());
+        QCOMPARE(read(source), controller->text().toUtf8());
+        // Broken text is reported and left alone.
+        controller->replaceText(u"[1"_s);
+        controller->apply();
+        QTRY_COMPARE(severity(controller), u"error"_s);
+        QCOMPARE(controller->text(), u"[1"_s);
+        QVERIFY(!controller->isReady());
+    }
+
+    void convertInPlace()
+    {
+        ToolController *controller = window->select(u"convert"_s);
+        const auto button = [&](const QString &text) {
+            for (QQuickItem *item : itemsOf(window->item(u"option-input"_s))) {
+                if (item->property("text") == text && item->property("checkable").toBool()) {
+                    return item;
+                }
+            }
+            qFatal("There is no button %s", qPrintable(text));
+        };
+        const auto isChecked = [&](const QString &text) {
+            return button(text)->property("checked").toBool();
+        };
+        const auto language = [&] {
+            return window->editor()->property("language").toString();
+        };
+
+        QString source = path(u"a.json"_s);
+        write(source, "{\"a\": 1} // x");
+        controller->load(QUrl::fromLocalFile(source));
+        QTRY_COMPARE(controller->text(), u"a: 1\n"_s);
+        QTest::qWait(400);
+        QVERIFY(controller->isReady() && !controller->canApply());
+        QCOMPARE(language(), u"yaml"_s);
+        QCOMPARE(severity(controller), u"warning"_s);
+        QCOMPARE(controller->suggestedFile().toLocalFile(), path(u"a.yml"_s));
+        controller->apply(); // nothing left to do
+        QVERIFY(controller->isReady());
+        QCOMPARE(controller->text(), u"a: 1\n"_s);
+
+        // Undo and redo switch between the formats.
+        QMetaObject::invokeMethod(window->area(), "undo");
+        QTRY_VERIFY(language() == "jsonc"_L1 && controller->canApply());
+        QCOMPARE(controller->text(), u"{\"a\": 1} // x"_s);
+        QVERIFY(!controller->isReady());
+        QMetaObject::invokeMethod(window->area(), "redo");
+        QTRY_VERIFY(controller->isReady());
+        QCOMPARE(language(), u"yaml"_s);
+        QVERIFY(!controller->canApply());
+
+        // The converted text can be edited, and converted back.
+        controller->replaceText(u"a: 2\n"_s);
+        QTRY_VERIFY(controller->isReady());
+        QCOMPARE(language(), u"yaml"_s);
+        QVERIFY(controller->diagnostics().isEmpty());
+        QMetaObject::invokeMethod(button(u"YAML → JSON"_s), "click");
+        QTRY_COMPARE(controller->text(), u"{\n    \"a\": 2\n}\n"_s);
+        QVERIFY(isChecked(u"YAML → JSON"_s) && !isChecked(u"JSON → YAML"_s));
+        QCOMPARE(language(), u"json"_s);
+        controller->setOption(u"indent"_s, u"2"_s);
+        QTRY_COMPARE(controller->text(), u"{\n  \"a\": 2\n}\n"_s);
+        QMetaObject::invokeMethod(button(u"JSON → YAML"_s), "click");
+        QTRY_COMPARE(controller->text(), u"a: 2\n"_s);
+
+        // New input over converted text
+        controller->replaceText(u"{\"b\": 3}"_s);
+        QTRY_VERIFY(controller->canApply());
+        controller->apply();
+        QTRY_COMPARE(controller->text(), u"b: 3\n"_s);
+
+        // Broken input is reported and left alone; the extension picks the direction.
+        controller->clear();
+        QTRY_COMPARE(language(), u"jsonc"_s);
+        QVERIFY(!controller->canApply());
+        controller->replaceText(u"{"_s);
+        controller->apply();
+        QTRY_VERIFY(!controller->diagnostics().isEmpty());
+        QCOMPARE(controller->text(), u"{"_s);
+        QVERIFY(!controller->isReady());
+        source = path(u"b.yaml"_s);
+        write(source, "- 1\n");
+        controller->load(QUrl::fromLocalFile(source));
+        QTRY_COMPARE(controller->text(), u"[\n  1\n]\n"_s);
+        QVERIFY(isChecked(u"YAML → JSON"_s));
+    }
+
+    void schemaOption()
+    {
+        write(path(u"s.dtd"_s), "<!ELEMENT a EMPTY>");
+        ToolController *controller = window->select(u"xml-validate"_s);
+        controller->setOption(u"schema"_s, QUrl::fromLocalFile(path(u"s.dtd"_s)));
+        controller->replaceText(u"<b/>"_s);
+        QTRY_COMPARE(severity(controller), u"error"_s);
+        controller->setOption(u"schema"_s, u""_s);
+        QTRY_COMPARE(severity(controller), u"ok"_s);
+    }
+
+    void pasteIsUndoable()
+    {
+        ToolController *controller = window->select(u"css-minify"_s);
+        controller->replaceText(u"a{}"_s);
+        QGuiApplication::clipboard()->setText(u"b{}"_s);
+        controller->paste();
+        QCOMPARE(controller->text(), u"b{}"_s);
+        QMetaObject::invokeMethod(window->area(), "undo");
+        QCOMPARE(controller->text(), u"a{}"_s);
+    }
+
+    void largeInput()
+    {
+        ToolController *controller = window->select(u"json-format"_s);
+        controller->replaceText(u'[' + QStringList(20'000, u"{\"i\":1,\"s\":\"%1\"}"_s.arg(QString(40, u'x'))).join(u',') + u']');
+        controller->apply();
+        QTRY_COMPARE_WITH_TIMEOUT(controller->text().count(u'\n'), 80'002, 20'000);
+        QVERIFY(!window->isHighlighted());
+        controller->replaceText(u"[1]"_s);
+        QTRY_VERIFY(window->isHighlighted());
+
+        controller = window->select(u"css-minify"_s);
+        controller->replaceText(u"a { b: c }\n"_s.repeated(30'000));
+        QTRY_VERIFY_WITH_TIMEOUT(controller->isReady(), 20'000);
+        controller->replaceText(u"a{}"_s);
+        controller->apply();
+        QTRY_COMPARE(controller->text(), u"a{}\n"_s);
+        QTRY_VERIFY(window->isHighlighted());
+    }
+
+    void undoToLargeText()
+    {
+        ToolController *controller = window->select(u"css-beautify"_s);
+        const QString text = u"a{b:c}"_s.repeated(3000); // one long line
+        controller->replaceText(text);
+        controller->apply();
+        QTRY_VERIFY_WITH_TIMEOUT(controller->text().count(u'\n') > 3000 && window->isHighlighted(), 20'000);
+        window->area()->forceActiveFocus();
+        QList<bool> seen;
+        const auto connection = connect(controller->document(), &QTextDocument::contentsChanged, this, [&] {
+            if (controller->text() == text) {
+                seen.append(window->isHighlighted());
+            }
+        });
+        QTest::keyClick(window->root, Qt::Key_Z, Qt::ControlModifier);
+        QCOMPARE(controller->text(), text);
+        QVERIFY(!seen.isEmpty() && !seen.contains(true));
+        QTest::qWait(300);
+        QVERIFY(!window->isHighlighted());
+        disconnect(connection);
+        QTest::keyClick(window->root, Qt::Key_Z, Qt::ControlModifier | Qt::ShiftModifier);
+        QTRY_VERIFY(controller->text() != text && window->isHighlighted());
+
+        // Changing the colors of long text must not take quadratic time.
+        const QString pretty = controller->text();
+        window->area()->setProperty("cursorPosition", 100);
+        window->backend.setColorTheme(u"dark"_s);
+        QTRY_COMPARE(window->editor()->property("theme").toString(), u"Breeze Dark"_s);
+        QVERIFY(window->isHighlighted());
+        QCOMPARE(controller->text(), pretty);
+        QCOMPARE(window->area()->property("cursorPosition").toInt(), 100);
+        window->backend.setColorTheme(u"system"_s);
+    }
+
+    void largePasteWithTheKeyboard()
+    {
+        ToolController *controller = window->select(u"json-format"_s);
+        window->area()->forceActiveFocus();
+        QGuiApplication::clipboard()->setText(u'[' + u"1,\n"_s.repeated(200'000) + u"1]"_s);
+        QTest::keyClick(window->root, Qt::Key_V, Qt::ControlModifier);
+        QTRY_VERIFY_WITH_TIMEOUT(controller->isReady(), 20'000);
+        QVERIFY(!window->isHighlighted());
+    }
+
+    void closeRightAfterTyping()
+    {
+        window->select(u"convert"_s)->replaceText(u"[1]"_s);
+        window->backend.shutdown();
+        QTest::qWait(300);
+        window->select(u"js-beautify"_s)->replaceText(u"a=1;"_s.repeated(20'000));
+        window->select(u"js-beautify"_s)->apply();
+        // cleanup() closes the window while the tool is running.
+    }
+
+    void colorTheme()
+    {
+        Backend &backend = window->backend;
+        QCOMPARE(backend.colorTheme(), u"system"_s);
+        window->select(u"json-format"_s);
+        const auto check = [&](bool dark) {
+            QTest::qWait(200);
+            QCOMPARE(window->editor()->property("dark").toBool(), dark);
+            QCOMPARE(window->area()->property("color").value<QColor>().lightness() > 128, dark);
+            QCOMPARE(window->root->grabWindow().pixelColor(5, window->root->height() / 2).lightness() < 128, dark);
+        };
+        backend.setColorTheme(u"dark"_s);
+        check(true);
+        QCOMPARE(Window().backend.colorTheme(), u"dark"_s);
+        backend.setColorTheme(u"light"_s);
+        check(false);
+        backend.setColorTheme(u"dark"_s);
+        window->select(u"convert"_s); // a page that is created after the switch
+        check(true);
+        backend.setColorTheme(u"system"_s);
+        QVERIFY(!qApp->dynamicPropertyNames().contains("KDE_COLOR_SCHEME_PATH"));
+    }
+
+    void dialogsOpenAndClose_data()
+    {
+        QTest::addColumn<QString>("button");
+        QTest::addColumn<QString>("page");
+        QTest::newRow("about") << u"aboutButton"_s << u"aboutPage"_s;
+        QTest::newRow("settings") << u"settingsButton"_s << u"settingsPage"_s;
+    }
+
+    void dialogsOpenAndClose()
+    {
+        QFETCH(QString, button);
+        QFETCH(QString, page);
+        for (int i = 0; i < 2; ++i) {
+            const Dialog dialog = openDialog(button, page);
+            QVERIFY(dialog.page && dialog.window);
+            dialog.window->close();
+            QTRY_VERIFY(!window->root->findChild<QQuickItem *>(page));
+        }
+        QVERIFY(messages.filter(u"graphics scene"_s).isEmpty());
+        QVERIFY(messages.filter(u"Error"_s).isEmpty());
+    }
+
+    void settings()
+    {
+        Backend &backend = window->backend;
+        window->select(u"json-format"_s)->replaceText(u"[1]"_s);
+        const Dialog dialog = openDialog(u"settingsButton"_s, u"settingsPage"_s);
+        QVERIFY(dialog.page && dialog.window);
+
+        QVERIFY(backend.showActionText());
+        QStringList labels;
+        for (const QQuickItem *item : itemsOf(window->editor())) {
+            if (item->isVisible()) {
+                labels.append(item->property("text").toString().remove(u'&'));
+            }
+        }
+        for (const QString &text : {u"Format"_s, u"Open…"_s, u"Paste"_s, u"Clear"_s, u"Save…"_s, u"Copy"_s}) {
+            QVERIFY2(labels.contains(text), qPrintable(text));
+        }
+        QMetaObject::invokeMethod(find(dialog.page, u"actionTextSetting"_s), "click");
+        QVERIFY(!backend.showActionText());
+
+        const auto cards = [&](bool onlyChecked) {
+            QStringList names;
+            for (const QQuickItem *item : itemsOf(dialog.page)) {
+                if (item->objectName().startsWith("theme-"_L1) && (!onlyChecked || item->property("checked").toBool())) {
+                    names.append(item->objectName());
+                }
+            }
+            return names;
+        };
+        QCOMPARE(cards(false).size(), qsizetype(3 + theme::themes().size()));
+        QCOMPARE(cards(true), QStringList{u"theme-system"_s});
+        QMetaObject::invokeMethod(find(dialog.page, u"theme-dracula"_s), "click");
+        QTRY_COMPARE(window->editor()->property("theme").toString(), u"Dracula"_s);
+        QCOMPARE(cards(true), QStringList{u"theme-dracula"_s});
+        QVERIFY(window->editor()->property("dark").toBool() && window->isHighlighted());
+        {
+            const Window other;
+            QCOMPARE(other.backend.colorTheme(), u"dracula"_s);
+            QVERIFY(!other.backend.showActionText());
+        }
+        backend.setColorTheme(u"system"_s);
+        dialog.window->close();
+    }
+
+    void themesAreReadable()
+    {
+        const auto luminance = [](const QColor &color) {
+            const auto part = [](double c) {
+                return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);
+            };
+            return 0.2126 * part(color.redF()) + 0.7152 * part(color.greenF()) + 0.0722 * part(color.blueF());
+        };
+        const auto contrast = [&](const QColor &a, const QColor &b) {
+            const auto [low, high] = std::minmax({luminance(a), luminance(b)});
+            return (high + 0.05) / (low + 0.05);
+        };
+        const std::pair<QPalette::ColorRole, QPalette::ColorRole> roles[] = {
+            {QPalette::WindowText, QPalette::Window},
+            {QPalette::Text, QPalette::Base},
+            {QPalette::ButtonText, QPalette::Button},
+            {QPalette::HighlightedText, QPalette::Highlight},
+            {QPalette::ToolTipText, QPalette::ToolTipBase},
+        };
+        for (const theme::Theme &theme : theme::themes()) {
+            window->backend.setColorTheme(theme.id);
+            const QPalette palette = QApplication::palette();
+            for (const auto &[text, background] : roles) {
+                QVERIFY2(contrast(palette.color(text), palette.color(background)) >= 3, qPrintable(theme.id));
+            }
+            QCOMPARE(palette.color(QPalette::Base).name(), theme.background);
+        }
+        window->backend.setColorTheme(u"system"_s);
+    }
+};
+
+int main(int argc, char **argv)
+{
+    QStandardPaths::setTestModeEnabled(true);
+    setupStyle();
+    QApplication app(argc, argv);
+    setupApplication();
+    UiTest test;
+    return QTest::qExec(&test, argc, argv);
+}
+
+#include "uitest.moc"

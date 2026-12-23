@@ -1,0 +1,12 @@
+[Flatpak Ref]
+Name=io.github.sabriunal.caki
+Branch=@BRANCH@
+Title=Caki
+Comment=A pocket knife for developers
+Url=@URL@/repo/
+SuggestRemoteName=caki
+Homepage=@URL@/
+Icon=@URL@/images/icon.svg
+IsRuntime=false
+RuntimeRepo=@FLATHUB@
+GPGKey=@GPGKEY@

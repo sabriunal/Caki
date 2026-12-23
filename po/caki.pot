@@ -1,0 +1,532 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the caki package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: caki\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 02:04+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: data/io.github.sabriunal.caki.desktop.in:3
+#: data/io.github.sabriunal.caki.metainfo.xml.in:6 src/ui/application.cpp:26
+#: src/ui/qml/Main.qml:12 src/ui/qml/Main.qml:58
+msgid "Caki"
+msgstr ""
+
+#: data/io.github.sabriunal.caki.desktop.in:4
+msgid "Developer Toolbox"
+msgstr ""
+
+#: data/io.github.sabriunal.caki.desktop.in:5
+msgid "Format, validate and convert JSON, YAML, XML, JavaScript and CSS"
+msgstr ""
+
+#: data/io.github.sabriunal.caki.desktop.in:10
+msgid "json;yaml;xml;javascript;css;formatter;minify;beautify;prettify;validator;lint;xsd;converter;flatpak;manifest;"
+msgstr ""
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:7
+msgid "Format, validate and convert code"
+msgstr ""
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:12
+msgid ""
+"Caki is a pocket knife for developers: one small application with many tools "
+"for everyday text chores. It works offline, right in the editor, and undo "
+"brings the original text back."
+msgstr ""
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:14
+msgid ""
+"Convert between JSON and YAML, including Flatpak manifests with comments"
+msgstr ""
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:15
+msgid ""
+"Format JSON and XML without altering numbers, key order or mixed content"
+msgstr ""
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:16
+msgid "Validate JSON and XML, optionally against XSD, RELAX NG or DTD schemas"
+msgstr ""
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:17
+msgid "Beautify and minify JavaScript and CSS"
+msgstr ""
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:18
+msgid "Pick a color theme such as Dracula, Nord or Solarized"
+msgstr ""
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:28
+msgid "A Flatpak manifest converted from JSON to YAML"
+msgstr ""
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:32
+msgid "The same in the dark theme"
+msgstr ""
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:36
+msgid "Some of the color themes"
+msgstr ""
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:57
+msgid "The first version."
+msgstr ""
+
+#: src/core/brackets.cpp:8
+msgid "Unmatched bracket: {bracket}"
+msgstr ""
+
+#: src/core/categories.h:10
+msgid "Convert"
+msgstr ""
+
+#: src/core/categories.h:11
+msgid "Formatters"
+msgstr ""
+
+#: src/core/categories.h:12
+msgid "Validators"
+msgstr ""
+
+#: src/core/categories.h:13
+msgid "Minifiers"
+msgstr ""
+
+#: src/core/categories.h:14
+msgid "Beautifiers"
+msgstr ""
+
+#: src/core/css.cpp:40 src/core/javascript.cpp:127
+msgid "Unterminated comment"
+msgstr ""
+
+#: src/core/css.cpp:40 src/core/javascript.cpp:407 src/core/json.cpp:202
+#: src/core/json.cpp:212
+msgid "Unterminated string"
+msgstr ""
+
+#: src/core/css.cpp:146 src/core/javascript.cpp:530
+msgid "This code cannot be formatted without changing its meaning"
+msgstr ""
+
+#: src/core/javascript.cpp:214
+msgid "Unexpected character"
+msgstr ""
+
+#: src/core/javascript.cpp:298 src/core/json.cpp:9
+msgid "The document is nested too deeply."
+msgstr ""
+
+#: src/core/json.cpp:54
+msgid "Comment removed: {comment}"
+msgstr ""
+
+#: src/core/json.cpp:86
+msgid "Extra data after the end of the document"
+msgstr ""
+
+#: src/core/json.cpp:145
+msgid "{value} is not a valid JSON value"
+msgstr ""
+
+#: src/core/json.cpp:170
+msgid "Expected a value"
+msgstr ""
+
+#: src/core/json.cpp:209
+msgid "Unescaped control character in a string"
+msgstr ""
+
+#: src/core/json.cpp:242
+msgid "Invalid \\uXXXX escape sequence"
+msgstr ""
+
+#: src/core/json.cpp:248
+msgid "Invalid escape sequence"
+msgstr ""
+
+#: src/core/json.cpp:264
+msgid "Expected a key in double quotes"
+msgstr ""
+
+#: src/core/json.cpp:268
+msgid "Duplicate key in the same object: {key}"
+msgstr ""
+
+#: src/core/json.cpp:273
+msgid "Expected ':'"
+msgstr ""
+
+#: src/core/json.cpp:278
+msgid "Trailing comma at the end of an object"
+msgstr ""
+
+#: src/core/json.cpp:295
+msgid "Trailing comma at the end of an array"
+msgstr ""
+
+#: src/core/json.cpp:310
+msgid "Expected ','"
+msgstr ""
+
+#: src/core/tool.cpp:44
+msgid "The text contains invalid Unicode characters"
+msgstr ""
+
+#: src/core/tool.cpp:70 src/tools/converttools.cpp:23
+msgid "2 spaces"
+msgstr ""
+
+#: src/core/tool.cpp:70 src/tools/converttools.cpp:23
+msgid "4 spaces"
+msgstr ""
+
+#: src/core/tool.cpp:70
+msgid "Tab"
+msgstr ""
+
+#: src/core/tool.cpp:72
+msgid "None (minify)"
+msgstr ""
+
+#: src/core/tool.cpp:74 src/tools/converttools.cpp:23
+msgid "Indent"
+msgstr ""
+
+#: src/core/tool.cpp:127
+msgid "Unexpected error: {error}"
+msgstr ""
+
+#: src/core/tool.h:115
+msgid "Format"
+msgstr ""
+
+#: src/core/xml.cpp:154
+msgid "Invalid schema: {error}"
+msgstr ""
+
+#: src/core/xml.cpp:186
+msgid "Could not read the schema: {error}"
+msgstr ""
+
+#: src/core/yamlreader.cpp:116
+msgid "Character not allowed in YAML"
+msgstr ""
+
+#: src/core/yamlreader.cpp:241 src/core/yamlreader.cpp:338
+msgid "The document grows too large when aliases are expanded"
+msgstr ""
+
+#: src/core/yamlreader.cpp:250
+msgid "A self-referencing structure cannot be converted to JSON"
+msgstr ""
+
+#: src/core/yamlreader.cpp:273
+msgid "YAML tag without a JSON equivalent: {tag}"
+msgstr ""
+
+#: src/core/yamlreader.cpp:280
+msgid "A JSON key cannot be a list or a mapping"
+msgstr ""
+
+#: src/core/yamlreader.cpp:299
+msgid "Duplicate key, last value used: {key}"
+msgstr ""
+
+#: src/core/yamlreader.cpp:406
+msgid "Number without a JSON equivalent: {number}"
+msgstr ""
+
+#: src/core/yamlreader.cpp:431
+msgid "{count} YAML document was combined into a single JSON array"
+msgid_plural "{count} YAML documents were combined into a single JSON array"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/tools/converttools.cpp:18
+msgid ""
+"Made for Flatpak manifests: accepts JSON comments and keeps the key order."
+msgstr ""
+
+#: src/tools/converttools.cpp:19
+msgid "Convert Text"
+msgstr ""
+
+#: src/tools/converttools.cpp:22
+msgid "Direction"
+msgstr ""
+
+#: src/tools/jsontools.cpp:11
+msgid "Allow comments"
+msgstr ""
+
+#: src/tools/jsontools.cpp:27
+msgid "Format JSON"
+msgstr ""
+
+#: src/tools/jsontools.cpp:29
+msgid "Indents or minifies JSON. Number spelling and key order are kept."
+msgstr ""
+
+#: src/tools/jsontools.cpp:34
+msgid "Sort keys"
+msgstr ""
+
+#: src/tools/jsontools.cpp:35
+msgid "Escape non-ASCII"
+msgstr ""
+
+#: src/tools/jsontools.cpp:57
+msgid "Validate JSON"
+msgstr ""
+
+#: src/tools/jsontools.cpp:59
+msgid "Checks the JSON syntax and reports duplicate keys."
+msgstr ""
+
+#: src/tools/jsontools.cpp:68
+msgid "JSON syntax is valid"
+msgstr ""
+
+#: src/tools/webtools.cpp:16
+msgid "Beautify"
+msgstr ""
+
+#: src/tools/webtools.cpp:28
+msgid "Minify"
+msgstr ""
+
+#: src/tools/webtools.cpp:39
+msgid "{before} → {after} bytes ({percent}% of the original)"
+msgstr ""
+
+#: src/tools/webtools.cpp:53
+msgid "Beautify JavaScript"
+msgstr ""
+
+#: src/tools/webtools.cpp:54
+msgid "Indents JavaScript and checks that the code itself did not change."
+msgstr ""
+
+#: src/tools/webtools.cpp:71
+msgid "Beautify CSS"
+msgstr ""
+
+#: src/tools/webtools.cpp:72
+msgid "Indents CSS and checks that the styles themselves did not change."
+msgstr ""
+
+#: src/tools/webtools.cpp:89
+msgid "Minify JavaScript"
+msgstr ""
+
+#: src/tools/webtools.cpp:90
+msgid ""
+"Removes comments and whitespace. Names are not shortened; /*! comments are "
+"kept."
+msgstr ""
+
+#: src/tools/webtools.cpp:107
+msgid "Minify CSS"
+msgstr ""
+
+#: src/tools/webtools.cpp:108
+msgid "Removes comments and whitespace; /*! comments are kept."
+msgstr ""
+
+#: src/tools/xmltools.cpp:16
+msgid "Format XML"
+msgstr ""
+
+#: src/tools/xmltools.cpp:18
+msgid "Indents or minifies XML. Whitespace in mixed content is left alone."
+msgstr ""
+
+#: src/tools/xmltools.cpp:37
+msgid "Validate XML"
+msgstr ""
+
+#: src/tools/xmltools.cpp:39
+msgid "Checks the syntax and, optionally, an XSD, RELAX NG or DTD schema."
+msgstr ""
+
+#: src/tools/xmltools.cpp:42
+msgid "Schema"
+msgstr ""
+
+#: src/tools/xmltools.cpp:42
+msgid "XML schemas"
+msgstr ""
+
+#: src/tools/xmltools.cpp:52
+msgid "XML syntax is valid"
+msgstr ""
+
+#: src/tools/xmltools.cpp:52
+msgid "XML matches the schema"
+msgstr ""
+
+#: src/ui/application.cpp:26
+msgid "A pocket knife for developers."
+msgstr ""
+
+#: src/ui/application.cpp:32
+msgid "flatpak-json2yaml, the basis of the JSON → YAML conversion"
+msgstr ""
+
+#: src/ui/application.cpp:33
+msgid "js-beautify, which indents JavaScript and CSS"
+msgstr ""
+
+#: src/ui/backend.cpp:78
+msgid "Color Theme"
+msgstr ""
+
+#: src/ui/backend.cpp:80
+msgid "Follow System"
+msgstr ""
+
+#: src/ui/backend.cpp:81
+msgid "Light"
+msgstr ""
+
+#: src/ui/backend.cpp:82
+msgid "Dark"
+msgstr ""
+
+#: src/ui/backend.cpp:84
+msgid "Dark Themes"
+msgstr ""
+
+#: src/ui/backend.cpp:85
+msgid "Light Themes"
+msgstr ""
+
+#: src/ui/qml/Main.qml:74
+msgid "Tools"
+msgstr ""
+
+#: src/ui/qml/Main.qml:114 src/ui/qml/SettingsPage.qml:13
+msgid "Settings"
+msgstr ""
+
+#: src/ui/qml/Main.qml:121
+msgid "About Caki"
+msgstr ""
+
+#: src/ui/qml/OptionsBar.qml:108
+msgid "Choose…"
+msgstr ""
+
+#: src/ui/qml/OptionsBar.qml:117
+msgid "Remove"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:16
+msgid "Buttons"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:21
+msgid "Show text beside the icons"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:22
+msgid "For the buttons above the editor"
+msgstr ""
+
+#: src/ui/qml/ToolView.qml:19
+msgid "Save…"
+msgstr ""
+
+#: src/ui/qml/ToolView.qml:30
+msgid "Copy"
+msgstr ""
+
+#: src/ui/qml/ToolView.qml:37
+msgid "Copied"
+msgstr ""
+
+#: src/ui/qml/ToolView.qml:48
+msgid "Change the text here (Ctrl+Enter)"
+msgstr ""
+
+#: src/ui/qml/ToolView.qml:54
+msgid "Open…"
+msgstr ""
+
+#: src/ui/qml/ToolView.qml:62
+msgid "Paste"
+msgstr ""
+
+#: src/ui/qml/ToolView.qml:63
+msgid "Replace the text with the clipboard"
+msgstr ""
+
+#: src/ui/qml/ToolView.qml:69
+msgid "Clear"
+msgstr ""
+
+#: src/ui/qml/ToolView.qml:78
+msgid "Open File"
+msgstr ""
+
+#: src/ui/qml/ToolView.qml:83
+msgid "Save File"
+msgstr ""
+
+#: src/ui/qml/ToolView.qml:132
+msgid "Text"
+msgstr ""
+
+#: src/ui/qml/ToolView.qml:134
+msgid "Paste text or drop a file here…"
+msgstr ""
+
+#: src/ui/toolcontroller.cpp:46
+msgid "Line {line}, column {column}"
+msgstr ""
+
+#: src/ui/toolcontroller.cpp:46
+msgid "Line {line}"
+msgstr ""
+
+#: src/ui/toolcontroller.cpp:329
+msgid "… {count} more message"
+msgid_plural "… {count} more messages"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui/toolcontroller.cpp:387 src/ui/toolcontroller.cpp:392
+msgid "Could not open the file: {error}"
+msgstr ""
+
+#: src/ui/toolcontroller.cpp:397
+msgid "Not a text file, or its encoding is unknown:"
+msgstr ""
+
+#: src/ui/toolcontroller.cpp:438
+msgid "output"
+msgstr ""
+
+#: src/ui/toolcontroller.cpp:456
+msgid ""
+"The text cannot be written in the encoding given in the XML declaration. "
+"Change the declaration to UTF-8."
+msgstr ""
+
+#: src/ui/toolcontroller.cpp:463
+msgid "Could not save the file: {error}"
+msgstr ""
