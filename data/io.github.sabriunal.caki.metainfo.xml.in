@@ -66,6 +66,12 @@
     </screenshots>
 
     <releases>
+        <release version="0.2.1" date="2026-12-24">
+            <url type="details">https://github.com/sabriunal/Caki/releases/tag/0.2.1</url>
+            <description>
+                <p>All color themes of Kate, and the tools for Flatpak in one category.</p>
+            </description>
+        </release>
         <release version="0.2.0" date="2026-12-24">
             <url type="details">https://github.com/sabriunal/Caki/releases/tag/0.2.0</url>
             <description>

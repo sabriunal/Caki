@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 03:56+0300\n"
+"POT-Creation-Date: 2026-12-24 04:14+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -94,27 +94,31 @@ msgid "Some of the color themes"
 msgstr ""
 
 #: data/io.github.sabriunal.caki.metainfo.xml.in:72
+msgid "All color themes of Kate, and the tools for Flatpak in one category."
+msgstr ""
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:78
 msgid ""
 "Three new tools, and files can be dropped into Caki from a file manager."
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:74
+#: data/io.github.sabriunal.caki.metainfo.xml.in:80
 msgid "File Checksums computes the hashes of files and downloads"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:75
+#: data/io.github.sabriunal.caki.metainfo.xml.in:81
 msgid ""
 "NuGet Sources makes the sources of a Flatpak manifest from the names of "
 "packages"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:79
+#: data/io.github.sabriunal.caki.metainfo.xml.in:85
 msgid ""
 "Sort MetaInfo sorts AppStream files, updates old formats and finds missing "
 "tags"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:89
+#: data/io.github.sabriunal.caki.metainfo.xml.in:95
 msgid "The first version."
 msgstr ""
 

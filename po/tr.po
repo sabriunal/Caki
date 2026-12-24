@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 03:56+0300\n"
+"POT-Creation-Date: 2026-12-24 04:14+0300\n"
 "PO-Revision-Date: 2026-12-23 23:00+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Turkish\n"
@@ -98,18 +98,23 @@ msgid "Some of the color themes"
 msgstr "Renk temalarından bazıları"
 
 #: data/io.github.sabriunal.caki.metainfo.xml.in:72
+msgid "All color themes of Kate, and the tools for Flatpak in one category."
+msgstr ""
+"Kate’in bütün renk temaları geldi, Flatpak araçları tek kategoride toplandı."
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:78
 msgid ""
 "Three new tools, and files can be dropped into Caki from a file manager."
 msgstr ""
 "Üç yeni araç geldi; dosyalar artık dosya yöneticisinden Çakı’ya "
 "sürüklenebiliyor."
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:74
+#: data/io.github.sabriunal.caki.metainfo.xml.in:80
 msgid "File Checksums computes the hashes of files and downloads"
 msgstr ""
 "Dosya Hash Değerleri, dosyaların ve indirmelerin hash değerlerini hesaplar"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:75
+#: data/io.github.sabriunal.caki.metainfo.xml.in:81
 msgid ""
 "NuGet Sources makes the sources of a Flatpak manifest from the names of "
 "packages"
@@ -117,7 +122,7 @@ msgstr ""
 "NuGet Kaynakları, paket adlarından Flatpak manifestosu için kaynak listesi "
 "oluşturur"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:79
+#: data/io.github.sabriunal.caki.metainfo.xml.in:85
 msgid ""
 "Sort MetaInfo sorts AppStream files, updates old formats and finds missing "
 "tags"
@@ -125,7 +130,7 @@ msgstr ""
 "MetaInfo Sırala, AppStream dosyalarını sıralar, eski biçimleri günceller, "
 "eksik etiketleri bulur"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:89
+#: data/io.github.sabriunal.caki.metainfo.xml.in:95
 msgid "The first version."
 msgstr "İlk sürüm."
 
