@@ -11,8 +11,8 @@ released yet are under "Unreleased".
 - New tool: NuGet Sources makes the sources of a Flatpak manifest from the names of NuGet
   packages
 - New tool: Sort MetaInfo sorts the tags of an AppStream metainfo file by importance, turns
-  old formats such as AppData into the current one, breaks long lines and tells which required tags
-  are missing
+  old formats such as AppData into the current one, breaks long lines, removes empty
+  release notes and tells which required tags are missing
 - Files can be dropped into Caki from a file manager; the Flatpak could not find them
 - The About page and the software center link to the new web page
 

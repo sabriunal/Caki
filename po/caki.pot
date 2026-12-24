@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 02:21+0300\n"
+"POT-Creation-Date: 2026-12-24 03:42+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -253,21 +253,25 @@ msgstr ""
 msgid "The outdated <developer_name> became <developer>. Check its id: {id}"
 msgstr ""
 
-#: src/core/metainfo.cpp:440
+#: src/core/metainfo.cpp:458
+msgid "Empty descriptions of releases were removed: {count}"
+msgstr ""
+
+#: src/core/metainfo.cpp:474
 msgid "A repeated <launchable> was removed: {id}"
 msgstr ""
 
-#: src/core/metainfo.cpp:460
+#: src/core/metainfo.cpp:494
 msgid ""
 "Flathub accepts only one <launchable>, but there are {count}. Keep the main "
 "one, probably {id}"
 msgstr ""
 
-#: src/core/metainfo.cpp:492
+#: src/core/metainfo.cpp:526
 msgid "Required tags are missing: {tags}"
 msgstr ""
 
-#: src/core/metainfo.cpp:702
+#: src/core/metainfo.cpp:736
 msgid "Outdated parts were replaced: {changes}"
 msgstr ""
 
@@ -528,27 +532,27 @@ msgstr ""
 msgid "js-beautify, which indents JavaScript and CSS"
 msgstr ""
 
-#: src/ui/backend.cpp:91
+#: src/ui/backend.cpp:94
 msgid "Color Theme"
 msgstr ""
 
-#: src/ui/backend.cpp:93
+#: src/ui/backend.cpp:96
 msgid "Follow System"
 msgstr ""
 
-#: src/ui/backend.cpp:94
+#: src/ui/backend.cpp:97
 msgid "Light"
 msgstr ""
 
-#: src/ui/backend.cpp:95
+#: src/ui/backend.cpp:98
 msgid "Dark"
 msgstr ""
 
-#: src/ui/backend.cpp:97
+#: src/ui/backend.cpp:100
 msgid "Dark Themes"
 msgstr ""
 
-#: src/ui/backend.cpp:98
+#: src/ui/backend.cpp:101
 msgid "Light Themes"
 msgstr ""
 

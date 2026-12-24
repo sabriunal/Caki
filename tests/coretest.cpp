@@ -467,6 +467,28 @@ modules:
         QVERIFY(output(u"metainfo-sort"_s, u"<component>%1</component>"_s.arg(summary)).contains(summary));
     }
 
+    void metainfoEmptyReleases()
+    {
+        const auto sort = [&](const QString &release) {
+            const Result result = run(u"metainfo-sort"_s, u"<component><metadata_license/><name/><summary/><id/><description/><releases>%1</releases></component>"_s.arg(release));
+            return std::pair(result.output.section(u"<releases>\n        "_s, 1).section(u"\n    </releases>"_s, 0, 0), result.diagnostics.size());
+        };
+        const QString single = u"<release version=\"1\" date=\"2026-01-01\"/>"_s;
+        const QString begin = single.chopped(2) + u'>';
+        for (const QString &empty : {u"<description></description>"_s, u"\n <description/>\n"_s, u"<description>\n<p> </p>\n</description><description xml:lang=\"tr\"/>"_s}) {
+            QCOMPARE(sort(begin + empty + u"</release>"_s), std::pair(single, 1));
+        }
+        QCOMPARE(sort(begin + u"\n</release>"_s), std::pair(single, 0));
+        QCOMPARE(sort(single), std::pair(single, 0));
+        // What has content stays, and so does the rest of the release.
+        QCOMPARE(sort(begin + u"<description/><url>x</url></release>"_s).first, begin + u"\n            <url>x</url>\n        </release>"_s);
+        for (const QString &kept : {u"<description><p>a</p></description>"_s, u"<description><!--a--></description>"_s, u"<!--a-->"_s}) {
+            const auto [text, warnings] = sort(begin + kept + u"</release>"_s);
+            QVERIFY2(text.contains(u'a') && text.endsWith("</release>"_L1), qPrintable(text));
+            QCOMPARE(warnings, 0);
+        }
+    }
+
     void metainfoLaunchables()
     {
         const auto sort = [&](const QString &launchables) {

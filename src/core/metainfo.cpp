@@ -425,6 +425,40 @@ void convertDeveloperName(xmlNode *root, QList<Diagnostic> &warnings)
                                   : _("The outdated <developer_name> became <developer>. Check its id: {id}").replace("{id}"_L1, id)});
 }
 
+/// Whether there is no text, comment or tag with attributes in it
+bool isEmpty(const xmlNode *element)
+{
+    for (const xmlNode *node = element->children; node; node = node->next) {
+        if (node->type == XML_ELEMENT_NODE ? node->properties || !isEmpty(node) : node->type != XML_TEXT_NODE || !contentOf(node).isEmpty()) {
+            return false;
+        }
+    }
+    return true;
+}
+
+/// Removes empty descriptions, so that a release without notes is a single tag.
+void cleanReleases(xmlNode *root, QList<Diagnostic> &warnings)
+{
+    int count = 0;
+    for (xmlNode *releases : elementsOf(root, "releases"_L1)) {
+        for (xmlNode *release : elementsOf(releases, "release"_L1)) {
+            for (xmlNode *description : elementsOf(release, "description"_L1)) {
+                if (isEmpty(description)) {
+                    xmlUnlinkNode(description);
+                    xmlFreeNode(description);
+                    ++count;
+                }
+            }
+            if (elementsOf(release).empty() && isEmpty(release)) {
+                xmlNodeSetContent(release, nullptr); // the line breaks
+            }
+        }
+    }
+    if (count > 0) {
+        warnings.append({Severity::Warning, _("Empty descriptions of releases were removed: {count}").replace("{count}"_L1, QString::number(count))});
+    }
+}
+
 /// AppStream advises against several desktop files, and Flathub refuses them.
 /// Which one is right is for the user to decide, unless they are the same.
 void checkLaunchables(xmlNode *root, QList<Diagnostic> &warnings)
@@ -702,6 +736,7 @@ Result sort(const QString &text, const std::optional<QString> &indent, int width
             warnings.append({Severity::Warning, _("Outdated parts were replaced: {changes}").replace("{changes}"_L1, changes.join(", "_L1))});
         }
         convertDeveloperName(root, warnings);
+        cleanReleases(root, warnings);
         checkLaunchables(root, warnings);
         checkRequired(root, warnings);
         if (width > 0 && indent) {
