@@ -135,7 +135,8 @@ public:
 - Tools that only validate set `hasOutput = false`
 - For errors with a known position, use `ToolError(message, line, column)` or
   `ToolError(message, text, offset)`
-- `icon` is a Breeze icon name.
+- `icon` is the name of a Breeze icon with a single color, which follows the theme. The name
+  alone does not tell: `package-x-generic-symbolic` was shown in blue.
 - Categories and their order are in `core/categories.h`.
 - If the formats depend on the options, override `languages()`, `suffix()`,
   `hiddenOptions()` and `optionsForFile()`, as `converttools.cpp` does.

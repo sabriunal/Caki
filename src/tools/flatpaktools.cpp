@@ -38,7 +38,7 @@ public:
     {
         id = u"nuget-sources"_s;
         view = View::Nuget;
-        icon = u"package-x-generic-symbolic"_s;
+        icon = u"package"_s;
         name = _("NuGet Sources");
         category = categories::flatpak();
         description = _("Makes the sources of a Flatpak manifest from the names of NuGet packages.");

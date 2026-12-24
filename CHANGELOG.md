@@ -7,6 +7,7 @@ released yet are under "Unreleased".
 
 - JSON ↔ YAML, Sort MetaInfo and NuGet Sources are together in the category Flatpak, which is
   the first one now
+- The icon of NuGet Sources has the color of the other icons in the sidebar
 
 ## 0.2.0 – 2026-12-24
 
