@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 03:50+0300\n"
+"POT-Creation-Date: 2026-12-24 03:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -123,7 +123,7 @@ msgid "Unmatched bracket: {bracket}"
 msgstr ""
 
 #: src/core/categories.h:10
-msgid "Convert"
+msgid "Flatpak"
 msgstr ""
 
 #: src/core/categories.h:11
@@ -144,10 +144,6 @@ msgstr ""
 
 #: src/core/categories.h:15 src/ui/qml/FileList.qml:34
 msgid "Files"
-msgstr ""
-
-#: src/core/categories.h:16
-msgid "Flatpak"
 msgstr ""
 
 #: src/core/checksum.cpp:61

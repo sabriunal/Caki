@@ -78,7 +78,7 @@ private Q_SLOTS:
             ids.append(tool->id);
         }
         QCOMPARE(ids,
-                 QStringList({u"convert"_s, u"json-format"_s, u"xml-format"_s, u"checksum"_s, u"metainfo-sort"_s, u"nuget-sources"_s, u"json-validate"_s, u"xml-validate"_s, u"css-minify"_s, u"js-minify"_s,
+                 QStringList({u"convert"_s, u"metainfo-sort"_s, u"nuget-sources"_s, u"json-format"_s, u"xml-format"_s, u"checksum"_s, u"json-validate"_s, u"xml-validate"_s, u"css-minify"_s, u"js-minify"_s,
                               u"css-beautify"_s, u"js-beautify"_s}));
     }
 

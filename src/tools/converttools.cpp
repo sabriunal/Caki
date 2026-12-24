@@ -14,7 +14,7 @@ public:
         id = u"convert"_s;
         icon = u"exchange-positions"_s;
         name = u"JSON ↔ YAML"_s;
-        category = categories::convert();
+        category = categories::flatpak();
         description = _("Made for Flatpak manifests: accepts JSON comments and keeps the key order.");
         action = _("Convert Text");
         converts = true;

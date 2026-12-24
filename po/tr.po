@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 03:50+0300\n"
+"POT-Creation-Date: 2026-12-24 03:56+0300\n"
 "PO-Revision-Date: 2026-12-23 23:00+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Turkish\n"
@@ -134,8 +134,8 @@ msgid "Unmatched bracket: {bracket}"
 msgstr "Eşi olmayan ayraç: {bracket}"
 
 #: src/core/categories.h:10
-msgid "Convert"
-msgstr "Dönüştürme"
+msgid "Flatpak"
+msgstr "Flatpak"
 
 #: src/core/categories.h:11
 msgid "Formatters"
@@ -156,10 +156,6 @@ msgstr "Güzelleştiriciler"
 #: src/core/categories.h:15 src/ui/qml/FileList.qml:34
 msgid "Files"
 msgstr "Dosyalar"
-
-#: src/core/categories.h:16
-msgid "Flatpak"
-msgstr "Flatpak"
 
 #: src/core/checksum.cpp:61
 msgid "This algorithm is not available"

@@ -31,7 +31,8 @@ Undo brings the text from before a tool back. Comments are lost when converting.
   "Caki" in English and "Çakı" in Turkish. Do not go back to the former name, "chaki".
 - Every tool for text has a **single editor** whose text is changed in place. There is no
   input/output split view.
-- The sidebar order is fixed and does not depend on the language; JSON ↔ YAML is first.
+- The sidebar order is fixed and does not depend on the language. The first category is
+  Flatpak, with JSON ↔ YAML, Sort MetaInfo and NuGet Sources in this order.
 - The default indent is 4 spaces.
 - The buttons above the editor are on the left and have text beside their icons by default.
   That and the color theme are in the settings, not in the sidebar. Themes are chosen from
