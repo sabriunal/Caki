@@ -19,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #: data/io.github.sabriunal.caki.desktop.in:3
-#: data/io.github.sabriunal.caki.metainfo.xml.in:6 src/ui/application.cpp:25
+#: data/io.github.sabriunal.caki.metainfo.xml.in:8 src/ui/application.cpp:25
 #: src/ui/qml/Main.qml:12 src/ui/qml/Main.qml:58
 msgid "Caki"
 msgstr ""
@@ -36,85 +36,85 @@ msgstr ""
 msgid "json;yaml;xml;javascript;css;formatter;minify;beautify;prettify;validator;lint;xsd;converter;checksum;hash;sha256;md5;flatpak;manifest;"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:7
+#: data/io.github.sabriunal.caki.metainfo.xml.in:9
 msgid "Handy tools for developers"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:12
+#: data/io.github.sabriunal.caki.metainfo.xml.in:37
 msgid ""
 "Caki is a pocket knife for developers: one small application with many tools "
 "for everyday chores. Texts are changed right in the editor and never leave "
 "your computer."
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:14
+#: data/io.github.sabriunal.caki.metainfo.xml.in:42
 msgid ""
 "Convert between JSON and YAML, including Flatpak manifests with comments"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:15
+#: data/io.github.sabriunal.caki.metainfo.xml.in:43
 msgid ""
 "Format JSON and XML without altering numbers, key order or mixed content"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:16
+#: data/io.github.sabriunal.caki.metainfo.xml.in:44
 msgid "Validate JSON and XML, optionally against XSD, RELAX NG or DTD schemas"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:17
+#: data/io.github.sabriunal.caki.metainfo.xml.in:45
 msgid "Beautify and minify JavaScript and CSS"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:18
+#: data/io.github.sabriunal.caki.metainfo.xml.in:46
 msgid "Compute SHA-256 and other checksums of files and downloads"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:19
+#: data/io.github.sabriunal.caki.metainfo.xml.in:47
 msgid "Sort the tags of AppStream metainfo files by importance"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:20
+#: data/io.github.sabriunal.caki.metainfo.xml.in:48
 msgid "Make the sources of a Flatpak manifest from the names of NuGet packages"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:21
+#: data/io.github.sabriunal.caki.metainfo.xml.in:49
 msgid "Pick a color theme such as Dracula, Nord or Solarized"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:31
+#: data/io.github.sabriunal.caki.metainfo.xml.in:56
 msgid "A Flatpak manifest converted from JSON to YAML"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:35
+#: data/io.github.sabriunal.caki.metainfo.xml.in:60
 msgid "The same in the dark theme"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:39
+#: data/io.github.sabriunal.caki.metainfo.xml.in:64
 msgid "Some of the color themes"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:60
+#: data/io.github.sabriunal.caki.metainfo.xml.in:72
 msgid ""
 "Three new tools, and files can be dropped into Caki from a file manager."
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:62
+#: data/io.github.sabriunal.caki.metainfo.xml.in:74
 msgid "File Checksums computes the hashes of files and downloads"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:63
+#: data/io.github.sabriunal.caki.metainfo.xml.in:75
 msgid ""
 "NuGet Sources makes the sources of a Flatpak manifest from the names of "
 "packages"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:64
+#: data/io.github.sabriunal.caki.metainfo.xml.in:79
 msgid ""
 "Sort MetaInfo sorts AppStream files, updates old formats and finds missing "
 "tags"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:71
+#: data/io.github.sabriunal.caki.metainfo.xml.in:89
 msgid "The first version."
 msgstr ""
 
