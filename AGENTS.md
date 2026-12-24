@@ -213,6 +213,8 @@ chosen with `Tool::view`.
 - `QStyleHints.setColorScheme()` has no effect with the KDE platform theme.
   `theme.cpp` does what `KColorSchemeManager` does: a property with the path of the color
   scheme, and a palette.
+- Caki has all themes of KSyntaxHighlighting, which are those of Kate; `themesOfKate` in
+  `uitest` tells if one is missing. The web page has their number.
 - To add a color theme, add it to the list in `theme.cpp`. `name` must be a theme of
   KSyntaxHighlighting; the scheme for the interface is derived and written to the cache.
 - Give `pushDialogLayer()` a finished page. With a component Kirigami creates the page

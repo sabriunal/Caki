@@ -122,7 +122,7 @@
 
   <section id="themes">
     <h2 lang="en">In the colors you code in</h2><h2 lang="tr">Kod yazdığın renklerde</h2>
-    <p lang="en">Dracula, Nord, Solarized, gruvbox, Catppuccin, Tokyo Night and more: 17 themes color the whole window, not only the text. Or let Caki follow your desktop.</p><p lang="tr">Dracula, Nord, Solarized, gruvbox, Catppuccin, Tokyo Night ve daha fazlası: 17 tema yalnızca metni değil, bütün pencereyi renklendirir. İstersen Çakı masaüstünün renklerine uyar.</p>
+    <p lang="en">Dracula, Nord, Solarized, gruvbox, Catppuccin, Tokyo Night and more: 30 themes color the whole window, not only the text. Or let Caki follow your desktop.</p><p lang="tr">Dracula, Nord, Solarized, gruvbox, Catppuccin, Tokyo Night ve daha fazlası: 30 tema yalnızca metni değil, bütün pencereyi renklendirir. İstersen Çakı masaüstünün renklerine uyar.</p>
       <picture lang="en">
         <img src="images/themes.png" width="2000" height="1061" alt="Caki in six color themes" loading="lazy">
       </picture>

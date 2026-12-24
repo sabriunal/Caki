@@ -16,6 +16,8 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QPalette>
+#include <QQmlComponent>
+#include <QQmlEngine>
 #include <QQuickItem>
 #include <QQuickTextDocument>
 #include <QQuickWindow>
@@ -859,6 +861,26 @@ private Q_SLOTS:
         }
         backend.setColorTheme(u"system"_s);
         dialog.window->close();
+    }
+
+    void themesOfKate()
+    {
+        QQmlComponent component(qmlEngine(window->editor()));
+        component.setData("import QtQml; import org.kde.syntaxhighlighting; QtObject { property var names: Repository.themes.map(theme => theme.name) }", {});
+        const std::unique_ptr<QObject> object(component.create());
+        QVERIFY2(object, qPrintable(component.errorString()));
+        QVariant value = object->property("names");
+        if (value.canConvert<QJSValue>()) {
+            value = value.value<QJSValue>().toVariant();
+        }
+        QStringList names = value.toStringList();
+        QStringList ours{u"Breeze Dark"_s, u"Breeze Light"_s};
+        for (const theme::Theme &theme : theme::themes()) {
+            ours.append(theme.name);
+        }
+        names.sort();
+        ours.sort();
+        QCOMPARE(ours, names);
     }
 
     void themesAreReadable()

@@ -8,6 +8,9 @@ released yet are under "Unreleased".
 - JSON ↔ YAML, Sort MetaInfo and NuGet Sources are together in the category Flatpak, which is
   the first one now
 - The icon of NuGet Sources has the color of the other icons in the sidebar
+- 13 more color themes, so that Caki has all those of Kate: ayu Dark, Light and Mirage,
+  Catppuccin Frappé and Macchiato, Falcon, Homunculus, Oblivion, Printing, Radical,
+  Tokyo Night Storm, Vim Dark and VSCodium Dark
 
 ## 0.2.0 – 2026-12-24
 
