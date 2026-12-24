@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 03:42+0300\n"
+"POT-Creation-Date: 2026-12-24 03:50+0300\n"
 "PO-Revision-Date: 2026-12-23 23:00+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Turkish\n"
@@ -98,6 +98,34 @@ msgid "Some of the color themes"
 msgstr "Renk temalarından bazıları"
 
 #: data/io.github.sabriunal.caki.metainfo.xml.in:60
+msgid ""
+"Three new tools, and files can be dropped into Caki from a file manager."
+msgstr ""
+"Üç yeni araç geldi; dosyalar artık dosya yöneticisinden Çakı’ya "
+"sürüklenebiliyor."
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:62
+msgid "File Checksums computes the hashes of files and downloads"
+msgstr ""
+"Dosya Hash Değerleri, dosyaların ve indirmelerin hash değerlerini hesaplar"
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:63
+msgid ""
+"NuGet Sources makes the sources of a Flatpak manifest from the names of "
+"packages"
+msgstr ""
+"NuGet Kaynakları, paket adlarından Flatpak manifestosu için kaynak listesi "
+"oluşturur"
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:64
+msgid ""
+"Sort MetaInfo sorts AppStream files, updates old formats and finds missing "
+"tags"
+msgstr ""
+"MetaInfo Sırala, AppStream dosyalarını sıralar, eski biçimleri günceller, "
+"eksik etiketleri bulur"
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:71
 msgid "The first version."
 msgstr "İlk sürüm."
 

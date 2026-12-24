@@ -54,6 +54,17 @@
   <translation type="gettext">caki</translation>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.2.0" date="2026-12-24">
+      <url type="details">https://github.com/sabriunal/Caki/releases/tag/0.2.0</url>
+      <description>
+        <p>Three new tools, and files can be dropped into Caki from a file manager.</p>
+        <ul>
+          <li>File Checksums computes the hashes of files and downloads</li>
+          <li>NuGet Sources makes the sources of a Flatpak manifest from the names of packages</li>
+          <li>Sort MetaInfo sorts AppStream files, updates old formats and finds missing tags</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-12-24">
       <url type="details">https://github.com/sabriunal/Caki/releases/tag/0.1.0</url>
       <description>

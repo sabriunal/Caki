@@ -3,7 +3,7 @@
 What changed for the people who use Caki, newest version first. Changes that are not
 released yet are under "Unreleased".
 
-## Unreleased
+## 0.2.0 – 2026-12-24
 
 - New tool: File Checksums computes the SHA-256, SHA-512, SHA-1 or MD5 hash of any number of
   files, and of files behind a URL. Caki therefore has access to the network now.

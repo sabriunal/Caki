@@ -50,7 +50,7 @@ try{await save(note);show(`Saved ${note.title}`)}catch(error){show(error.message
 const QString Style = uR"(/* Notes */ :root{--accent:#b81b27;--gap:1rem}
 .note{display:grid;gap:var(--gap);border:1px solid #cfd4d8}.note>h2,.note>time{margin:0;color:var(--accent)}
 @media (max-width:48rem){.note{border-width:1px 0}})"_s;
-const QString Markup = uR"(<?xml version="1.0" encoding="UTF-8"?><notes xmlns="https://example.org/notes"><!-- Two notes --><note id="1" done="false"><title>Buy milk</title><p>Two <b>litres</b>, please</p></note><note id="2" done="true"><title>Sharpen the knife</title></note></notes>)"_s;
+const QString Metainfo = uR"(<component type="desktop-application"><name>Notes</name><summary>Write things down</summary><description><p>A place for your notes, with tags and a search that finds them again.</p></description><url type="homepage">https://example.org/notes</url><developer_name>The Notes Team</developer_name><project_license>GPL-3.0+</project_license><metadata_license>CC0-1.0</metadata_license><id>org.example.Notes</id></component>)"_s;
 const QString Data = uR"({"title":"Sharpen the knife","price":12.50,"done":true,"tags":["home","tools"],"due":null,"steps":[{"text":"Find the stone","minutes":5},{"text":"Sharpen","minutes":20}]})"_s;
 
 const QString Broken = uR"({
@@ -148,7 +148,7 @@ int main(int argc, char **argv)
         return image;
     };
 
-    window->resize(960, 640);
+    window->resize(960, 800); // shows the whole sidebar
     QTest::qWait(1500);
     take({u"light"_s, u"convert"_s, Manifest}).save(folder + "/light.png"_L1);
     take({u"dark"_s, u"convert"_s, Manifest}).save(folder + "/dark.png"_L1);
@@ -158,7 +158,7 @@ int main(int argc, char **argv)
     QList<QImage> images;
     for (const Example &example : {
              Example{u"dracula"_s, u"css-beautify"_s, Style},
-             Example{u"solarized-light"_s, u"xml-format"_s, Markup},
+             Example{u"solarized-light"_s, u"metainfo-sort"_s, Metainfo},
              Example{u"nord"_s, u"json-format"_s, Data},
              Example{u"catppuccin-latte"_s, u"js-beautify"_s, Script},
              Example{u"gruvbox-dark"_s, u"convert"_s, Manifest},

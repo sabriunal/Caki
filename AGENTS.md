@@ -64,7 +64,7 @@ top, together with the change itself. Leave out changes that only matter to the 
 | `data/` | Desktop file, metainfo and icons |
 | `po/` | Translations, including those of the desktop file and metainfo |
 | `data/flatpak/` | Templates of the web page, `.flatpakref` and `.flatpakrepo` |
-| `tools/` | Release script and the script for the screenshots |
+| `tools/` | Scripts for a release, its Flatpak repository and the screenshots |
 | `tests/` | `coretest`, `webtest`, `potest` need no interface; `uitest` drives the real QML |
 
 The version is only in `meson.build`.
@@ -266,19 +266,23 @@ flatpak install --user https://sabriunal.github.io/Caki/io.github.sabriunal.caki
 
 A release on GitHub also has the application as a single file.
 
-1. Change `version` in `meson.build`, give "Unreleased" in `CHANGELOG.md` the version and
-   date, and add a `<release>` with the main points to the metainfo.
-2. If the interface changed, run `tools/screenshots.sh build` on the host, with a `build`
-   that has the UI tests. It uses a hidden KWin and the installed Flatpak, and writes the
-   three pictures in `data/screenshots/`: light, dark and a collage of other themes, and the
-   same in Turkish in `tr/` for the web page. They show the desktop
-   layout only. The metainfo names them at the web page, so they are only found once a
-   release is published.
-3. Publish a release on GitHub with the text from `CHANGELOG.md`. Its tag is the version
+1. Add a `<release>` of today with the main points to the metainfo, run `po/update.sh` and
+   translate it. Patch releases without a new tool are numbered `0.2.1`, others `0.3.0`.
+2. Run `tools/release.sh prepare VERSION`. It sets the version in `meson.build` and
+   `CHANGELOG.md`, builds, runs all tests and takes the screenshots, but not for a patch
+   release without a new tool. `--screenshots` and `--no-screenshots` decide otherwise.
+3. Look at the changes and pictures, then run `tools/release.sh publish VERSION`. It commits,
+   pushes and publishes the release with the text from `CHANGELOG.md`. The tag is the version
    alone, such as `0.1.0`.
 
+`tools/screenshots.sh` uses a hidden KWin and writes three pictures to `data/screenshots/`:
+light, dark and a collage of other themes, and the same in Turkish in `tr/` for the web page.
+They show the desktop layout only. The metainfo names them at the web page, so they are only
+found once a release is published.
+
 `.github/workflows/release.yml` then runs `tools/flatpak-release.sh`, which builds and signs
-the repository and makes the page. It needs GitHub Pages set to "GitHub Actions" and the
+the repository and makes the page, so the page always has the version, pictures and text of
+the latest release. It needs GitHub Pages set to "GitHub Actions" and the
 armoured private key in the secret `FLATPAK_GPG_PRIVATE_KEY`. Never commit the key. The
 environment `github-pages` has to allow tags, because a release runs on its tag. The
 script works in `_release/`, and can be tried with a `file://` URL and a temporary key.

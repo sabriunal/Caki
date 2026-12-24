@@ -112,11 +112,11 @@
   <div class="window">
       <picture lang="en">
         <source srcset="images/dark.png" media="(prefers-color-scheme: dark)">
-        <img src="images/light.png" width="1090" height="798" alt="Caki after converting a Flatpak manifest from JSON to YAML">
+        <img src="images/light.png" width="1090" height="958" alt="Caki after converting a Flatpak manifest from JSON to YAML">
       </picture>
       <picture lang="tr">
         <source srcset="images/tr/dark.png" media="(prefers-color-scheme: dark)">
-        <img src="images/tr/light.png" width="1090" height="798" alt="Bir Flatpak manifestosunu JSON’dan YAML’ye dönüştürdükten sonra Çakı">
+        <img src="images/tr/light.png" width="1090" height="958" alt="Bir Flatpak manifestosunu JSON’dan YAML’ye dönüştürdükten sonra Çakı">
       </picture>
   </div>
 
