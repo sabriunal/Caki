@@ -15,6 +15,9 @@ credits and license. Everything else belongs here. Update this file when a chang
 | Validate JSON | Syntax and duplicate keys |
 | Beautify JavaScript, CSS | Indents, then checks that the code itself did not change |
 | Minify JavaScript, CSS | Removes comments and whitespace; does not rename anything |
+| File Checksums | SHA-256 by default, SHA-512, SHA-1 and MD5 of files and of downloads |
+| Sort MetaInfo | Sorts the tags of an AppStream file and updates old formats; the weights are in `groups()` of `core/metainfo.cpp` |
+| NuGet Sources | JSON with the sources for a Flatpak manifest, from the names of packages |
 
 Undo brings the text from before a tool back. Comments are lost when converting.
 
@@ -26,7 +29,7 @@ Undo brings the text from before a tool back. Comments are lost when converting.
   current KDE design.
 - The source language is English; every visible string is translatable. The name is
   "Caki" in English and "Çakı" in Turkish. Do not go back to the former name, "chaki".
-- Every tool has a **single editor** whose text is changed in place. There is no
+- Every tool for text has a **single editor** whose text is changed in place. There is no
   input/output split view.
 - The sidebar order is fixed and does not depend on the language; JSON ↔ YAML is first.
 - The default indent is 4 spaces.
@@ -45,15 +48,18 @@ top, together with the change itself. Leave out changes that only matter to the 
 
 | Path | Contents |
 | --- | --- |
-| `src/core/` | Tool contract and the format code. Uses Qt Core and Qt Qml, no interface |
+| `src/core/` | Tool contract, formats and checksums. Uses Qt Core, Network and Qml, no interface |
 | `src/tools/` | The tools; `tools.cpp` has the list of them |
 | `src/js-beautify/` | js-beautify 2.0.3, unchanged; see "Formats" below |
 | `src/ui/backend.cpp` | `Backend`, the context object of QML |
-| `src/ui/toolcontroller.cpp` | `ToolController`, one for each tool: text, options, files, running |
+| `src/ui/toolcontroller.cpp` | `ToolController`, one for each tool: name and options |
+| `src/ui/textcontroller.cpp` | `TextController`, for the tools with an editor: text, files, running |
+| `src/ui/listcontroller.cpp` | `ListController`, for the tools with a list: computing, progress, saving the list |
+| `src/ui/checksumcontroller.cpp`, `nugetcontroller.cpp` | The tools with a list |
 | `src/ui/theme.cpp` | Color themes; makes a KDE color scheme for each syntax theme such as Dracula |
 | `src/ui/decorations.cpp` | Line numbers and line marks of the editor |
 | `src/ui/application.cpp` | Style, icon theme and QML engine; shared by `main.cpp` and the tests |
-| `src/ui/qml/` | `Main` (window, sidebar), `ToolPage`, `ToolView`, `OptionsBar`, `CodeEditor`, `SettingsPage`, `ThemeCard` |
+| `src/ui/qml/` | `Main` (window, sidebar), `ToolPage`, `TextView`, `ChecksumView`, `NugetView`, `FileList`, `OptionsBar`, `CodeEditor`, `SettingsPage`, `ThemeCard` |
 | `src/caki.qrc` | QML and js-beautify, which are compiled into the program |
 | `data/` | Desktop file, metainfo and icons |
 | `po/` | Translations, including those of the desktop file and metainfo |
@@ -81,7 +87,7 @@ flatpak run io.github.sabriunal.caki
 ```
 
 Without the SDK, the development files of Qt 6 (Base, Declarative), KConfig,
-KCoreAddons, KColorScheme, libxml2 and libyaml are needed to build, and Kirigami, Kirigami
+KCoreAddons, KColorScheme, libxml2, libyaml and OpenSSL are needed to build, and Kirigami, Kirigami
 Addons, KSyntaxHighlighting and qqc2-desktop-style to run.
 
 ## Adding a tool
@@ -137,7 +143,10 @@ public:
 
 ## How tools run
 
-- `ToolController` waits 250 ms after typing, then runs the tool in one background thread.
+This is about the tools for text; the others have a controller and a QML file of their own,
+chosen with `Tool::view`.
+
+- `TextController` waits 250 ms after typing, then runs the tool in one background thread.
   Each change raises a revision number, and results of older revisions are dropped.
 - While typing, only errors are shown. The text changes on request: the action button,
   Ctrl+Enter, opening a file, pasting with the button, or changing an option.
@@ -179,8 +188,21 @@ public:
   js-beautify loops forever at the first block comment; `beautifier.cpp` repairs it.
 - To update js-beautify, replace the files with `js/lib/beautify.js` and
   `js/lib/beautify-css.js` of its npm package.
+- `Modernizer` in `core/metainfo.cpp` keeps an id that ends with `.desktop`, because the
+  AppStream specification asks not to change that of an existing application.
 - libxml2 must not load anything from outside of the document, except the schema that the
   user has picked.
+
+**Downloads**
+
+- `checksum::ofDownload()` asks for the answer without compression. Qt would unpack it, and
+  the hash would be that of another file.
+- It blocks and has an event loop of its own, for the thread pool of `ListController`.
+- The hashes come from OpenSSL. `QCryptographicHash` needed ten times as long, which is
+  minutes for the image of a disk.
+- A download gets the hashes of all algorithms at once, so that it is never repeated.
+- The lists are kept in `checksums.conf` and `nuget.conf` beside the settings, without passwords of addresses.
+  Nothing is computed again at the start, so each row shows when its hash was computed.
 
 **Interface**
 
@@ -217,12 +239,17 @@ SDK, that has Kirigami. Building the Flatpak runs the other tests.
 - `uitest` fails on any warning that our QML files cause. `build/tests/uitest NAME` runs one
   of its functions; set `QT_QPA_PLATFORM=offscreen` and `QT_QUICK_BACKEND=software`.
 - The desktop file and the metainfo are checked as well.
+- After changing Sort MetaInfo, check files that it has sorted with the AppStream version
+  that Flathub is close to, before and after, for example with
+  `flatpak run org.freedesktop.appstream.cli validate --no-net --explain FILE`.
 - Drag and drop and the look on a real screen can only be checked by hand.
 
 ## Flatpak
 
 - Runtime `org.kde.Platform` 6.11, which has every library that Caki uses. Nothing is bundled.
 - Files are opened through portals, so the application has no access to the file system.
+  Their paths in the sandbox mean nothing to the user, so do not show them.
+- Only the checksums of downloads and the NuGet packages need the network. Texts must never be sent anywhere.
 
 ## Releases
 

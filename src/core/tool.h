@@ -97,6 +97,10 @@ class Tool
 public:
     virtual ~Tool() = default;
 
+    /// What the page of the tool shows; only tools for text use run().
+    enum class View { Text, Checksum, Nuget };
+    View view = View::Text;
+
     QString id;
     QString name;
     QString category; // see categories.h
@@ -132,7 +136,7 @@ public:
     QVariantMap defaults() const;
 
     /// Called in a background thread. Throws ToolError if it cannot finish.
-    virtual Result run(const QString &text, const QVariantMap &options) const = 0;
+    virtual Result run(const QString &text, const QVariantMap &options) const;
 };
 
 using ToolList = std::vector<std::unique_ptr<Tool>>;

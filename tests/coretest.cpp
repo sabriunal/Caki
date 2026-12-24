@@ -1,10 +1,15 @@
 // Tests of the tools for JSON, YAML and XML, and of reading files
 
+#include "httpserver.h"
+
+#include "core/checksum.h"
+#include "core/nuget.h"
 #include "core/textio.h"
 #include "core/xml.h"
 #include "core/yaml.h"
 #include "tools/tools.h"
 
+#include <QCryptographicHash>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -73,7 +78,7 @@ private Q_SLOTS:
             ids.append(tool->id);
         }
         QCOMPARE(ids,
-                 QStringList({u"convert"_s, u"json-format"_s, u"xml-format"_s, u"json-validate"_s, u"xml-validate"_s, u"css-minify"_s, u"js-minify"_s,
+                 QStringList({u"convert"_s, u"json-format"_s, u"xml-format"_s, u"checksum"_s, u"metainfo-sort"_s, u"nuget-sources"_s, u"json-validate"_s, u"xml-validate"_s, u"css-minify"_s, u"js-minify"_s,
                               u"css-beautify"_s, u"js-beautify"_s}));
     }
 
@@ -352,6 +357,158 @@ modules:
         QCOMPARE(output(u"xml-format"_s, xhtml), xhtml);
     }
 
+    void metainfoSort()
+    {
+        const auto indent = QVariantMap{{u"indent"_s, u"2"_s}};
+        const QString text =
+            u"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- license -->\n<component type=\"desktop-application\">\n"
+            "<!-- about the file -->\n\n"
+            "<releases><release version=\"1\"/></releases> <!-- newest first -->\n"
+            "<custom/>\n<!-- the long text -->\n<!-- in two comments -->\n<description><p>a <em>b</em></p></description>\n"
+            "<url type=\"help\">h</url><url type=\"vcs-browser\">v</url><url type=\"homepage\">w</url>"
+            "<summary>s</summary><name>N</name><name xml:lang=\"tr\">T</name><provides/><branding/><keywords/>"
+            "<developer_name translate=\"no\">D</developer_name><developer_name xml:lang=\"tr\">E</developer_name>"
+            "<content_rating/><project_license>MIT</project_license><metadata_license>CC0-1.0</metadata_license>"
+            "<launchable/><id>org.example.App</id>\n<!-- end -->\n</component>"_s;
+        const Result result = run(u"metainfo-sort"_s, text, indent);
+        const QString expected =
+            u"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- license -->\n<component type=\"desktop-application\">\n"
+            "  <!-- about the file -->\n\n"
+            "  <id>org.example.App</id>\n\n"
+            "  <metadata_license>CC0-1.0</metadata_license>\n  <project_license>MIT</project_license>\n\n"
+            "  <name>N</name>\n  <name xml:lang=\"tr\">T</name>\n  <summary>s</summary>\n\n"
+            "  <developer id=\"org.example\">\n    <name translate=\"no\">D</name>\n    <name xml:lang=\"tr\">E</name>\n  </developer>\n\n"
+            "  <url type=\"homepage\">w</url>\n  <url type=\"vcs-browser\">v</url>\n  <url type=\"help\">h</url>\n  <launchable/>\n  <content_rating/>\n\n"
+            "  <keywords/>\n\n  <branding/>\n\n  <provides/>\n\n  <custom/>\n\n"
+            "  <!-- the long text -->\n  <!-- in two comments -->\n  <description>\n    <p>a <em>b</em></p>\n  </description>\n\n"
+            "  <!-- newest first -->\n  <releases>\n    <release version=\"1\"/>\n  </releases>\n  <!-- end -->\n</component>\n"_s;
+        QCOMPARE(result.output, expected);
+        QCOMPARE(result.diagnostics.size(), 2);
+        QVERIFY(result.diagnostics[0].message.contains("org.example"_L1));
+        QVERIFY(result.diagnostics[1].message.endsWith("<url type=\"bugtracker\">, <screenshots>"_L1));
+        QVERIFY(!result.failed());
+        QCOMPARE(output(u"metainfo-sort"_s, expected, indent), expected);
+    }
+
+    void metainfoOldFormats()
+    {
+        const auto indent = QVariantMap{{u"indent"_s, u"2"_s}};
+        const QString text =
+            u"<application>\n<!-- from 2013 -->\n<id type=\"desktop\">org.example.App.desktop</id><licence>CC0</licence>"
+            "<project_license>GPL-2.0+ and LGPLv3+ and GPL-2.0-only</project_license>"
+            "<name translatable=\"no\">N</name><description>a &amp; b</description>"
+            "<screenshots><screenshot type=\"default\" width=\"8\" height=\"6\">https://x.org/?a&amp;b</screenshot></screenshots>"
+            "<provides><mimetype>a/b</mimetype></provides><mimetypes><mimetype>a/b</mimetype><mimetype>c/d</mimetype></mimetypes>"
+            "<updatecontact>x</updatecontact><metadata><value key=\"k\">v</value></metadata></application>"_s;
+        const Result result = run(u"metainfo-sort"_s, text, indent);
+        QCOMPARE(result.output,
+                 u"<component type=\"desktop-application\">\n  <!-- from 2013 -->\n  <id>org.example.App.desktop</id>\n\n"
+                 "  <metadata_license>CC0-1.0</metadata_license>\n  <project_license>GPL-2.0-or-later and LGPL-3.0-or-later and GPL-2.0-only</project_license>\n\n"
+                 "  <name translate=\"no\">N</name>\n\n"
+                 "  <launchable type=\"desktop-id\">org.example.App.desktop</launchable>\n\n"
+                 "  <provides>\n    <mediatype>a/b</mediatype>\n    <mediatype>c/d</mediatype>\n  </provides>\n\n"
+                 "  <update_contact>x</update_contact>\n  <custom>\n    <value key=\"k\">v</value>\n  </custom>\n\n"
+                 "  <description>\n    <p>a &amp; b</p>\n  </description>\n\n"
+                 "  <screenshots>\n    <screenshot type=\"default\">\n      <image width=\"8\" height=\"6\">https://x.org/?a&amp;b</image>\n    </screenshot>\n  </screenshots>\n"
+                 "</component>\n"_s);
+        QVERIFY(result.diagnostics.first().message.contains(u"<application> → <component type=\"desktop-application\">"_s));
+        const Result again = run(u"metainfo-sort"_s, result.output, indent);
+        QCOMPARE(again.output, result.output);
+        QCOMPARE(again.diagnostics.size(), 1); // only what is missing
+
+        QVERIFY(output(u"metainfo-sort"_s, u"<component type=\"webapp\"/>"_s).contains("web-application"_L1));
+        QVERIFY(output(u"metainfo-sort"_s, u"<application><id type=\"font\">a</id></application>"_s).startsWith("<component type=\"font\">"_L1));
+        const QString telegram = output(u"metainfo-sort"_s, u"<component><id>org.telegram.desktop</id><developer_name>T</developer_name></component>"_s);
+        QVERIFY(telegram.contains("<developer id=\"org.telegram\">"_L1));
+        const std::pair<QString, QString> sites[] = {
+            {u"https://www.libreoffice.org/discover/"_s, u"<developer id=\"org.libreoffice\">"_s},
+            {u"https://github.com/Intel/media-driver"_s, u"<developer id=\"io.github.intel\">"_s},
+            {u"https://github.com/"_s, u"<developer>"_s},
+            {u"nowhere"_s, u"<developer>"_s},
+        };
+        for (const auto &[site, developer] : sites) {
+            const QString sorted = output(u"metainfo-sort"_s, u"<component><id>a.desktop</id><url type=\"homepage\">%1</url><developer_name>D</developer_name></component>"_s.arg(site));
+            QVERIFY2(sorted.contains(developer), qPrintable(sorted));
+        }
+    }
+
+    void metainfoWrapping()
+    {
+        const auto wrapped = [&](const QString &description, const QString &width = u"80"_s) {
+            const QString text = output(u"metainfo-sort"_s, u"<component><description>%1</description></component>"_s.arg(description), {{u"width"_s, width}});
+            return text.section(u"<description>\n"_s, 1).section(u"\n    </description>"_s, 0, 0);
+        };
+        const QString words = u"word "_s.repeated(20);
+        const QString broken =
+            u"        <p>\n"
+            "            word word word word word word word word word word word word word\n"
+            "            word word word word word word <em>a b</em>,\n"
+            "            <code>x &amp;&amp; y</code>.\n"
+            "        </p>"_s;
+        const QString paragraph = u"<p>"_s + words.chopped(5) + u" <em>a\n   b</em>, <code>x &amp;&amp; y</code>.</p>"_s;
+        QCOMPARE(wrapped(paragraph), broken);
+        QCOMPARE(wrapped(broken), broken);
+        QCOMPARE(wrapped(u"<ul><li>\n  short\n  text\n</li></ul>"_s), u"        <ul>\n            <li>short text</li>\n        </ul>"_s);
+        // Exactly as long as allowed, and one more
+        const QString fitting = u"        <p>"_s + u"a "_s.repeated(32) + u"b</p>"_s;
+        QCOMPARE(fitting.size(), 80);
+        QCOMPARE(wrapped(fitting), fitting);
+        QCOMPARE(wrapped(u"<p>"_s + u"a "_s.repeated(32) + u"bc</p>"_s).count(u'\n'), 2);
+        // A long word, a no-break space and CDATA stay whole.
+        const QString address = u"https://example.org/"_s + QString(100, u'x');
+        QVERIFY(wrapped(u"<p>a %1 b</p>"_s.arg(address)).contains(u"\n            "_s + address + u'\n'));
+        const QString noBreak = u"a\u00a0"_s.repeated(50) + u"b"_s;
+        QVERIFY(wrapped(u"<p>%1</p>"_s.arg(noBreak)).contains(noBreak));
+        const QString data = u"        <p><![CDATA[%1]]></p>"_s.arg(words);
+        QCOMPARE(wrapped(data), data);
+        QCOMPARE(wrapped(paragraph, u"0"_s), u"        "_s + paragraph);
+        // Elsewhere a line break would be part of the text.
+        const QString summary = u"<summary>"_s + words + u"</summary>"_s;
+        QVERIFY(output(u"metainfo-sort"_s, u"<component>%1</component>"_s.arg(summary)).contains(summary));
+    }
+
+    void metainfoLaunchables()
+    {
+        const auto sort = [&](const QString &launchables) {
+            return run(u"metainfo-sort"_s, u"<component><metadata_license/><name/><summary/><id>org.example.App</id>%1</component>"_s.arg(launchables));
+        };
+        const QString app = u"<launchable type=\"desktop-id\">org.example.App.desktop</launchable>"_s;
+        const QString other = u"<launchable type=\"desktop-id\">org.example.App-extra.desktop</launchable>"_s;
+        QVERIFY(sort(app).diagnostics.isEmpty());
+
+        // The same one twice is a mistake that can be repaired.
+        Result result = sort(app + app);
+        QCOMPARE(result.output.count("<launchable"_L1), 1);
+        QCOMPARE(result.diagnostics.size(), 1);
+        QVERIFY(result.diagnostics.first().message.startsWith("A repeated"_L1));
+
+        // Of different ones none is lost.
+        result = sort(other + app);
+        QCOMPARE(result.output.count("<launchable"_L1), 2);
+        QCOMPARE(result.diagnostics.size(), 1);
+        QVERIFY(result.diagnostics.first().message.endsWith("there are 2. Keep the main one, probably org.example.App.desktop"_L1));
+
+        // A component may have several services.
+        QVERIFY(sort(u"<launchable type=\"service\">a.service</launchable><launchable type=\"service\">b.service</launchable>"_s).diagnostics.isEmpty());
+    }
+
+    void metainfoProblems()
+    {
+        QVERIFY(run(u"metainfo-sort"_s, u"<a/>"_s).failed());
+        const Diagnostic error = run(u"metainfo-sort"_s, u"<component>\n<id>a</id>\n<name>b</name> note\n</component>"_s).diagnostics.first();
+        QCOMPARE(error.severity, Severity::Error);
+        QCOMPARE(error.line, 3);
+        // Only applications need all tags, and only open source has a tracker.
+        QCOMPARE(run(u"metainfo-sort"_s, u"<component type=\"addon\"/>"_s).diagnostics.first().message,
+                 u"Required tags are missing: <id>, <metadata_license>, <name>, <summary>"_s);
+        QVERIFY(!run(u"metainfo-sort"_s, u"<component type=\"desktop\"><project_license>LicenseRef-proprietary=x</project_license></component>"_s)
+                     .diagnostics.first().message.contains("bugtracker"_L1));
+        const QString both = output(u"metainfo-sort"_s, u"<component><developer id=\"x\"/><developer_name>D</developer_name></component>"_s);
+        QVERIFY(!both.contains("developer_name"_L1));
+        QCOMPARE(both.count("<developer"_L1), 1);
+        QVERIFY(output(u"metainfo-sort"_s, u"<component><_summary>s</_summary><_name>n</_name></component>"_s).contains("<_name>n</_name>\n    <_summary>"_L1));
+    }
+
     void xmlNodesOutsideRoot()
     {
         QCOMPARE(output(u"xml-format"_s, u"<!--1--><?p q?><!DOCTYPE a SYSTEM 'a.dtd'><!--2--><a>x</a><!--3--><!--4-->"_s),
@@ -399,6 +556,100 @@ modules:
             const Result result = run(u"xml-validate"_s, u"<a/>"_s, {{u"schema"_s, folder.filePath(name)}});
             QVERIFY2(result.diagnostics.first().message.startsWith(message), qPrintable(name + result.diagnostics.first().message));
         }
+    }
+
+    // Checksums
+
+    void checksumOfFile()
+    {
+        QTemporaryDir folder;
+        const QByteArray data(3'000'001, 'x');
+        write(folder.filePath(u"x"_s), data);
+        for (const Choice &algorithm : checksum::algorithms()) {
+            const checksum::Sums sums = checksum::ofFile(folder.filePath(u"x"_s), algorithm.value);
+            QCOMPARE(sums.size, data.size());
+            QCOMPARE(sums.hashes.keys(), QStringList{algorithm.value});
+        }
+        QCOMPARE(checksum::ofFile(folder.filePath(u"x"_s), u"sha256"_s).hashes[u"sha256"_s],
+                 QString::fromLatin1(QCryptographicHash::hash(data, QCryptographicHash::Sha256).toHex()));
+        QVERIFY_THROWS_EXCEPTION(ToolError, checksum::ofFile(folder.path(), u"sha256"_s));
+        QVERIFY_THROWS_EXCEPTION(ToolError, checksum::ofFile(folder.filePath(u"y"_s), u"sha256"_s));
+        QVERIFY_THROWS_EXCEPTION(ToolError, checksum::ofFile(u"/dev/zero"_s, u"sha256"_s));
+        QCOMPARE(tool(u"checksum").defaults(), QVariantMap({{u"algorithm"_s, u"sha256"_s}}));
+    }
+
+    void checksumOfDownload()
+    {
+        HttpServer server;
+        const QByteArray data(5'000'000, 'x');
+        const QString hash = QString::fromLatin1(QCryptographicHash::hash(data, QCryptographicHash::Sha256).toHex());
+        server.answer("/x", data);
+        server.answer("/moved", "elsewhere", "302 Found", "Location: /x\r\n");
+        const checksum::Sums sums = checksum::ofDownload(server.url(u"/x"_s));
+        QCOMPARE(sums.hashes[u"sha256"_s], hash);
+        QCOMPARE(sums.hashes.size(), checksum::algorithms().size());
+        QCOMPARE(sums.size, data.size());
+        QCOMPARE(checksum::ofDownload(server.url(u"/moved"_s)).hashes[u"sha256"_s], hash);
+
+        // A compressed answer is the file, and must not be unpacked.
+        const QByteArray packed = QByteArray::fromHex("1f8b08000000000000034b4c4a0600c241243503000000");
+        server.answer("/abc.gz", packed, "200 OK", "Content-Encoding: gzip\r\n");
+        QCOMPARE(checksum::ofDownload(server.url(u"/abc.gz"_s)).hashes[u"sha256"_s],
+                 QString::fromLatin1(QCryptographicHash::hash(packed, QCryptographicHash::Sha256).toHex()));
+    }
+
+    void brokenDownloads()
+    {
+        HttpServer server;
+        const auto error = [&](const QString &path) {
+            try {
+                checksum::ofDownload(server.url(path));
+            } catch (const ToolError &failure) {
+                return failure.diagnostics.first().message;
+            }
+            return QString();
+        };
+        server.answer("/gone", "a page about the error", "404 Not Found");
+        QCOMPARE(error(u"/gone"_s), u"The server answered: 404 Not Found"_s);
+        server.answer("/short", "abc");
+        server.answers["/short"].chop(1);
+        QVERIFY(!error(u"/short"_s).isEmpty());
+        server.close();
+        QVERIFY(!error(u"/gone"_s).isEmpty());
+    }
+
+    void nugetPackages()
+    {
+        const QList<nuget::Package> packages = nuget::parse(u"[\"A.B.linux-x64\", 'c_d']\nE/1.2.3 F@10.0.0-rc.1.25\n"_s);
+        QCOMPARE(packages.size(), 4);
+        QCOMPARE(packages[0].name, u"A.B.linux-x64"_s);
+        QVERIFY(packages[1].version.isEmpty());
+        QCOMPARE(packages[2].version, u"1.2.3"_s);
+        QCOMPARE(packages[3].version, u"10.0.0-rc.1.25"_s);
+        QVERIFY(nuget::parse(u" \n"_s).isEmpty());
+        for (const QString &text : {u"a/b"_s, u"a/"_s, u"/1.0"_s, u"../x"_s, u"a?b"_s, u"https://x.org/"_s}) {
+            QVERIFY_THROWS_EXCEPTION(ToolError, nuget::parse(text));
+        }
+
+        const nuget::Package package{u"Microsoft.NETCore.App.Ref"_s, u"8.0.26-RC"_s};
+        const QUrl url = nuget::url(nuget::server(), package);
+        const QString expected =
+            u"[\n"
+            u"    {\n"
+            u"        \"type\": \"file\",\n"
+            u"        \"url\": \"https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.ref/8.0.26-rc/microsoft.netcore.app.ref.8.0.26-rc.nupkg\",\n"
+            u"        \"sha512\": \"00\",\n"
+            u"        \"dest\": \"nuget-sources\",\n"
+            u"        \"dest-filename\": \"Microsoft.NETCore.App.Ref.8.0.26-RC.nupkg\"\n"
+            u"    }\n"
+            u"]\n"_s;
+        QCOMPARE(nuget::manifest({{package, url, u"00"_s}, {package, url, u"00"_s}}), expected);
+    }
+
+    void checksumLine()
+    {
+        QCOMPARE(checksum::line(u"00"_s, u"a b"_s), u"00  a b\n"_s);
+        QCOMPARE(checksum::line(u"00"_s, u"a\\\nb"_s), u"\\00  a\\\\\\nb\n"_s);
     }
 
     // Files

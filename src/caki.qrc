@@ -1,13 +1,16 @@
 <!DOCTYPE RCC>
 <RCC version="1.0">
   <qresource prefix="/qml">
+    <file alias="ChecksumView.qml">ui/qml/ChecksumView.qml</file>
     <file alias="CodeEditor.qml">ui/qml/CodeEditor.qml</file>
+    <file alias="FileList.qml">ui/qml/FileList.qml</file>
     <file alias="Main.qml">ui/qml/Main.qml</file>
+    <file alias="NugetView.qml">ui/qml/NugetView.qml</file>
     <file alias="OptionsBar.qml">ui/qml/OptionsBar.qml</file>
     <file alias="SettingsPage.qml">ui/qml/SettingsPage.qml</file>
+    <file alias="TextView.qml">ui/qml/TextView.qml</file>
     <file alias="ThemeCard.qml">ui/qml/ThemeCard.qml</file>
     <file alias="ToolPage.qml">ui/qml/ToolPage.qml</file>
-    <file alias="ToolView.qml">ui/qml/ToolView.qml</file>
   </qresource>
   <qresource prefix="/js-beautify">
     <file alias="beautify.js">js-beautify/beautify.js</file>

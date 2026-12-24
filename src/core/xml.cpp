@@ -156,7 +156,7 @@ QString serialize(xmlNode *node)
 
 } // namespace
 
-QString format(const QString &original, const std::optional<QString> &unit)
+QString format(const QString &original, const std::optional<QString> &unit, const Arrange &arrange)
 {
     static const QRegularExpression declarationPattern(uR"(\A\s*(<\?xml\s.*?\?>))"_s, QRegularExpression::DotMatchesEverythingOption);
 
@@ -166,7 +166,14 @@ QString format(const QString &original, const std::optional<QString> &unit)
         text = text.sliced(text.indexOf(u'<'));
     }
     const Document document = parse(text);
-    indent(xmlDocGetRootElement(document.get()), unit ? std::optional(unit->toUtf8()) : std::nullopt);
+    xmlNode *root = xmlDocGetRootElement(document.get());
+    const std::vector<xmlNode *> starts = arrange ? arrange(root) : std::vector<xmlNode *>();
+    indent(root, unit ? std::optional(unit->toUtf8()) : std::nullopt);
+    for (xmlNode *start : starts) {
+        if (unit && start->prev && isBlank(start->prev)) {
+            xmlAddPrevSibling(start->prev, xmlNewDocText(document.get(), chars("\n")));
+        }
+    }
     // Comments and processing instructions outside the root get their own lines.
     QStringList parts;
     for (xmlNode *node = document->children; node; node = node->next) {

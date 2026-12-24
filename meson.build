@@ -11,10 +11,11 @@ app_id = 'io.github.sabriunal.caki'
 i18n = import('i18n')
 qt = import('qt6')
 
-qt_core = dependency('qt6', modules: ['Core', 'Qml'])
+qt_core = dependency('qt6', modules: ['Core', 'Network', 'Qml'])
 qt_ui = dependency('qt6', modules: ['Core', 'Gui', 'Widgets', 'Qml', 'Quick'])
 libxml = dependency('libxml-2.0', version: '>= 2.13')
 libyaml = dependency('yaml-0.1')
+openssl = dependency('libcrypto', version: '>= 3.0')
 # KDE Frameworks only come with files for CMake.
 kde = []
 foreach name : ['ConfigCore', 'CoreAddons', 'ColorScheme']

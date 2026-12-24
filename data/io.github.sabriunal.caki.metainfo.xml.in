@@ -4,17 +4,20 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <name>Caki</name>
-  <summary>Format, validate and convert code</summary>
+  <summary>Handy tools for developers</summary>
   <developer id="io.github.sabriunal">
     <name translate="no">Sabri Ünal</name>
   </developer>
   <description>
-    <p>Caki is a pocket knife for developers: one small application with many tools for everyday text chores. It works offline, right in the editor, and undo brings the original text back.</p>
+    <p>Caki is a pocket knife for developers: one small application with many tools for everyday chores. Texts are changed right in the editor and never leave your computer.</p>
     <ul>
       <li>Convert between JSON and YAML, including Flatpak manifests with comments</li>
       <li>Format JSON and XML without altering numbers, key order or mixed content</li>
       <li>Validate JSON and XML, optionally against XSD, RELAX NG or DTD schemas</li>
       <li>Beautify and minify JavaScript and CSS</li>
+      <li>Compute SHA-256 and other checksums of files and downloads</li>
+      <li>Sort the tags of AppStream metainfo files by importance</li>
+      <li>Make the sources of a Flatpak manifest from the names of NuGet packages</li>
       <li>Pick a color theme such as Dracula, Nord or Solarized</li>
     </ul>
   </description>

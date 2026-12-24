@@ -3,6 +3,7 @@
 
 #include "tools/tools.h"
 #include "ui/application.h"
+#include "ui/textcontroller.h"
 
 #include <QApplication>
 #include <QDBusArgument>
@@ -131,8 +132,8 @@ int main(int argc, char **argv)
 
     const auto take = [&](const Example &example) {
         for (int i = 0; i < backend.controllers().size(); ++i) {
-            ToolController *controller = backend.controllers()[i];
-            if (controller->toolId() == example.tool) {
+            auto *controller = qobject_cast<TextController *>(backend.controllers()[i]);
+            if (controller && controller->toolId() == example.tool) {
                 backend.setCurrentIndex(i);
                 backend.setColorTheme(example.theme);
                 controller->replaceText(example.text);

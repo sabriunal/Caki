@@ -8,6 +8,8 @@ caki::ToolList caki::createTools()
 {
     ToolList tools;
     addConvertTools(tools);
+    addFileTools(tools);
+    addFlatpakTools(tools);
     addJsonTools(tools);
     addWebTools(tools);
     addXmlTools(tools);

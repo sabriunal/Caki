@@ -4,6 +4,8 @@
 
 #include <KAboutData>
 
+#include <QThreadPool>
+
 namespace caki {
 
 /// Context object of the QML engine

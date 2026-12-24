@@ -6,6 +6,8 @@
 namespace caki {
 
 void addConvertTools(ToolList &tools);
+void addFileTools(ToolList &tools);
+void addFlatpakTools(ToolList &tools);
 void addJsonTools(ToolList &tools);
 void addWebTools(ToolList &tools);
 void addXmlTools(ToolList &tools);

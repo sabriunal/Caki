@@ -1,11 +1,19 @@
 // Drives the real QML interface.
 
+#include "httpserver.h"
+
 #include "tools/tools.h"
 #include "ui/application.h"
+#include "ui/checksumcontroller.h"
+#include "ui/nugetcontroller.h"
+#include "ui/textcontroller.h"
 #include "ui/theme.h"
 
 #include <QApplication>
 #include <QClipboard>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QPalette>
 #include <QQuickItem>
 #include <QQuickTextDocument>
@@ -54,13 +62,14 @@ public:
     {
     }
 
-    ToolController *select(const QString &id)
+    template<typename Controller = TextController>
+    Controller *select(const QString &id)
     {
         for (int i = 0; i < backend.controllers().size(); ++i) {
             if (backend.controllers()[i]->toolId() == id) {
                 backend.setCurrentIndex(i);
                 QTest::qWait(20);
-                return backend.controllers()[i];
+                return qobject_cast<Controller *>(backend.controllers()[i]);
             }
         }
         qFatal("There is no tool %s", qPrintable(id));
@@ -92,7 +101,7 @@ QByteArray read(const QString &path)
     return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
 }
 
-QString severity(const ToolController *controller)
+QString severity(const TextController *controller)
 {
     const QVariantList found = controller->diagnostics();
     return found.isEmpty() ? QString() : found.first().toMap()[u"severity"_s].toString();
@@ -157,13 +166,13 @@ private Q_SLOTS:
         for (const ToolController *controller : window->backend.controllers()) {
             window->select(controller->toolId());
             QCOMPARE(window->page()->property("title").toString(), controller->name());
-            QVERIFY(window->area()->isVisible());
+            QVERIFY(window->item(controller->view() == "TextView.qml"_L1 ? u"inputArea"_s : u"files"_s)->isVisible());
         }
     }
 
     void typing()
     {
-        ToolController *controller = window->select(u"json-format"_s);
+        TextController *controller = window->select(u"json-format"_s);
         QQuickItem *area = window->area();
         area->forceActiveFocus();
         for (const Qt::Key key : {Qt::Key_BracketLeft, Qt::Key_1, Qt::Key_BracketRight}) {
@@ -184,7 +193,7 @@ private Q_SLOTS:
         const QString minified = u"a{b:\"x\u00a0y\"}\n"_s;
         const QString source = path(u"style.css"_s);
         write(source, original.toUtf8());
-        ToolController *controller = window->select(u"css-minify"_s);
+        TextController *controller = window->select(u"css-minify"_s);
         controller->load(QUrl::fromLocalFile(source));
         QTRY_COMPARE(controller->text(), minified);
         QTest::qWait(400);
@@ -227,7 +236,7 @@ private Q_SLOTS:
     {
         QFETCH(QString, tool);
         QFETCH(QString, text);
-        ToolController *controller = window->select(tool);
+        TextController *controller = window->select(tool);
         controller->replaceText(text);
         QTRY_VERIFY(controller->isReady());
         QCOMPARE(controller->text(), text);
@@ -249,7 +258,7 @@ private Q_SLOTS:
 
     void fileErrorsAreShown()
     {
-        ToolController *controller = window->select(u"json-format"_s);
+        TextController *controller = window->select(u"json-format"_s);
         const QString binary = path(u"x"_s);
         write(binary, QByteArray("\xff\xfe\x00\xd8\x01", 5));
         const QQuickItem *message = window->root->findChild<QQuickItem *>(u"errorMessage"_s);
@@ -268,7 +277,7 @@ private Q_SLOTS:
 
     void errorClickMovesCursor()
     {
-        ToolController *controller = window->select(u"json-validate"_s);
+        TextController *controller = window->select(u"json-validate"_s);
         controller->replaceText(u"{\n \"a\" 1}"_s);
         QTRY_VERIFY(!controller->diagnostics().isEmpty());
         QQuickItem *list = window->item(u"messages"_s);
@@ -281,7 +290,7 @@ private Q_SLOTS:
 
     void optionsRerunAndPersist()
     {
-        ToolController *controller = window->select(u"json-format"_s);
+        TextController *controller = window->select(u"json-format"_s);
         controller->replaceText(u"{\"b\":1,\"a\":2}"_s);
         QTRY_VERIFY(controller->isReady());
         controller->setOption(u"indent"_s, u"none"_s);
@@ -296,7 +305,7 @@ private Q_SLOTS:
 
     void formatInPlace()
     {
-        ToolController *controller = window->select(u"json-format"_s);
+        TextController *controller = window->select(u"json-format"_s);
         controller->setOption(u"comments"_s, true);
         const QString source = path(u"a.json"_s);
         write(source, "{\"a\":1 /* x */}");
@@ -318,7 +327,7 @@ private Q_SLOTS:
 
     void convertInPlace()
     {
-        ToolController *controller = window->select(u"convert"_s);
+        TextController *controller = window->select(u"convert"_s);
         const auto button = [&](const QString &text) {
             for (QQuickItem *item : itemsOf(window->item(u"option-input"_s))) {
                 if (item->property("text") == text && item->property("checkable").toBool()) {
@@ -396,7 +405,7 @@ private Q_SLOTS:
     void schemaOption()
     {
         write(path(u"s.dtd"_s), "<!ELEMENT a EMPTY>");
-        ToolController *controller = window->select(u"xml-validate"_s);
+        TextController *controller = window->select(u"xml-validate"_s);
         controller->setOption(u"schema"_s, QUrl::fromLocalFile(path(u"s.dtd"_s)));
         controller->replaceText(u"<b/>"_s);
         QTRY_COMPARE(severity(controller), u"error"_s);
@@ -404,9 +413,250 @@ private Q_SLOTS:
         QTRY_COMPARE(severity(controller), u"ok"_s);
     }
 
+    void checksums()
+    {
+        const QString empty = u"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"_s;
+        const QString abc = u"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"_s;
+        auto *controller = window->select<ChecksumController>(u"checksum"_s);
+        QAbstractItemModel *files = controller->files();
+        const auto value = [&](int row, int role) {
+            return files->index(row, 0).data(role).toString();
+        };
+        const auto states = [&] {
+            QStringList found;
+            for (int row = 0; row < files->rowCount(); ++row) {
+                found.append(value(row, FileModel::State));
+            }
+            return found.join(u' ');
+        };
+        const auto shown = [&](const QString &name) {
+            QStringList texts;
+            for (const QQuickItem *item : itemsOf(window->item(u"files"_s))) {
+                if (item->objectName() == name && item->isVisible()) {
+                    texts.append(item->property("text").toString());
+                }
+            }
+            return texts;
+        };
+
+        // Files, one of which is missing
+        write(path(u"empty"_s), "");
+        write(path(u"abc.txt"_s), "abc");
+        QVERIFY(!controller->isReady());
+        controller->addFiles({QUrl::fromLocalFile(path(u"empty"_s)), QUrl::fromLocalFile(path(u"abc.txt"_s)), QUrl::fromLocalFile(path(u"missing"_s))});
+        QTRY_COMPARE(states(), u"ok ok error"_s);
+        QTRY_COMPARE(shown(u"hash"_s), QStringList({empty, abc}));
+        controller->copyAll();
+        QCOMPARE(QGuiApplication::clipboard()->text(), empty + u"  empty\n"_s + abc + u"  abc.txt\n"_s);
+        controller->copy(1);
+        QCOMPARE(QGuiApplication::clipboard()->text(), abc);
+
+        // Adding a file again reads it again.
+        write(path(u"missing"_s), "abc");
+        controller->addFiles({QUrl::fromLocalFile(path(u"missing"_s))});
+        QTRY_COMPARE(states(), u"ok ok ok"_s);
+        QCOMPARE(value(2, FileModel::Hash), abc);
+
+        // A download, entered in the field
+        HttpServer server;
+        server.answer("/a/abc.tar.gz", "abc");
+        QQuickItem *address = window->item(u"address"_s);
+        address->setProperty("text", server.url(u"/a/abc.tar.gz"_s).toString());
+        QMetaObject::invokeMethod(window->item(u"addAddress"_s), "clicked");
+        QVERIFY(address->property("text").toString().isEmpty());
+        QTRY_COMPARE(states(), u"ok ok ok ok"_s);
+        QCOMPARE(value(3, FileModel::Name), u"abc.tar.gz"_s);
+        QCOMPARE(value(3, FileModel::Hash), abc);
+
+        // Another algorithm reads the files again, but downloads nothing.
+        controller->setOption(u"algorithm"_s, u"md5"_s);
+        QTRY_COMPARE(states(), u"ok ok ok ok"_s);
+        QCOMPARE(value(1, FileModel::Hash), u"900150983cd24fb0d6963f7d28e17f72"_s);
+        QCOMPARE(value(3, FileModel::Hash), u"900150983cd24fb0d6963f7d28e17f72"_s);
+        QCOMPARE(server.requests.size(), 1);
+
+        // Something that is no address stays in the field.
+        const QQuickItem *message = window->root->findChild<QQuickItem *>(u"errorMessage"_s);
+        address->setProperty("text", u"ftp://example.org/x"_s);
+        QMetaObject::invokeMethod(window->item(u"addAddress"_s), "clicked");
+        QVERIFY(message->isVisible());
+        QVERIFY(message->property("text").toString().contains("ftp://example.org/x"_L1));
+        QCOMPARE(address->property("text").toString(), u"ftp://example.org/x"_s);
+        QCOMPARE(files->rowCount(), 4);
+
+        // A server that never answers can be cancelled.
+        QVERIFY(controller->addAddresses(server.url(u"/slow"_s).toString()));
+        QTRY_COMPARE(server.requests.size(), 2);
+        QCOMPARE(value(4, FileModel::State), u"running"_s);
+        controller->remove(4);
+        QCOMPARE(files->rowCount(), 4);
+        controller->clear();
+        QCOMPARE(files->rowCount(), 0);
+        QVERIFY(!controller->isReady());
+        // cleanup() closes the window while this one is running.
+        controller->addAddresses(server.url(u"/slow"_s).toString());
+        QTRY_COMPARE(server.requests.size(), 3);
+    }
+
+    void checksumsAreKept()
+    {
+        const QString abc = u"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"_s;
+        HttpServer server;
+        server.answer("/abc", "abc");
+        const auto open = [&] {
+            window.reset();
+            window = std::make_unique<Window>();
+            return window->select<ChecksumController>(u"checksum"_s);
+        };
+        const auto value = [](ChecksumController *controller, int row, int role) {
+            return controller->files()->index(row, 0).data(role).toString();
+        };
+        const auto state = [&](ChecksumController *controller, int row) {
+            return value(controller, row, FileModel::State);
+        };
+        auto *controller = window->select<ChecksumController>(u"checksum"_s);
+        write(path(u"a b.txt"_s), "abc");
+        controller->addFiles({QUrl::fromLocalFile(path(u"a b.txt"_s)), QUrl::fromLocalFile(path(u"missing"_s)), server.url(u"/abc"_s)});
+        QTRY_VERIFY(state(controller, 0) == "ok"_L1 && state(controller, 1) == "error"_L1 && state(controller, 2) == "ok"_L1);
+        const QString error = value(controller, 1, FileModel::Detail);
+        QUrl secret = server.url(u"/slow"_s);
+        secret.setUserInfo(u"me:secret"_s);
+        controller->addAddresses(secret.toString());
+        QTRY_COMPARE(server.requests.size(), 2);
+
+        // Everything is there again without reading anything, even if the file is gone.
+        QVERIFY(QFile::remove(path(u"a b.txt"_s)));
+        controller = open();
+        QCOMPARE(controller->files()->rowCount(), 4);
+        QVERIFY(controller->isReady());
+        QCOMPARE(value(controller, 0, FileModel::Name), u"a b.txt"_s);
+        QCOMPARE(value(controller, 0, FileModel::Hash), abc);
+        QCOMPARE(value(controller, 1, FileModel::Detail), error);
+        QCOMPARE(value(controller, 2, FileModel::Hash), abc);
+        QCOMPARE(state(controller, 3), u"error"_s); // was not finished
+        QCOMPARE(server.requests.size(), 2);
+        const QString saved = QSettings(QSettings::IniFormat, QSettings::UserScope, u"caki"_s, u"checksums"_s).value("files").toString();
+        QVERIFY(saved.contains("/slow"_L1) && !saved.contains("secret"_L1));
+
+        // An algorithm that cannot be computed any more does not cost the known hash.
+        controller->setOption(u"algorithm"_s, u"md5"_s);
+        QTRY_COMPARE(state(controller, 0), u"error"_s);
+        QCOMPARE(value(controller, 2, FileModel::Hash), u"900150983cd24fb0d6963f7d28e17f72"_s);
+        controller->setOption(u"algorithm"_s, u"sha256"_s);
+        QCOMPARE(state(controller, 0), u"ok"_s);
+        QCOMPARE(value(controller, 0, FileModel::Hash), abc);
+
+        // What the user removes stays away.
+        controller->remove(1);
+        controller = open();
+        QCOMPARE(controller->files()->rowCount(), 3);
+        controller->clear();
+        controller = open();
+        QCOMPARE(controller->files()->rowCount(), 0);
+        QVERIFY(!controller->isReady());
+    }
+
+    void metainfoSort()
+    {
+        TextController *controller = window->select(u"metainfo-sort"_s);
+        const QString source = path(u"org.example.App.metainfo.xml.in"_s);
+        write(source, "<component><name>N</name><id>org.example.App</id></component>");
+        controller->load(QUrl::fromLocalFile(source));
+        QTRY_COMPARE(controller->text(), u"<component>\n    <id>org.example.App</id>\n\n    <name>N</name>\n</component>\n"_s);
+        QCOMPARE(severity(controller), u"warning"_s); // tells what is missing
+        QCOMPARE(controller->suggestedFile(), QUrl::fromLocalFile(source));
+        QMetaObject::invokeMethod(window->area(), "undo");
+        QVERIFY(controller->text().startsWith("<component><name>"_L1));
+    }
+
+    void nugetSources()
+    {
+        HttpServer server;
+        for (const char *path : {"/a.ref/8.0.1/a.ref.8.0.1.nupkg", "/a.ref/8.0.2/a.ref.8.0.2.nupkg", "/b/8.0.2/b.8.0.2.nupkg", "/c/1.2.3-rc.1/c.1.2.3-rc.1.nupkg"}) {
+            server.answer(path, "abc");
+        }
+        server.answer("/b/8.0.1/b.8.0.1.nupkg", "", "404 Not Found");
+        auto *controller = window->select<NugetController>(u"nuget-sources"_s);
+        controller->setServer(server.url(u"/"_s));
+        const auto states = [&] {
+            QStringList found;
+            for (int row = 0; row < controller->files()->rowCount(); ++row) {
+                found.append(controller->files()->index(row, 0).data(FileModel::State).toString());
+            }
+            return found.join(u' ');
+        };
+        const QQuickItem *message = window->root->findChild<QQuickItem *>(u"errorMessage"_s);
+        QQuickItem *packages = window->item(u"packages"_s);
+        const auto add = [&] {
+            QMetaObject::invokeMethod(window->item(u"addPackages"_s), "clicked");
+        };
+
+        // A list from a script, with line breaks, while the version is missing
+        QGuiApplication::clipboard()->setText(u"\"A.Ref\",\n    \"B\",\n    C/1.2.3-rc.1\n"_s);
+        QMetaObject::invokeMethod(packages, "paste");
+        add();
+        QVERIFY(message->isVisible());
+        QCOMPARE(controller->files()->rowCount(), 0);
+        window->item(u"version"_s)->setProperty("text", u"8.0.1"_s);
+        add();
+        QVERIFY(!message->isVisible());
+        QVERIFY(packages->property("text").toString().isEmpty());
+        QTRY_COMPARE(states(), u"ok error ok"_s);
+        QCOMPARE(controller->files()->index(1, 0).data(FileModel::Detail).toString(), u"There is no such package or version"_s);
+        QVERIFY(!controller->isReady()); // one is missing
+
+        // Another version is fetched for all but those with their own.
+        const qsizetype requests = server.requests.size();
+        QVERIFY(controller->setVersion(u"8.0.2"_s));
+        QTRY_COMPARE(states(), u"ok ok ok"_s);
+        QCOMPARE(server.requests.size(), requests + 2);
+        QVERIFY(controller->isReady());
+        const QString file = path(u"sources.json"_s);
+        controller->save(QUrl::fromLocalFile(file));
+        controller->copyAll();
+        QCOMPARE(QString::fromUtf8(read(file)), QGuiApplication::clipboard()->text());
+        const QJsonArray sources = QJsonDocument::fromJson(read(file)).array();
+        QCOMPARE(sources.size(), 3);
+        QCOMPARE(sources[0][u"dest-filename"].toString(), u"A.Ref.8.0.2.nupkg"_s);
+        QCOMPARE(sources[2][u"url"].toString(), server.url(u"/c/1.2.3-rc.1/c.1.2.3-rc.1.nupkg"_s).toString());
+
+        QVERIFY(!controller->setVersion(u"8/0"_s));
+        QVERIFY(message->isVisible());
+
+        // The list and version are there after a restart, without another download.
+        window.reset();
+        window = std::make_unique<Window>();
+        controller = window->select<NugetController>(u"nuget-sources"_s);
+        QCOMPARE(states(), u"ok ok ok"_s);
+        QCOMPARE(window->item(u"version"_s)->property("text").toString(), u"8.0.2"_s);
+        QVERIFY(controller->isReady());
+        controller->copyAll();
+        QCOMPARE(QGuiApplication::clipboard()->text(), QString::fromUtf8(read(file)));
+        QCOMPARE(server.requests.size(), requests + 2);
+    }
+
+    void changedFileLosesOldHashes()
+    {
+        auto *controller = window->select<ChecksumController>(u"checksum"_s);
+        const auto wait = [&](const QString &hash) {
+            return QTest::qWaitFor([&] {
+                return controller->files()->index(0, 0).data(FileModel::Hash).toString().startsWith(hash);
+            });
+        };
+        write(path(u"x"_s), "abc");
+        controller->addFiles({QUrl::fromLocalFile(path(u"x"_s))});
+        QVERIFY(wait(u"ba7816bf"_s));
+        QTest::qWait(20);
+        write(path(u"x"_s), "");
+        controller->setOption(u"algorithm"_s, u"md5"_s);
+        QVERIFY(wait(u"d41d8cd9"_s));
+        controller->setOption(u"algorithm"_s, u"sha256"_s);
+        QVERIFY(wait(u"e3b0c442"_s));
+    }
+
     void pasteIsUndoable()
     {
-        ToolController *controller = window->select(u"css-minify"_s);
+        TextController *controller = window->select(u"css-minify"_s);
         controller->replaceText(u"a{}"_s);
         QGuiApplication::clipboard()->setText(u"b{}"_s);
         controller->paste();
@@ -417,7 +667,7 @@ private Q_SLOTS:
 
     void largeInput()
     {
-        ToolController *controller = window->select(u"json-format"_s);
+        TextController *controller = window->select(u"json-format"_s);
         controller->replaceText(u'[' + QStringList(20'000, u"{\"i\":1,\"s\":\"%1\"}"_s.arg(QString(40, u'x'))).join(u',') + u']');
         controller->apply();
         QTRY_COMPARE_WITH_TIMEOUT(controller->text().count(u'\n'), 80'002, 20'000);
@@ -436,7 +686,7 @@ private Q_SLOTS:
 
     void undoToLargeText()
     {
-        ToolController *controller = window->select(u"css-beautify"_s);
+        TextController *controller = window->select(u"css-beautify"_s);
         const QString text = u"a{b:c}"_s.repeated(3000); // one long line
         controller->replaceText(text);
         controller->apply();
@@ -470,7 +720,7 @@ private Q_SLOTS:
 
     void largePasteWithTheKeyboard()
     {
-        ToolController *controller = window->select(u"json-format"_s);
+        TextController *controller = window->select(u"json-format"_s);
         window->area()->forceActiveFocus();
         QGuiApplication::clipboard()->setText(u'[' + u"1,\n"_s.repeated(200'000) + u"1]"_s);
         QTest::keyClick(window->root, Qt::Key_V, Qt::ControlModifier);

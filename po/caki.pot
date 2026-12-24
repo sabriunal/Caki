@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 02:11+0300\n"
+"POT-Creation-Date: 2026-12-24 02:21+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -29,22 +29,22 @@ msgid "Developer Toolbox"
 msgstr ""
 
 #: data/io.github.sabriunal.caki.desktop.in:5
-msgid "Format, validate and convert JSON, YAML, XML, JavaScript and CSS"
+msgid "Format, validate and convert code, and compute checksums"
 msgstr ""
 
 #: data/io.github.sabriunal.caki.desktop.in:10
-msgid "json;yaml;xml;javascript;css;formatter;minify;beautify;prettify;validator;lint;xsd;converter;flatpak;manifest;"
+msgid "json;yaml;xml;javascript;css;formatter;minify;beautify;prettify;validator;lint;xsd;converter;checksum;hash;sha256;md5;flatpak;manifest;"
 msgstr ""
 
 #: data/io.github.sabriunal.caki.metainfo.xml.in:7
-msgid "Format, validate and convert code"
+msgid "Handy tools for developers"
 msgstr ""
 
 #: data/io.github.sabriunal.caki.metainfo.xml.in:12
 msgid ""
 "Caki is a pocket knife for developers: one small application with many tools "
-"for everyday text chores. It works offline, right in the editor, and undo "
-"brings the original text back."
+"for everyday chores. Texts are changed right in the editor and never leave "
+"your computer."
 msgstr ""
 
 #: data/io.github.sabriunal.caki.metainfo.xml.in:14
@@ -66,22 +66,34 @@ msgid "Beautify and minify JavaScript and CSS"
 msgstr ""
 
 #: data/io.github.sabriunal.caki.metainfo.xml.in:18
+msgid "Compute SHA-256 and other checksums of files and downloads"
+msgstr ""
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:19
+msgid "Sort the tags of AppStream metainfo files by importance"
+msgstr ""
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:20
+msgid "Make the sources of a Flatpak manifest from the names of NuGet packages"
+msgstr ""
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:21
 msgid "Pick a color theme such as Dracula, Nord or Solarized"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:28
+#: data/io.github.sabriunal.caki.metainfo.xml.in:31
 msgid "A Flatpak manifest converted from JSON to YAML"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:32
+#: data/io.github.sabriunal.caki.metainfo.xml.in:35
 msgid "The same in the dark theme"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:36
+#: data/io.github.sabriunal.caki.metainfo.xml.in:39
 msgid "Some of the color themes"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:57
+#: data/io.github.sabriunal.caki.metainfo.xml.in:60
 msgid "The first version."
 msgstr ""
 
@@ -107,6 +119,43 @@ msgstr ""
 
 #: src/core/categories.h:14
 msgid "Beautifiers"
+msgstr ""
+
+#: src/core/categories.h:15 src/ui/qml/FileList.qml:34
+msgid "Files"
+msgstr ""
+
+#: src/core/categories.h:16
+msgid "Flatpak"
+msgstr ""
+
+#: src/core/checksum.cpp:61
+msgid "This algorithm is not available"
+msgstr ""
+
+#: src/core/checksum.cpp:133
+msgid "This is a folder"
+msgstr ""
+
+#: src/core/checksum.cpp:133
+msgid "This is not a regular file"
+msgstr ""
+
+#: src/core/checksum.cpp:137 src/ui/textcontroller.cpp:319
+#: src/ui/textcontroller.cpp:324
+msgid "Could not open the file: {error}"
+msgstr ""
+
+#: src/core/checksum.cpp:195
+msgid "The server answered: {status}"
+msgstr ""
+
+#: src/core/checksum.cpp:198
+msgid "Could not download the file: {error}"
+msgstr ""
+
+#: src/core/checksum.cpp:202
+msgid "The download is incomplete"
 msgstr ""
 
 #: src/core/css.cpp:40 src/core/javascript.cpp:127
@@ -182,6 +231,50 @@ msgstr ""
 msgid "Expected ','"
 msgstr ""
 
+#: src/core/metainfo.cpp:118
+msgid "This is not a metainfo file: the outer tag must be <component>"
+msgstr ""
+
+#: src/core/metainfo.cpp:125
+msgid "There is text outside of the tags: {text}"
+msgstr ""
+
+#: src/core/metainfo.cpp:408
+msgid ""
+"The outdated <developer_name> was removed, because there is a <developer>"
+msgstr ""
+
+#: src/core/metainfo.cpp:424
+msgid ""
+"The outdated <developer_name> became <developer>, which still needs an id"
+msgstr ""
+
+#: src/core/metainfo.cpp:425
+msgid "The outdated <developer_name> became <developer>. Check its id: {id}"
+msgstr ""
+
+#: src/core/metainfo.cpp:440
+msgid "A repeated <launchable> was removed: {id}"
+msgstr ""
+
+#: src/core/metainfo.cpp:460
+msgid ""
+"Flathub accepts only one <launchable>, but there are {count}. Keep the main "
+"one, probably {id}"
+msgstr ""
+
+#: src/core/metainfo.cpp:492
+msgid "Required tags are missing: {tags}"
+msgstr ""
+
+#: src/core/metainfo.cpp:702
+msgid "Outdated parts were replaced: {changes}"
+msgstr ""
+
+#: src/core/nuget.cpp:28
+msgid "This is not the name of a package: {name}"
+msgstr ""
+
 #: src/core/tool.cpp:44
 msgid "The text contains invalid Unicode characters"
 msgstr ""
@@ -206,11 +299,11 @@ msgstr ""
 msgid "Indent"
 msgstr ""
 
-#: src/core/tool.cpp:127
+#: src/core/tool.cpp:132
 msgid "Unexpected error: {error}"
 msgstr ""
 
-#: src/core/tool.h:115
+#: src/core/tool.h:119
 msgid "Format"
 msgstr ""
 
@@ -218,7 +311,7 @@ msgstr ""
 msgid "Invalid schema: {error}"
 msgstr ""
 
-#: src/core/xml.cpp:186
+#: src/core/xml.cpp:193
 msgid "Could not read the schema: {error}"
 msgstr ""
 
@@ -267,6 +360,50 @@ msgstr ""
 
 #: src/tools/converttools.cpp:22
 msgid "Direction"
+msgstr ""
+
+#: src/tools/filetools.cpp:17
+msgid "File Checksums"
+msgstr ""
+
+#: src/tools/filetools.cpp:19
+msgid ""
+"Computes the hash of files and downloads. A download is only read, not saved."
+msgstr ""
+
+#: src/tools/filetools.cpp:21
+msgid "Algorithm"
+msgstr ""
+
+#: src/tools/flatpaktools.cpp:16
+msgid "Sort MetaInfo"
+msgstr ""
+
+#: src/tools/flatpaktools.cpp:18
+msgid ""
+"Sorts the tags of an AppStream metainfo file by importance, updates old "
+"formats and tells which required tags are missing."
+msgstr ""
+
+#: src/tools/flatpaktools.cpp:19
+msgid "Sort"
+msgstr ""
+
+#: src/tools/flatpaktools.cpp:24
+msgid "Line length"
+msgstr ""
+
+#: src/tools/flatpaktools.cpp:24
+msgid "Do not wrap"
+msgstr ""
+
+#: src/tools/flatpaktools.cpp:42
+msgid "NuGet Sources"
+msgstr ""
+
+#: src/tools/flatpaktools.cpp:44
+msgid ""
+"Makes the sources of a Flatpak manifest from the names of NuGet packages."
 msgstr ""
 
 #: src/tools/jsontools.cpp:11
@@ -391,28 +528,105 @@ msgstr ""
 msgid "js-beautify, which indents JavaScript and CSS"
 msgstr ""
 
-#: src/ui/backend.cpp:78
+#: src/ui/backend.cpp:91
 msgid "Color Theme"
 msgstr ""
 
-#: src/ui/backend.cpp:80
+#: src/ui/backend.cpp:93
 msgid "Follow System"
 msgstr ""
 
-#: src/ui/backend.cpp:81
+#: src/ui/backend.cpp:94
 msgid "Light"
 msgstr ""
 
-#: src/ui/backend.cpp:82
+#: src/ui/backend.cpp:95
 msgid "Dark"
 msgstr ""
 
-#: src/ui/backend.cpp:84
+#: src/ui/backend.cpp:97
 msgid "Dark Themes"
 msgstr ""
 
-#: src/ui/backend.cpp:85
+#: src/ui/backend.cpp:98
 msgid "Light Themes"
+msgstr ""
+
+#: src/ui/checksumcontroller.cpp:47
+msgid "This is not a web address: {address}"
+msgstr ""
+
+#: src/ui/listcontroller.cpp:214
+msgid "There is no such package or version"
+msgstr ""
+
+#: src/ui/listcontroller.cpp:334
+msgid "Not finished, because Caki was closed. Add it again to compute it."
+msgstr ""
+
+#: src/ui/nugetcontroller.cpp:31
+msgid "This is not a version: {version}"
+msgstr ""
+
+#: src/ui/nugetcontroller.cpp:60
+msgid "Enter the version of the packages first"
+msgstr ""
+
+#: src/ui/qml/ChecksumView.qml:25
+msgid "Add Files"
+msgstr ""
+
+#: src/ui/qml/ChecksumView.qml:54 src/ui/qml/ChecksumView.qml:61
+msgid "URL"
+msgstr ""
+
+#: src/ui/qml/ChecksumView.qml:68
+msgid "Download and Compute"
+msgstr ""
+
+#: src/ui/qml/ChecksumView.qml:85
+msgid "Add Files…"
+msgstr ""
+
+#: src/ui/qml/ChecksumView.qml:93
+msgid "Copy All"
+msgstr ""
+
+#: src/ui/qml/ChecksumView.qml:94
+msgid "Copy the list as sha256sum writes it"
+msgstr ""
+
+#: src/ui/qml/ChecksumView.qml:105 src/ui/qml/NugetView.qml:118
+#: src/ui/qml/TextView.qml:69
+msgid "Clear"
+msgstr ""
+
+#: src/ui/qml/ChecksumView.qml:120
+msgid "Add files or drop them here"
+msgstr ""
+
+#: src/ui/qml/ChecksumView.qml:121
+msgid "Or enter the URL of a file above."
+msgstr ""
+
+#: src/ui/qml/FileList.qml:17 src/ui/qml/TextView.qml:37
+msgid "Copied"
+msgstr ""
+
+#: src/ui/qml/FileList.qml:81
+msgid "Hash"
+msgstr ""
+
+#: src/ui/qml/FileList.qml:109 src/ui/qml/TextView.qml:30
+msgid "Copy"
+msgstr ""
+
+#: src/ui/qml/FileList.qml:122
+msgid "Cancel"
+msgstr ""
+
+#: src/ui/qml/FileList.qml:122 src/ui/qml/OptionsBar.qml:117
+msgid "Remove"
 msgstr ""
 
 #: src/ui/qml/Main.qml:74
@@ -427,12 +641,45 @@ msgstr ""
 msgid "About Caki"
 msgstr ""
 
-#: src/ui/qml/OptionsBar.qml:108
-msgid "Choose…"
+#: src/ui/qml/NugetView.qml:26 src/ui/qml/TextView.qml:83
+msgid "Save File"
 msgstr ""
 
-#: src/ui/qml/OptionsBar.qml:117
-msgid "Remove"
+#: src/ui/qml/NugetView.qml:47 src/ui/qml/NugetView.qml:54
+msgid "Version"
+msgstr ""
+
+#: src/ui/qml/NugetView.qml:65 src/ui/qml/NugetView.qml:72
+msgid "Packages"
+msgstr ""
+
+#: src/ui/qml/NugetView.qml:78
+msgid "Add"
+msgstr ""
+
+#: src/ui/qml/NugetView.qml:95
+msgid "Copy JSON"
+msgstr ""
+
+#: src/ui/qml/NugetView.qml:96
+msgid "Copy the sources for the manifest"
+msgstr ""
+
+#: src/ui/qml/NugetView.qml:107
+msgid "Save JSON…"
+msgstr ""
+
+#: src/ui/qml/NugetView.qml:133
+msgid "Enter the names of packages"
+msgstr ""
+
+#: src/ui/qml/NugetView.qml:134
+msgid ""
+"Several names can be pasted at once. For another version write Name/1.2.3."
+msgstr ""
+
+#: src/ui/qml/OptionsBar.qml:108
+msgid "Choose…"
 msgstr ""
 
 #: src/ui/qml/SettingsPage.qml:16
@@ -447,86 +694,66 @@ msgstr ""
 msgid "For the buttons above the editor"
 msgstr ""
 
-#: src/ui/qml/ToolView.qml:19
+#: src/ui/qml/TextView.qml:19
 msgid "Save…"
 msgstr ""
 
-#: src/ui/qml/ToolView.qml:30
-msgid "Copy"
-msgstr ""
-
-#: src/ui/qml/ToolView.qml:37
-msgid "Copied"
-msgstr ""
-
-#: src/ui/qml/ToolView.qml:48
+#: src/ui/qml/TextView.qml:48
 msgid "Change the text here (Ctrl+Enter)"
 msgstr ""
 
-#: src/ui/qml/ToolView.qml:54
+#: src/ui/qml/TextView.qml:54
 msgid "Open…"
 msgstr ""
 
-#: src/ui/qml/ToolView.qml:62
+#: src/ui/qml/TextView.qml:62
 msgid "Paste"
 msgstr ""
 
-#: src/ui/qml/ToolView.qml:63
+#: src/ui/qml/TextView.qml:63
 msgid "Replace the text with the clipboard"
 msgstr ""
 
-#: src/ui/qml/ToolView.qml:69
-msgid "Clear"
-msgstr ""
-
-#: src/ui/qml/ToolView.qml:78
+#: src/ui/qml/TextView.qml:78
 msgid "Open File"
 msgstr ""
 
-#: src/ui/qml/ToolView.qml:83
-msgid "Save File"
-msgstr ""
-
-#: src/ui/qml/ToolView.qml:132
+#: src/ui/qml/TextView.qml:132
 msgid "Text"
 msgstr ""
 
-#: src/ui/qml/ToolView.qml:134
+#: src/ui/qml/TextView.qml:134
 msgid "Paste text or drop a file here…"
 msgstr ""
 
-#: src/ui/toolcontroller.cpp:46
+#: src/ui/textcontroller.cpp:46
 msgid "Line {line}, column {column}"
 msgstr ""
 
-#: src/ui/toolcontroller.cpp:46
+#: src/ui/textcontroller.cpp:46
 msgid "Line {line}"
 msgstr ""
 
-#: src/ui/toolcontroller.cpp:329
+#: src/ui/textcontroller.cpp:261
 msgid "… {count} more message"
 msgid_plural "… {count} more messages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui/toolcontroller.cpp:387 src/ui/toolcontroller.cpp:392
-msgid "Could not open the file: {error}"
-msgstr ""
-
-#: src/ui/toolcontroller.cpp:397
+#: src/ui/textcontroller.cpp:329
 msgid "Not a text file, or its encoding is unknown:"
 msgstr ""
 
-#: src/ui/toolcontroller.cpp:438
+#: src/ui/textcontroller.cpp:370
 msgid "output"
 msgstr ""
 
-#: src/ui/toolcontroller.cpp:456
+#: src/ui/textcontroller.cpp:391
 msgid ""
 "The text cannot be written in the encoding given in the XML declaration. "
 "Change the declaration to UTF-8."
 msgstr ""
 
-#: src/ui/toolcontroller.cpp:463
+#: src/ui/toolcontroller.cpp:103
 msgid "Could not save the file: {error}"
 msgstr ""

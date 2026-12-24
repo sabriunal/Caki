@@ -112,6 +112,11 @@ QVariantMap Tool::defaults() const
     return values;
 }
 
+Result Tool::run(const QString &, const QVariantMap &) const
+{
+    return {};
+}
+
 Result execute(const Tool &tool, const QString &text, const QVariantMap &options)
 {
     if (QStringView(text).trimmed().isEmpty()) {

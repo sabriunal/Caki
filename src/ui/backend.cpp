@@ -1,5 +1,8 @@
 #include "backend.h"
 
+#include "checksumcontroller.h"
+#include "nugetcontroller.h"
+#include "textcontroller.h"
 #include "theme.h"
 
 #include <QApplication>
@@ -17,7 +20,17 @@ Backend::Backend(ToolList tools)
         if (tool->id == last) {
             m_index = int(m_controllers.size());
         }
-        m_controllers.append(new ToolController(*tool, m_pool, this));
+        switch (tool->view) {
+        case Tool::View::Text:
+            m_controllers.append(new TextController(*tool, m_pool, this));
+            break;
+        case Tool::View::Checksum:
+            m_controllers.append(new ChecksumController(*tool, this));
+            break;
+        case Tool::View::Nuget:
+            m_controllers.append(new NugetController(*tool, this));
+            break;
+        }
     }
     if (theme::exists(m_theme)) {
         theme::apply(qApp, m_theme);

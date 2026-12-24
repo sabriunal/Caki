@@ -11,7 +11,7 @@ Kirigami.ApplicationWindow {
 
     title: i18n("Caki")
     width: Kirigami.Units.gridUnit * 60
-    height: Kirigami.Units.gridUnit * 38
+    height: Kirigami.Units.gridUnit * 42
     minimumWidth: Kirigami.Units.gridUnit * 18
     minimumHeight: Kirigami.Units.gridUnit * 20
 

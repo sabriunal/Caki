@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 02:11+0300\n"
+"POT-Creation-Date: 2026-12-24 02:21+0300\n"
 "PO-Revision-Date: 2026-12-23 23:00+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Turkish\n"
@@ -24,26 +24,26 @@ msgid "Developer Toolbox"
 msgstr "Geliştirici Alet Çantası"
 
 #: data/io.github.sabriunal.caki.desktop.in:5
-msgid "Format, validate and convert JSON, YAML, XML, JavaScript and CSS"
-msgstr "JSON, YAML, XML, JavaScript ve CSS araçları"
+msgid "Format, validate and convert code, and compute checksums"
+msgstr "Kod biçimlendirme, doğrulama ve dönüştürme, hash değeri hesaplama"
 
 #: data/io.github.sabriunal.caki.desktop.in:10
-msgid "json;yaml;xml;javascript;css;formatter;minify;beautify;prettify;validator;lint;xsd;converter;flatpak;manifest;"
-msgstr "json;yaml;xml;javascript;css;biçimlendir;küçült;güzelleştir;düzenle;doğrula;denetle;xsd;dönüştür;flatpak;manifesto;"
+msgid "json;yaml;xml;javascript;css;formatter;minify;beautify;prettify;validator;lint;xsd;converter;checksum;hash;sha256;md5;flatpak;manifest;"
+msgstr "json;yaml;xml;javascript;css;biçimlendir;küçült;güzelleştir;düzenle;doğrula;denetle;xsd;dönüştür;sağlama;hash;özet;sha256;md5;flatpak;manifesto;"
 
 #: data/io.github.sabriunal.caki.metainfo.xml.in:7
-msgid "Format, validate and convert code"
-msgstr "Kodu biçimlendir, doğrula ve dönüştür"
+msgid "Handy tools for developers"
+msgstr "Geliştiriciler için kullanışlı araçlar"
 
 #: data/io.github.sabriunal.caki.metainfo.xml.in:12
 msgid ""
 "Caki is a pocket knife for developers: one small application with many tools "
-"for everyday text chores. It works offline, right in the editor, and undo "
-"brings the original text back."
+"for everyday chores. Texts are changed right in the editor and never leave "
+"your computer."
 msgstr ""
-"Çakı, geliştiriciler için bir cep çakısıdır: gündelik metin işleri için çok "
-"araçlı, küçük bir uygulama. İnternet gerektirmez, metni düzenleyicide "
-"yerinde değiştirir; geri alınca özgün metin geri gelir."
+"Çakı, geliştiriciler için bir cep çakısıdır: gündelik işler için çok araçlı, "
+"küçük bir uygulama. Metinler düzenleyicide yerinde değişir ve "
+"bilgisayarından hiç çıkmaz."
 
 #: data/io.github.sabriunal.caki.metainfo.xml.in:14
 msgid ""
@@ -68,22 +68,36 @@ msgid "Beautify and minify JavaScript and CSS"
 msgstr "JavaScript ve CSS güzelleştirme ve küçültme"
 
 #: data/io.github.sabriunal.caki.metainfo.xml.in:18
+msgid "Compute SHA-256 and other checksums of files and downloads"
+msgstr "Dosyaların ve indirmelerin SHA-256 ve diğer hash değerlerini hesaplama"
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:19
+msgid "Sort the tags of AppStream metainfo files by importance"
+msgstr "AppStream metainfo dosyalarındaki etiketleri önem sırasına dizme"
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:20
+msgid "Make the sources of a Flatpak manifest from the names of NuGet packages"
+msgstr ""
+"NuGet paketlerinin adlarından Flatpak manifestosu için kaynak listesi "
+"oluşturma"
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:21
 msgid "Pick a color theme such as Dracula, Nord or Solarized"
 msgstr "Dracula, Nord veya Solarized gibi renk temaları"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:28
+#: data/io.github.sabriunal.caki.metainfo.xml.in:31
 msgid "A Flatpak manifest converted from JSON to YAML"
 msgstr "JSON’dan YAML’ye dönüştürülmüş bir Flatpak manifestosu"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:32
+#: data/io.github.sabriunal.caki.metainfo.xml.in:35
 msgid "The same in the dark theme"
 msgstr "Aynı dönüşüm, koyu temada"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:36
+#: data/io.github.sabriunal.caki.metainfo.xml.in:39
 msgid "Some of the color themes"
 msgstr "Renk temalarından bazıları"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:57
+#: data/io.github.sabriunal.caki.metainfo.xml.in:60
 msgid "The first version."
 msgstr "İlk sürüm."
 
@@ -110,6 +124,43 @@ msgstr "Küçültücüler"
 #: src/core/categories.h:14
 msgid "Beautifiers"
 msgstr "Güzelleştiriciler"
+
+#: src/core/categories.h:15 src/ui/qml/FileList.qml:34
+msgid "Files"
+msgstr "Dosyalar"
+
+#: src/core/categories.h:16
+msgid "Flatpak"
+msgstr "Flatpak"
+
+#: src/core/checksum.cpp:61
+msgid "This algorithm is not available"
+msgstr "Bu algoritma kullanılamıyor"
+
+#: src/core/checksum.cpp:133
+msgid "This is a folder"
+msgstr "Bu bir klasör"
+
+#: src/core/checksum.cpp:133
+msgid "This is not a regular file"
+msgstr "Bu normal bir dosya değil"
+
+#: src/core/checksum.cpp:137 src/ui/textcontroller.cpp:319
+#: src/ui/textcontroller.cpp:324
+msgid "Could not open the file: {error}"
+msgstr "Dosya açılamadı: {error}"
+
+#: src/core/checksum.cpp:195
+msgid "The server answered: {status}"
+msgstr "Sunucunun yanıtı: {status}"
+
+#: src/core/checksum.cpp:198
+msgid "Could not download the file: {error}"
+msgstr "Dosya indirilemedi: {error}"
+
+#: src/core/checksum.cpp:202
+msgid "The download is incomplete"
+msgstr "İndirme eksik kaldı"
 
 #: src/core/css.cpp:40 src/core/javascript.cpp:127
 msgid "Unterminated comment"
@@ -184,6 +235,56 @@ msgstr "Dizinin son öğesinden sonra virgül olamaz"
 msgid "Expected ','"
 msgstr "',' bekleniyordu"
 
+#: src/core/metainfo.cpp:118
+msgid "This is not a metainfo file: the outer tag must be <component>"
+msgstr "Bu bir metainfo dosyası değil: en dıştaki etiket <component> olmalı"
+
+#: src/core/metainfo.cpp:125
+msgid "There is text outside of the tags: {text}"
+msgstr "Etiketlerin dışında metin var: {text}"
+
+#: src/core/metainfo.cpp:408
+msgid ""
+"The outdated <developer_name> was removed, because there is a <developer>"
+msgstr "Zaten <developer> bulunduğu için eskimiş <developer_name> silindi"
+
+#: src/core/metainfo.cpp:424
+msgid ""
+"The outdated <developer_name> became <developer>, which still needs an id"
+msgstr ""
+"Eskimiş <developer_name>, <developer> bloğuna dönüştürüldü; bloğa bir id "
+"eklenmesi gerekiyor"
+
+#: src/core/metainfo.cpp:425
+msgid "The outdated <developer_name> became <developer>. Check its id: {id}"
+msgstr ""
+"Eskimiş <developer_name>, <developer> bloğuna dönüştürüldü. id değerini "
+"kontrol et: {id}"
+
+#: src/core/metainfo.cpp:440
+msgid "A repeated <launchable> was removed: {id}"
+msgstr "Yinelenen <launchable> silindi: {id}"
+
+#: src/core/metainfo.cpp:460
+msgid ""
+"Flathub accepts only one <launchable>, but there are {count}. Keep the main "
+"one, probably {id}"
+msgstr ""
+"Flathub yalnızca bir <launchable> kabul ediyor, burada {count} tane var. "
+"Asıl olanı bırak, büyük olasılıkla: {id}"
+
+#: src/core/metainfo.cpp:492
+msgid "Required tags are missing: {tags}"
+msgstr "Eksik zorunlu etiketler: {tags}"
+
+#: src/core/metainfo.cpp:702
+msgid "Outdated parts were replaced: {changes}"
+msgstr "Eskimiş kısımlar değiştirildi: {changes}"
+
+#: src/core/nuget.cpp:28
+msgid "This is not the name of a package: {name}"
+msgstr "Bu bir paket adı değil: {name}"
+
 #: src/core/tool.cpp:44
 msgid "The text contains invalid Unicode characters"
 msgstr "Metin geçersiz Unicode karakterleri içeriyor"
@@ -208,11 +309,11 @@ msgstr "Yok (küçült)"
 msgid "Indent"
 msgstr "Girinti"
 
-#: src/core/tool.cpp:127
+#: src/core/tool.cpp:132
 msgid "Unexpected error: {error}"
 msgstr "Beklenmeyen hata: {error}"
 
-#: src/core/tool.h:115
+#: src/core/tool.h:119
 msgid "Format"
 msgstr "Biçimlendir"
 
@@ -220,7 +321,7 @@ msgstr "Biçimlendir"
 msgid "Invalid schema: {error}"
 msgstr "Şema geçersiz: {error}"
 
-#: src/core/xml.cpp:186
+#: src/core/xml.cpp:193
 msgid "Could not read the schema: {error}"
 msgstr "Şema dosyası okunamadı: {error}"
 
@@ -272,6 +373,56 @@ msgstr "Dönüştür"
 #: src/tools/converttools.cpp:22
 msgid "Direction"
 msgstr "Yön"
+
+#: src/tools/filetools.cpp:17
+msgid "File Checksums"
+msgstr "Dosya Hash Değerleri"
+
+#: src/tools/filetools.cpp:19
+msgid ""
+"Computes the hash of files and downloads. A download is only read, not saved."
+msgstr ""
+"Dosyaların ve indirmelerin hash değerini hesaplar. İndirilen dosya yalnızca "
+"okunur, kaydedilmez."
+
+#: src/tools/filetools.cpp:21
+msgid "Algorithm"
+msgstr "Algoritma"
+
+#: src/tools/flatpaktools.cpp:16
+msgid "Sort MetaInfo"
+msgstr "MetaInfo Sırala"
+
+#: src/tools/flatpaktools.cpp:18
+msgid ""
+"Sorts the tags of an AppStream metainfo file by importance, updates old "
+"formats and tells which required tags are missing."
+msgstr ""
+"AppStream metainfo dosyasındaki etiketleri önem sırasına dizer, eski "
+"biçimleri günceller, eksik zorunlu etiketleri bildirir."
+
+#: src/tools/flatpaktools.cpp:19
+msgid "Sort"
+msgstr "Sırala"
+
+#: src/tools/flatpaktools.cpp:24
+msgid "Line length"
+msgstr "Satır uzunluğu"
+
+#: src/tools/flatpaktools.cpp:24
+msgid "Do not wrap"
+msgstr "Satırları bölme"
+
+#: src/tools/flatpaktools.cpp:42
+msgid "NuGet Sources"
+msgstr "NuGet Kaynakları"
+
+#: src/tools/flatpaktools.cpp:44
+msgid ""
+"Makes the sources of a Flatpak manifest from the names of NuGet packages."
+msgstr ""
+"NuGet paketlerinin adlarından Flatpak manifestosu için kaynak listesi "
+"oluşturur."
 
 #: src/tools/jsontools.cpp:11
 msgid "Allow comments"
@@ -399,29 +550,106 @@ msgstr "flatpak-json2yaml, JSON → YAML dönüşümünün temeli"
 msgid "js-beautify, which indents JavaScript and CSS"
 msgstr "JavaScript ve CSS girintilerini yapan js-beautify"
 
-#: src/ui/backend.cpp:78
+#: src/ui/backend.cpp:91
 msgid "Color Theme"
 msgstr "Renk Teması"
 
-#: src/ui/backend.cpp:80
+#: src/ui/backend.cpp:93
 msgid "Follow System"
 msgstr "Sistemi İzle"
 
-#: src/ui/backend.cpp:81
+#: src/ui/backend.cpp:94
 msgid "Light"
 msgstr "Açık"
 
-#: src/ui/backend.cpp:82
+#: src/ui/backend.cpp:95
 msgid "Dark"
 msgstr "Koyu"
 
-#: src/ui/backend.cpp:84
+#: src/ui/backend.cpp:97
 msgid "Dark Themes"
 msgstr "Koyu Temalar"
 
-#: src/ui/backend.cpp:85
+#: src/ui/backend.cpp:98
 msgid "Light Themes"
 msgstr "Açık Temalar"
+
+#: src/ui/checksumcontroller.cpp:47
+msgid "This is not a web address: {address}"
+msgstr "Bu bir web adresi değil: {address}"
+
+#: src/ui/listcontroller.cpp:214
+msgid "There is no such package or version"
+msgstr "Böyle bir paket ya da sürüm yok"
+
+#: src/ui/listcontroller.cpp:334
+msgid "Not finished, because Caki was closed. Add it again to compute it."
+msgstr "Çakı kapatıldığı için tamamlanmadı. Hesaplamak için yeniden ekle."
+
+#: src/ui/nugetcontroller.cpp:31
+msgid "This is not a version: {version}"
+msgstr "Bu bir sürüm değil: {version}"
+
+#: src/ui/nugetcontroller.cpp:60
+msgid "Enter the version of the packages first"
+msgstr "Önce paketlerin sürümünü yaz"
+
+#: src/ui/qml/ChecksumView.qml:25
+msgid "Add Files"
+msgstr "Dosya Ekle"
+
+#: src/ui/qml/ChecksumView.qml:54 src/ui/qml/ChecksumView.qml:61
+msgid "URL"
+msgstr "URL"
+
+#: src/ui/qml/ChecksumView.qml:68
+msgid "Download and Compute"
+msgstr "İndir ve Hesapla"
+
+#: src/ui/qml/ChecksumView.qml:85
+msgid "Add Files…"
+msgstr "Dosya Ekle…"
+
+#: src/ui/qml/ChecksumView.qml:93
+msgid "Copy All"
+msgstr "Tümünü Kopyala"
+
+#: src/ui/qml/ChecksumView.qml:94
+msgid "Copy the list as sha256sum writes it"
+msgstr "Listeyi sha256sum biçiminde kopyala"
+
+#: src/ui/qml/ChecksumView.qml:105 src/ui/qml/NugetView.qml:118
+#: src/ui/qml/TextView.qml:69
+msgid "Clear"
+msgstr "Temizle"
+
+#: src/ui/qml/ChecksumView.qml:120
+msgid "Add files or drop them here"
+msgstr "Dosya ekle ya da buraya bırak"
+
+#: src/ui/qml/ChecksumView.qml:121
+msgid "Or enter the URL of a file above."
+msgstr "Ya da yukarıya bir dosyanın URL’sini yaz."
+
+#: src/ui/qml/FileList.qml:17 src/ui/qml/TextView.qml:37
+msgid "Copied"
+msgstr "Kopyalandı"
+
+#: src/ui/qml/FileList.qml:81
+msgid "Hash"
+msgstr "Hash"
+
+#: src/ui/qml/FileList.qml:109 src/ui/qml/TextView.qml:30
+msgid "Copy"
+msgstr "Kopyala"
+
+#: src/ui/qml/FileList.qml:122
+msgid "Cancel"
+msgstr "İptal"
+
+#: src/ui/qml/FileList.qml:122 src/ui/qml/OptionsBar.qml:117
+msgid "Remove"
+msgstr "Kaldır"
 
 #: src/ui/qml/Main.qml:74
 msgid "Tools"
@@ -435,13 +663,48 @@ msgstr "Ayarlar"
 msgid "About Caki"
 msgstr "Çakı Hakkında"
 
+#: src/ui/qml/NugetView.qml:26 src/ui/qml/TextView.qml:83
+msgid "Save File"
+msgstr "Dosyayı Kaydet"
+
+#: src/ui/qml/NugetView.qml:47 src/ui/qml/NugetView.qml:54
+msgid "Version"
+msgstr "Sürüm"
+
+#: src/ui/qml/NugetView.qml:65 src/ui/qml/NugetView.qml:72
+msgid "Packages"
+msgstr "Paketler"
+
+#: src/ui/qml/NugetView.qml:78
+msgid "Add"
+msgstr "Ekle"
+
+#: src/ui/qml/NugetView.qml:95
+msgid "Copy JSON"
+msgstr "JSON’u Kopyala"
+
+#: src/ui/qml/NugetView.qml:96
+msgid "Copy the sources for the manifest"
+msgstr "Manifesto için kaynak listesini kopyala"
+
+#: src/ui/qml/NugetView.qml:107
+msgid "Save JSON…"
+msgstr "JSON’u Kaydet…"
+
+#: src/ui/qml/NugetView.qml:133
+msgid "Enter the names of packages"
+msgstr "Paket adlarını yaz"
+
+#: src/ui/qml/NugetView.qml:134
+msgid ""
+"Several names can be pasted at once. For another version write Name/1.2.3."
+msgstr ""
+"Birden çok adı tek seferde yapıştırabilirsin. Farklı bir sürüm için Ad/1.2.3 "
+"yaz."
+
 #: src/ui/qml/OptionsBar.qml:108
 msgid "Choose…"
 msgstr "Seç…"
-
-#: src/ui/qml/OptionsBar.qml:117
-msgid "Remove"
-msgstr "Kaldır"
 
 #: src/ui/qml/SettingsPage.qml:16
 msgid "Buttons"
@@ -455,86 +718,66 @@ msgstr "Simgelerin yanında metin göster"
 msgid "For the buttons above the editor"
 msgstr "Düzenleyicinin üstündeki düğmeler için"
 
-#: src/ui/qml/ToolView.qml:19
+#: src/ui/qml/TextView.qml:19
 msgid "Save…"
 msgstr "Kaydet…"
 
-#: src/ui/qml/ToolView.qml:30
-msgid "Copy"
-msgstr "Kopyala"
-
-#: src/ui/qml/ToolView.qml:37
-msgid "Copied"
-msgstr "Kopyalandı"
-
-#: src/ui/qml/ToolView.qml:48
+#: src/ui/qml/TextView.qml:48
 msgid "Change the text here (Ctrl+Enter)"
 msgstr "Metni burada değiştir (Ctrl+Enter)"
 
-#: src/ui/qml/ToolView.qml:54
+#: src/ui/qml/TextView.qml:54
 msgid "Open…"
 msgstr "Aç…"
 
-#: src/ui/qml/ToolView.qml:62
+#: src/ui/qml/TextView.qml:62
 msgid "Paste"
 msgstr "Yapıştır"
 
-#: src/ui/qml/ToolView.qml:63
+#: src/ui/qml/TextView.qml:63
 msgid "Replace the text with the clipboard"
 msgstr "Metni panodakiyle değiştir"
 
-#: src/ui/qml/ToolView.qml:69
-msgid "Clear"
-msgstr "Temizle"
-
-#: src/ui/qml/ToolView.qml:78
+#: src/ui/qml/TextView.qml:78
 msgid "Open File"
 msgstr "Dosya Aç"
 
-#: src/ui/qml/ToolView.qml:83
-msgid "Save File"
-msgstr "Dosyayı Kaydet"
-
-#: src/ui/qml/ToolView.qml:132
+#: src/ui/qml/TextView.qml:132
 msgid "Text"
 msgstr "Metin"
 
-#: src/ui/qml/ToolView.qml:134
+#: src/ui/qml/TextView.qml:134
 msgid "Paste text or drop a file here…"
 msgstr "Metni buraya yapıştır ya da bir dosya bırak…"
 
-#: src/ui/toolcontroller.cpp:46
+#: src/ui/textcontroller.cpp:46
 msgid "Line {line}, column {column}"
 msgstr "Satır {line}, sütun {column}"
 
-#: src/ui/toolcontroller.cpp:46
+#: src/ui/textcontroller.cpp:46
 msgid "Line {line}"
 msgstr "Satır {line}"
 
-#: src/ui/toolcontroller.cpp:329
+#: src/ui/textcontroller.cpp:261
 msgid "… {count} more message"
 msgid_plural "… {count} more messages"
 msgstr[0] "… {count} ileti daha var"
 msgstr[1] "… {count} ileti daha var"
 
-#: src/ui/toolcontroller.cpp:387 src/ui/toolcontroller.cpp:392
-msgid "Could not open the file: {error}"
-msgstr "Dosya açılamadı: {error}"
-
-#: src/ui/toolcontroller.cpp:397
+#: src/ui/textcontroller.cpp:329
 msgid "Not a text file, or its encoding is unknown:"
 msgstr "Dosya metin değil ya da kodlaması tanınmıyor:"
 
-#: src/ui/toolcontroller.cpp:438
+#: src/ui/textcontroller.cpp:370
 msgid "output"
 msgstr "çıktı"
 
-#: src/ui/toolcontroller.cpp:456
+#: src/ui/textcontroller.cpp:391
 msgid ""
 "The text cannot be written in the encoding given in the XML declaration. "
 "Change the declaration to UTF-8."
 msgstr "Metin, XML bildirimindeki kodlamayla yazılamıyor. Bildirimi UTF-8 yap."
 
-#: src/ui/toolcontroller.cpp:463
+#: src/ui/toolcontroller.cpp:103
 msgid "Could not save the file: {error}"
 msgstr "Dosya kaydedilemedi: {error}"

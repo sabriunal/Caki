@@ -49,8 +49,10 @@ Kirigami.Page {
                 active: false
                 onCurrentChanged: active = active || current
                 Component.onCompleted: active = active || current
-                sourceComponent: ToolView {
-                    tool: modelData
+                onActiveChanged: {
+                    if (active) {
+                        setSource(modelData.view, { tool: modelData });
+                    }
                 }
             }
         }

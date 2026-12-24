@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffd5d2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#4a151b" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Caki formats, validates, converts and minifies JSON, YAML, XML, JavaScript and CSS on the Linux desktop.">
+<meta name="description" content="Caki formats, validates and converts JSON, YAML, XML, JavaScript and CSS and computes checksums on the Linux desktop.">
 <meta property="og:title" content="Caki">
 <meta property="og:description" content="A pocket knife for developers">
 <meta property="og:image" content="@URL@/images/light.png">
@@ -99,7 +99,7 @@
   <div class="intro wrap">
     <img src="images/icon.svg" width="152" height="152" alt="">
     <h1><span lang="en">Caki</span><span lang="tr">Çakı</span></h1>
-    <p class="lead" lang="en"><strong>A pocket knife for developers</strong> Formats, validates, converts and minifies JSON, YAML, XML, JavaScript and CSS.</p><p class="lead" lang="tr"><strong>Geliştiriciler için bir cep çakısı</strong> JSON, YAML, XML, JavaScript ve CSS metinlerini biçimlendirir, doğrular, dönüştürür ve küçültür.</p>
+    <p class="lead" lang="en"><strong>A pocket knife for developers</strong> Formats, validates and converts JSON, YAML, XML, JavaScript and CSS, and computes checksums of files.</p><p class="lead" lang="tr"><strong>Geliştiriciler için bir cep çakısı</strong> JSON, YAML, XML, JavaScript ve CSS metinlerini biçimlendirir, doğrular ve dönüştürür, dosyaların hash değerini hesaplar.</p>
     <div class="actions">
       <a class="button" href="io.github.sabriunal.caki.flatpakref"><span lang="en">Install</span><span lang="tr">Kur</span></a>
       <a class="button second" href="https://github.com/sabriunal/Caki"><span lang="en">Source code</span><span lang="tr">Kaynak kod</span></a>

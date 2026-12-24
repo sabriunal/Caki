@@ -2,10 +2,10 @@
 Type=Application
 Name=Caki
 GenericName=Developer Toolbox
-Comment=Format, validate and convert JSON, YAML, XML, JavaScript and CSS
+Comment=Format, validate and convert code, and compute checksums
 Exec=caki
 Icon=io.github.sabriunal.caki
 Terminal=false
 Categories=Qt;KDE;Development;
-Keywords=json;yaml;xml;javascript;css;formatter;minify;beautify;prettify;validator;lint;xsd;converter;flatpak;manifest;
+Keywords=json;yaml;xml;javascript;css;formatter;minify;beautify;prettify;validator;lint;xsd;converter;checksum;hash;sha256;md5;flatpak;manifest;
 StartupWMClass=caki
