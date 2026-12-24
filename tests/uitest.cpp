@@ -11,6 +11,7 @@
 
 #include <QApplication>
 #include <QClipboard>
+#include <QMimeData>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -554,6 +555,39 @@ private Q_SLOTS:
         controller = open();
         QCOMPARE(controller->files()->rowCount(), 0);
         QVERIFY(!controller->isReady());
+    }
+
+    void dropFiles_data()
+    {
+        // Without the portal, or with a key it does not know, the paths have to do.
+        QTest::addColumn<QByteArray>("key");
+        QTest::newRow("paths") << QByteArray();
+        QTest::newRow("unknown key") << QByteArray("0\0", 2);
+    }
+
+    void dropFiles()
+    {
+        QFETCH(const QByteArray, key);
+        write(path(u"a.json"_s), "[1]");
+        QMimeData data;
+        data.setUrls({QUrl::fromLocalFile(path(u"a.json"_s))});
+        if (!key.isEmpty()) {
+            data.setData(u"application/vnd.portal.filetransfer"_s, key);
+        }
+        const auto drop = [&](const QQuickItem *target) {
+            const QPointF place = target->mapToScene(QPointF(target->width() / 2, target->height() / 2));
+            QDragEnterEvent enter(place.toPoint(), Qt::CopyAction, &data, Qt::LeftButton, Qt::NoModifier);
+            QCoreApplication::sendEvent(window->root, &enter);
+            QDropEvent event(place, Qt::CopyAction, &data, Qt::LeftButton, Qt::NoModifier);
+            QCoreApplication::sendEvent(window->root, &event);
+        };
+        const TextController *text = window->select(u"json-format"_s);
+        drop(window->area());
+        QTRY_COMPARE(text->text(), u"[\n    1\n]\n"_s);
+        auto *checksums = window->select<ChecksumController>(u"checksum"_s);
+        drop(window->item(u"files"_s));
+        QTRY_VERIFY(checksums->isReady());
+        QCOMPARE(checksums->files()->index(0, 0).data(FileModel::Name).toString(), u"a.json"_s);
     }
 
     void metainfoSort()

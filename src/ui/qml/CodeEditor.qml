@@ -200,7 +200,8 @@ ColumnLayout {
             onDropped: drop => {
                 if (drop.hasUrls) {
                     drop.accept(Qt.CopyAction);
-                    editor.fileDropped(drop.urls[0]);
+                    const files = droppedFiles(drop.urls, drop.getDataAsString("application/vnd.portal.filetransfer") || drop.getDataAsString("application/vnd.portal.files"));
+                    editor.fileDropped(files[0]);
                 }
             }
         }

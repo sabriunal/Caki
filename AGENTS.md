@@ -249,6 +249,8 @@ SDK, that has Kirigami. Building the Flatpak runs the other tests.
 - Runtime `org.kde.Platform` 6.11, which has every library that Caki uses. Nothing is bundled.
 - Files are opened through portals, so the application has no access to the file system.
   Their paths in the sandbox mean nothing to the user, so do not show them.
+- The paths of a drop do not exist in the sandbox. `Backend::droppedFiles()` asks the portal
+  for others with the key that comes with the drop; do not use `drop.urls` directly.
 - Only the checksums of downloads and the NuGet packages need the network. Texts must never be sent anywhere.
 
 ## Releases

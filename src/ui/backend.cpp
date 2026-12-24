@@ -5,7 +5,10 @@
 #include "textcontroller.h"
 #include "theme.h"
 
+#include <KUrlMimeData>
+
 #include <QApplication>
+#include <QMimeData>
 
 namespace caki {
 
@@ -126,6 +129,20 @@ void Backend::setShowActionText(bool show)
 QString Backend::i18n(const QString &text) const
 {
     return _(text.toUtf8().constData());
+}
+
+QList<QUrl> Backend::droppedFiles(const QList<QUrl> &urls, const QString &transfer) const
+{
+    QString key = transfer;
+    key.remove(QChar::Null); // GTK sends the end of the string, too.
+    if (key.isEmpty()) {
+        return urls;
+    }
+    QMimeData data;
+    data.setUrls(urls);
+    data.setData(u"application/vnd.portal.filetransfer"_s, key.toUtf8());
+    const QList<QUrl> files = KUrlMimeData::urlsFromMimeData(&data, KUrlMimeData::PreferLocalUrls);
+    return files.isEmpty() ? urls : files;
 }
 
 void Backend::shutdown()

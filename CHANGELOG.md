@@ -13,6 +13,7 @@ released yet are under "Unreleased".
 - New tool: Sort MetaInfo sorts the tags of an AppStream metainfo file by importance, turns
   old formats such as AppData into the current one, breaks long lines and tells which required tags
   are missing
+- Files can be dropped into Caki from a file manager; the Flatpak could not find them
 - The About page and the software center link to the new web page
 
 ## 0.1.0 – 2026-12-24

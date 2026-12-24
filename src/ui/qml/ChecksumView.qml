@@ -124,7 +124,7 @@ ColumnLayout {
             anchors.fill: parent
             keys: ["text/uri-list"]
             onDropped: drop => {
-                view.tool.addFiles(drop.urls);
+                view.tool.addFiles(droppedFiles(drop.urls, drop.getDataAsString("application/vnd.portal.filetransfer") || drop.getDataAsString("application/vnd.portal.files")));
                 drop.accept(Qt.CopyAction);
             }
         }

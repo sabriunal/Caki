@@ -41,6 +41,10 @@ public:
 
     Q_INVOKABLE QString i18n(const QString &text) const;
 
+    /// The files of a drop. In the sandbox the paths in `urls` do not exist; there
+    /// the document portal has other paths for the key in `transfer`, if there is one.
+    Q_INVOKABLE QList<QUrl> droppedFiles(const QList<QUrl> &urls, const QString &transfer) const;
+
     /// Drops the work of all tools.
     void shutdown();
 
