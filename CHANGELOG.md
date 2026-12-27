@@ -3,6 +3,11 @@
 What changed for the people who use Caki, newest version first. Changes that are not
 released yet are under "Unreleased".
 
+## Unreleased
+
+- After an update, Caki no longer uses parts of the version before, with which it could fail
+  to start
+
 ## 0.2.1 – 2026-12-24
 
 - JSON ↔ YAML, Sort MetaInfo and NuGet Sources are together in the category Flatpak, which is

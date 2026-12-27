@@ -219,6 +219,8 @@ chosen with `Tool::view`.
   KSyntaxHighlighting; the scheme for the interface is derived and written to the cache.
 - Give `pushDialogLayer()` a finished page. With a component Kirigami creates the page
   outside of any window and prints warnings.
+- Qt must not keep compiled QML (`QML_DISK_CACHE` in `setupStyle()`). Files in a Flatpak all have
+  the same time, so an update would run with some QML of the version before.
 - The QML engine must be deleted before the `Backend` it is bound to; see `main()`.
 - `StartupWMClass` is `caki`, the class of the window on X11. Wayland uses the application id.
 - In a delegate `currentIndex` means that of the view, hence `contextIndex` in `Main.qml`.
