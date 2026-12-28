@@ -3,6 +3,10 @@
 What changed for the people who use Caki, newest version first. Changes that are not
 released yet are under "Unreleased".
 
+## Unreleased
+
+- The choice between light and dark is only in the menu, and no longer in the settings too
+
 ## 0.2.2 – 2026-12-29
 
 - Settings and About are in a menu at the top right, which also changes between light and dark

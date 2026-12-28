@@ -1020,26 +1020,26 @@ private Q_SLOTS:
             }
         };
         take(u"general.png"_s);
-        QVERIFY(find(dialog.page, u"mode-system"_s)->isVisible() && !find(dialog.page, u"theme-dracula"_s)->isVisible());
+        QVERIFY(find(dialog.page, u"languageSetting"_s)->isVisible() && !find(dialog.page, u"theme-dracula"_s)->isVisible());
         tabs->setProperty("currentIndex", 1);
-        QTRY_VERIFY(!find(dialog.page, u"mode-system"_s)->isVisible() && find(dialog.page, u"theme-dracula"_s)->isVisible());
+        QTRY_VERIFY(!find(dialog.page, u"languageSetting"_s)->isVisible() && find(dialog.page, u"theme-dracula"_s)->isVisible());
         auto *flickable = dialog.page->property("flickable").value<QQuickItem *>();
         QTRY_COMPARE(flickable->property("contentY").toDouble(), flickable->property("originY").toDouble() - flickable->property("topMargin").toDouble());
 
         const auto cards = [&](bool onlyChecked) {
             QStringList names;
             for (const QQuickItem *item : itemsOf(dialog.page)) {
-                if ((item->objectName().startsWith("theme-"_L1) || item->objectName().startsWith("mode-"_L1)) && (!onlyChecked || item->property("checked").toBool())) {
+                if (item->objectName().startsWith("theme-"_L1) && (!onlyChecked || item->property("checked").toBool())) {
                     names.append(item->objectName());
                 }
             }
             return names;
         };
-        QCOMPARE(cards(false).size(), qsizetype(3 + 2 + theme::themes().size()));
-        QCOMPARE(cards(true), QStringList{u"mode-system"_s});
+        QCOMPARE(cards(false).size(), qsizetype(2 + theme::themes().size()));
+        QCOMPARE(cards(true), QStringList());
         QMetaObject::invokeMethod(find(dialog.page, u"theme-dracula"_s), "click");
         QTRY_COMPARE(window->editor()->property("theme").toString(), u"Dracula"_s);
-        QCOMPARE(cards(true), (QStringList{u"mode-dark"_s, u"theme-dracula"_s}));
+        QCOMPARE(cards(true), QStringList{u"theme-dracula"_s});
         take(u"dark.png"_s);
         QVERIFY(window->editor()->property("dark").toBool() && window->isHighlighted());
         {
@@ -1048,14 +1048,14 @@ private Q_SLOTS:
             QVERIFY(!other.backend.showActionText());
         }
         // Light and dark bring back what was chosen last.
-        QMetaObject::invokeMethod(find(dialog.page, u"mode-light"_s), "click");
+        backend.setColorMode(u"light"_s);
         QCOMPARE(backend.colorTheme(), u"light"_s);
-        QMetaObject::invokeMethod(find(dialog.page, u"mode-dark"_s), "click");
+        backend.setColorMode(u"dark"_s);
         QCOMPARE(backend.colorTheme(), u"dracula"_s);
         tabs->setProperty("currentIndex", 0);
         take(u"remembered.png"_s);
         QMetaObject::invokeMethod(find(dialog.page, u"theme-dark"_s), "click"); // Breeze again
-        QCOMPARE(cards(true), (QStringList{u"mode-dark"_s, u"theme-dark"_s}));
+        QCOMPARE(cards(true), QStringList{u"theme-dark"_s});
         backend.setColorTheme(u"system"_s);
         dialog.window->close();
     }

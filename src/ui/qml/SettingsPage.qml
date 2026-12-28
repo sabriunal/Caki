@@ -24,7 +24,7 @@ FormCard.FormCardPage {
         QQC2.TabButton {
             text: i18n("General")
         }
-        // The first group is short and stands with the general settings.
+        // The first group is only in the menu; see ThemeAction.
         Repeater {
             model: colorThemes.slice(1)
 
@@ -74,7 +74,7 @@ FormCard.FormCardPage {
     }
 
     Repeater {
-        model: colorThemes
+        model: colorThemes.slice(1)
 
         ColumnLayout {
             id: group
@@ -83,15 +83,12 @@ FormCard.FormCardPage {
             required property var modelData
 
             Layout.fillWidth: true
-            Layout.topMargin: index > 0 ? Kirigami.Units.largeSpacing : 0
             spacing: 0
-            visible: tabs.currentIndex === index
+            visible: tabs.currentIndex === index + 1
 
-            FormCard.FormHeader {
-                visible: group.index === 0 // The others have it on their tab.
-                title: group.modelData.title
-            }
             FormCard.FormCard {
+                Layout.topMargin: Kirigami.Units.largeSpacing
+
                 GridLayout {
                     Layout.fillWidth: true
                     Layout.margins: Kirigami.Units.largeSpacing
@@ -106,22 +103,11 @@ FormCard.FormCardPage {
                         ThemeCard {
                             required property var modelData
 
-                            readonly property bool isMode: group.index === 0
-
-                            objectName: (isMode ? "mode-" : "theme-") + modelData.value
+                            objectName: "theme-" + modelData.value
                             Layout.fillWidth: true
-                            theme: isMode ? {
-                                text: modelData.text,
-                                previews: modePreviews[modelData.value]
-                            } : modelData
-                            checked: (isMode ? colorMode : colorTheme) === modelData.value
-                            onClicked: {
-                                if (isMode) {
-                                    colorMode = modelData.value;
-                                } else {
-                                    colorTheme = modelData.value;
-                                }
-                            }
+                            theme: modelData
+                            checked: colorTheme === modelData.value
+                            onClicked: colorTheme = modelData.value
                         }
                     }
                 }

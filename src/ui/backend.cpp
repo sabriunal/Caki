@@ -123,7 +123,7 @@ QVariantList Backend::colorThemes() const
         (theme::isDark(theme.id) ? dark : light).append(choice(theme.id, name));
     }
     return {
-        group(_("Color Theme"),
+        group({}, // only in the menu
               {
                   mode(u"system"_s, _("Follow System")),
                   mode(u"light"_s, _("Light")),

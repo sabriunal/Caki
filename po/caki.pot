@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 00:14+0300\n"
+"POT-Creation-Date: 2026-12-29 00:41+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -555,10 +555,6 @@ msgstr ""
 
 #: src/ui/application.cpp:66
 msgid "js-beautify, which indents JavaScript and CSS"
-msgstr ""
-
-#: src/ui/backend.cpp:126
-msgid "Color Theme"
 msgstr ""
 
 #: src/ui/backend.cpp:128 src/ui/language.cpp:44

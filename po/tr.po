@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 00:14+0300\n"
+"POT-Creation-Date: 2026-12-29 00:41+0300\n"
 "PO-Revision-Date: 2026-12-23 23:00+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Turkish\n"
@@ -588,10 +588,6 @@ msgstr "flatpak-json2yaml, JSON → YAML dönüşümünün temeli"
 msgid "js-beautify, which indents JavaScript and CSS"
 msgstr "JavaScript ve CSS girintilerini yapan js-beautify"
 
-#: src/ui/backend.cpp:126
-msgid "Color Theme"
-msgstr "Renk Teması"
-
 #: src/ui/backend.cpp:128 src/ui/language.cpp:44
 msgid "Follow System"
 msgstr "Sistemi İzle"
@@ -870,6 +866,9 @@ msgstr "Metin, XML bildirimindeki kodlamayla yazılamıyor. Bildirimi UTF-8 yap.
 #: src/ui/toolcontroller.cpp:103
 msgid "Could not save the file: {error}"
 msgstr "Dosya kaydedilemedi: {error}"
+
+#~ msgid "Color Theme"
+#~ msgstr "Renk Teması"
 
 #~ msgid "For the buttons above the editor"
 #~ msgstr "Düzenleyicinin üstündeki düğmeler için"

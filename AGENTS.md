@@ -37,7 +37,7 @@ Undo brings the text from before a tool back. Comments are lost when converting.
 - The buttons above the editor are on the left and have text beside their icons by default.
   That and the color theme are in the settings. Themes are chosen from
   cards with a preview, not from a drop-down list. The settings have tabs, as in Civi: General, dark
-  and light themes. Light and Dark under General are the theme of this kind chosen last
+  and light themes. Light and Dark are only in the menu, and are the theme of this kind chosen last
   (`colorMode`); Breeze itself is the first one on each tab.
 - The translations of Kirigami are loaded before the interface (`loadLibraryTranslations()`), or the first
   window has English tooltips and menus. Actions take `standardKeys(StandardKey.Open)` and not the
