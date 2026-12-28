@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 04:14+0300\n"
+"POT-Creation-Date: 2026-12-27 21:55+0300\n"
 "PO-Revision-Date: 2026-12-23 23:00+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Turkish\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: data/io.github.sabriunal.caki.desktop.in:3
-#: data/io.github.sabriunal.caki.metainfo.xml.in:8 src/ui/application.cpp:25
+#: data/io.github.sabriunal.caki.metainfo.xml.in:8 src/ui/application.cpp:31
 #: src/ui/qml/Main.qml:12 src/ui/qml/Main.qml:58
 msgid "Caki"
 msgstr "Çakı"
@@ -571,39 +571,39 @@ msgstr "XML sözdizimi geçerli"
 msgid "XML matches the schema"
 msgstr "XML şemaya uygun"
 
-#: src/ui/application.cpp:25
+#: src/ui/application.cpp:31
 msgid "A pocket knife for developers."
 msgstr "Geliştiriciler için bir cep çakısı."
 
-#: src/ui/application.cpp:31
+#: src/ui/application.cpp:37
 msgid "flatpak-json2yaml, the basis of the JSON → YAML conversion"
 msgstr "flatpak-json2yaml, JSON → YAML dönüşümünün temeli"
 
-#: src/ui/application.cpp:32
+#: src/ui/application.cpp:38
 msgid "js-beautify, which indents JavaScript and CSS"
 msgstr "JavaScript ve CSS girintilerini yapan js-beautify"
 
-#: src/ui/backend.cpp:94
+#: src/ui/backend.cpp:99
 msgid "Color Theme"
 msgstr "Renk Teması"
 
-#: src/ui/backend.cpp:96
+#: src/ui/backend.cpp:101
 msgid "Follow System"
 msgstr "Sistemi İzle"
 
-#: src/ui/backend.cpp:97
+#: src/ui/backend.cpp:102
 msgid "Light"
 msgstr "Açık"
 
-#: src/ui/backend.cpp:98
+#: src/ui/backend.cpp:103
 msgid "Dark"
 msgstr "Koyu"
 
-#: src/ui/backend.cpp:100
+#: src/ui/backend.cpp:105
 msgid "Dark Themes"
 msgstr "Koyu Temalar"
 
-#: src/ui/backend.cpp:101
+#: src/ui/backend.cpp:106
 msgid "Light Themes"
 msgstr "Açık Temalar"
 
@@ -739,15 +739,15 @@ msgstr ""
 msgid "Choose…"
 msgstr "Seç…"
 
-#: src/ui/qml/SettingsPage.qml:16
-msgid "Buttons"
-msgstr "Düğmeler"
+#: src/ui/qml/SettingsPage.qml:25
+msgid "General"
+msgstr "Genel"
 
-#: src/ui/qml/SettingsPage.qml:21
+#: src/ui/qml/SettingsPage.qml:49
 msgid "Show text beside the icons"
 msgstr "Simgelerin yanında metin göster"
 
-#: src/ui/qml/SettingsPage.qml:22
+#: src/ui/qml/SettingsPage.qml:50
 msgid "For the buttons above the editor"
 msgstr "Düzenleyicinin üstündeki düğmeler için"
 
@@ -814,3 +814,6 @@ msgstr "Metin, XML bildirimindeki kodlamayla yazılamıyor. Bildirimi UTF-8 yap.
 #: src/ui/toolcontroller.cpp:103
 msgid "Could not save the file: {error}"
 msgstr "Dosya kaydedilemedi: {error}"
+
+#~ msgid "Buttons"
+#~ msgstr "Düğmeler"

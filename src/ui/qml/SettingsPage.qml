@@ -12,16 +12,45 @@ FormCard.FormCardPage {
     objectName: "settingsPage"
     title: i18n("Settings")
 
-    FormCard.FormHeader {
-        title: i18n("Buttons")
+    // Without the color themes, there is nothing to choose between.
+    header: QQC2.TabBar {
+        id: tabs
+
+        objectName: "settingsTabs"
+        visible: count > 1
+        // From the top, when the other tab has its place
+        onCurrentIndexChanged: Qt.callLater(() => page.flickable.contentY = page.flickable.originY - page.flickable.topMargin)
+
+        QQC2.TabButton {
+            text: i18n("General")
+        }
+        // The first group is short and stands with the general settings.
+        Repeater {
+            model: colorThemes.slice(1)
+
+            QQC2.TabButton {
+                required property var modelData
+
+                text: modelData.title
+            }
+        }
     }
-    FormCard.FormCard {
-        FormCard.FormSwitchDelegate {
-            objectName: "actionTextSetting"
-            text: i18n("Show text beside the icons")
-            description: i18n("For the buttons above the editor")
-            checked: showActionText
-            onToggled: showActionText = checked
+
+    ColumnLayout {
+        Layout.fillWidth: true
+        spacing: 0
+        visible: tabs.currentIndex === 0
+
+        FormCard.FormCard {
+            Layout.topMargin: Kirigami.Units.largeSpacing
+
+            FormCard.FormSwitchDelegate {
+                objectName: "actionTextSetting"
+                text: i18n("Show text beside the icons")
+                description: i18n("For the buttons above the editor")
+                checked: showActionText
+                onToggled: showActionText = checked
+            }
         }
     }
 
@@ -31,12 +60,16 @@ FormCard.FormCardPage {
         ColumnLayout {
             id: group
 
+            required property int index
             required property var modelData
 
             Layout.fillWidth: true
+            Layout.topMargin: index > 0 ? Kirigami.Units.largeSpacing : 0
             spacing: 0
+            visible: tabs.currentIndex === index
 
             FormCard.FormHeader {
+                visible: group.index === 0 // The others have it on their tab.
                 title: group.modelData.title
             }
             FormCard.FormCard {
@@ -54,11 +87,22 @@ FormCard.FormCardPage {
                         ThemeCard {
                             required property var modelData
 
-                            objectName: "theme-" + modelData.value
+                            readonly property bool isMode: group.index === 0
+
+                            objectName: (isMode ? "mode-" : "theme-") + modelData.value
                             Layout.fillWidth: true
-                            theme: modelData
-                            checked: colorTheme === modelData.value
-                            onClicked: colorTheme = modelData.value
+                            theme: isMode ? {
+                                text: modelData.text,
+                                previews: modePreviews[modelData.value]
+                            } : modelData
+                            checked: (isMode ? colorMode : colorTheme) === modelData.value
+                            onClicked: {
+                                if (isMode) {
+                                    colorMode = modelData.value;
+                                } else {
+                                    colorTheme = modelData.value;
+                                }
+                            }
                         }
                     }
                 }

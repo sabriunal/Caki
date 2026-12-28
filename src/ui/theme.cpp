@@ -161,6 +161,12 @@ bool exists(const QString &id)
     return id == "light"_L1 || id == "dark"_L1 || find(id);
 }
 
+bool isDark(const QString &id)
+{
+    const Theme *theme = find(id);
+    return theme ? isDark(QColor(theme->background)) : id == "dark"_L1;
+}
+
 QVariantMap preview(const QString &id)
 {
     const auto describe = [](const QColor &background, const QColor &window, const QColor &text, const QColor &accent, const QVariantList &marks) {
@@ -170,7 +176,6 @@ QVariantMap preview(const QString &id)
             {u"text"_s, text},
             {u"accent"_s, accent},
             {u"marks"_s, marks},
-            {u"dark"_s, isDark(background)},
         };
     };
     if (const Theme *theme = find(id)) {

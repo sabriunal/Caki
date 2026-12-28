@@ -29,6 +29,9 @@ bool isAvailable();
 /// "light" and "dark" of Breeze, and those in themes()
 bool exists(const QString &id);
 
+/// Whether the theme, which exists, has a dark background
+bool isDark(const QString &id);
+
 /// The colors to draw a small picture of the theme with
 QVariantMap preview(const QString &id);
 

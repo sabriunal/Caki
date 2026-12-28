@@ -7,7 +7,7 @@ import org.kde.kirigami as Kirigami
 QQC2.AbstractButton {
     id: card
 
-    // As in Backend.colorThemes
+    /// With `text` and `previews`, as in Backend.colorThemes
     required property var theme
 
     implicitWidth: Kirigami.Units.gridUnit * 7

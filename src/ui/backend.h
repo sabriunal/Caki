@@ -14,9 +14,13 @@ class Backend : public QObject
     Q_OBJECT
     Q_PROPERTY(QVariantList tools READ tools CONSTANT)
     Q_PROPERTY(int currentIndex READ currentIndex WRITE setCurrentIndex NOTIFY currentIndexChanged)
-    /// Groups of choices for colorTheme; empty if Breeze is not installed.
-    /// Each choice has the previews to draw: two for the one that follows the system.
+    /// Groups of choices, empty if Breeze is not installed: first those for colorMode, whose
+    /// previews are in modePreviews, then the dark and the light ones for colorTheme.
     Q_PROPERTY(QVariantList colorThemes READ colorThemes CONSTANT)
+    /// "system", "light" or "dark". The last two bring back the theme of this kind chosen last.
+    Q_PROPERTY(QString colorMode READ colorMode WRITE setColorMode NOTIFY colorThemeChanged)
+    /// What to draw for each mode: two previews for the one that follows the system
+    Q_PROPERTY(QVariantMap modePreviews READ modePreviews NOTIFY colorThemeChanged)
     Q_PROPERTY(QString colorTheme READ colorTheme WRITE setColorTheme NOTIFY colorThemeChanged)
     Q_PROPERTY(QString syntaxTheme READ syntaxTheme NOTIFY colorThemeChanged)
     /// Whether the buttons above the editor have text beside their icons
@@ -32,6 +36,9 @@ public:
     int currentIndex() const { return m_index; }
     void setCurrentIndex(int index);
     QVariantList colorThemes() const;
+    QString colorMode() const;
+    void setColorMode(const QString &mode);
+    QVariantMap modePreviews() const;
     QString colorTheme() const { return m_theme; }
     void setColorTheme(const QString &id);
     QString syntaxTheme() const;
@@ -54,12 +61,17 @@ Q_SIGNALS:
     void showActionTextChanged();
 
 private:
+    void rememberTheme();
+
     const ToolList m_tools;
     QSettings m_settings;
     QThreadPool m_pool;
     QList<ToolController *> m_controllers;
     int m_index = 0;
     QString m_theme;
+    // Chosen last, for colorMode
+    QString m_lightTheme;
+    QString m_darkTheme;
     bool m_showActionText;
 };
 

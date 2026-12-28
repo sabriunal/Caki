@@ -35,7 +35,14 @@ Backend::Backend(ToolList tools)
             break;
         }
     }
+    const auto lastTheme = [this](const QString &mode) {
+        const QString id = m_settings.value(mode + "Theme"_L1).toString();
+        return theme::exists(id) && theme::isDark(id) == (mode == "dark"_L1) ? id : mode;
+    };
+    m_lightTheme = lastTheme(u"light"_s);
+    m_darkTheme = lastTheme(u"dark"_s);
     if (theme::exists(m_theme)) {
+        rememberTheme(); // It may be from a version that did not do so.
         theme::apply(qApp, m_theme);
     } else {
         m_theme = u"system"_s;
@@ -72,34 +79,61 @@ QVariantList Backend::colorThemes() const
     if (!theme::isAvailable()) {
         return {};
     }
-    const auto choice = [](const QString &value, const QString &text, const QStringList &previews) {
-        QVariantList colors;
-        for (const QString &id : previews) {
-            colors.append(theme::preview(id));
-        }
-        return QVariantMap{{u"value"_s, value}, {u"text"_s, text}, {u"previews"_s, colors}};
+    const auto choice = [](const QString &id, const QString &name) {
+        return QVariantMap{{u"value"_s, id}, {u"text"_s, name}, {u"previews"_s, QVariantList{theme::preview(id)}}};
+    };
+    const auto mode = [](const QString &value, const QString &text) {
+        return QVariantMap{{u"value"_s, value}, {u"text"_s, text}};
     };
     const auto group = [](const QString &title, const QVariantList &themes) {
         return QVariantMap{{u"title"_s, title}, {u"themes"_s, themes}};
     };
 
-    QVariantList dark;
-    QVariantList light;
+    QVariantList dark{choice(u"dark"_s, u"Breeze Dark"_s)};
+    QVariantList light{choice(u"light"_s, u"Breeze Light"_s)};
     for (const theme::Theme &theme : theme::themes()) {
         const QString name = theme.name.first(1).toUpper() + theme.name.sliced(1);
-        const bool isDark = theme::preview(theme.id)[u"dark"_s].toBool();
-        (isDark ? dark : light).append(choice(theme.id, name, {theme.id}));
+        (theme::isDark(theme.id) ? dark : light).append(choice(theme.id, name));
     }
     return {
         group(_("Color Theme"),
               {
-                  choice(u"system"_s, _("Follow System"), {u"light"_s, u"dark"_s}),
-                  choice(u"light"_s, _("Light"), {u"light"_s}),
-                  choice(u"dark"_s, _("Dark"), {u"dark"_s}),
+                  mode(u"system"_s, _("Follow System")),
+                  mode(u"light"_s, _("Light")),
+                  mode(u"dark"_s, _("Dark")),
               }),
         group(_("Dark Themes"), dark),
         group(_("Light Themes"), light),
     };
+}
+
+QString Backend::colorMode() const
+{
+    return !theme::exists(m_theme) ? u"system"_s : theme::isDark(m_theme) ? u"dark"_s : u"light"_s;
+}
+
+void Backend::setColorMode(const QString &mode)
+{
+    setColorTheme(mode == "light"_L1 ? m_lightTheme : mode == "dark"_L1 ? m_darkTheme : u"system"_s);
+}
+
+QVariantMap Backend::modePreviews() const
+{
+    // The colors of the desktop are not known here.
+    return {
+        {u"system"_s, QVariantList{theme::preview(u"light"_s), theme::preview(u"dark"_s)}},
+        {u"light"_s, QVariantList{theme::preview(m_lightTheme)}},
+        {u"dark"_s, QVariantList{theme::preview(m_darkTheme)}},
+    };
+}
+
+void Backend::rememberTheme()
+{
+    if (theme::exists(m_theme)) {
+        const bool dark = theme::isDark(m_theme);
+        (dark ? m_darkTheme : m_lightTheme) = m_theme;
+        m_settings.setValue(dark ? "darkTheme"_L1 : "lightTheme"_L1, m_theme);
+    }
 }
 
 void Backend::setColorTheme(const QString &id)
@@ -107,6 +141,7 @@ void Backend::setColorTheme(const QString &id)
     if (id != m_theme) {
         m_theme = id;
         m_settings.setValue("theme"_L1, id);
+        rememberTheme();
         theme::apply(qApp, id);
         Q_EMIT colorThemeChanged();
     }

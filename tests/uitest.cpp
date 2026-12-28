@@ -834,33 +834,92 @@ private Q_SLOTS:
             }
         }
         for (const QString &text : {u"Format"_s, u"Open…"_s, u"Paste"_s, u"Clear"_s, u"Save…"_s, u"Copy"_s}) {
-            QVERIFY2(labels.contains(text), qPrintable(text));
+            QVERIFY2(labels.contains(backend.i18n(text)), qPrintable(text));
         }
         QMetaObject::invokeMethod(find(dialog.page, u"actionTextSetting"_s), "click");
         QVERIFY(!backend.showActionText());
 
+        // The themes have tabs, each of which starts at its top.
+        QQuickItem *tabs = find(dialog.page, u"settingsTabs"_s);
+        QCOMPARE(tabs->property("count").toInt(), 3);
+        const auto take = [&](const QString &name) {
+            if (const QString folder = qEnvironmentVariable("CAKI_PICTURES"); !folder.isEmpty()) {
+                QTest::qWait(500);
+                dialog.page->window()->grabWindow().save(folder + u'/' + name);
+            }
+        };
+        take(u"general.png"_s);
+        QVERIFY(find(dialog.page, u"mode-system"_s)->isVisible() && !find(dialog.page, u"theme-dracula"_s)->isVisible());
+        tabs->setProperty("currentIndex", 1);
+        QTRY_VERIFY(!find(dialog.page, u"mode-system"_s)->isVisible() && find(dialog.page, u"theme-dracula"_s)->isVisible());
+        auto *flickable = dialog.page->property("flickable").value<QQuickItem *>();
+        QTRY_COMPARE(flickable->property("contentY").toDouble(), flickable->property("originY").toDouble() - flickable->property("topMargin").toDouble());
+
         const auto cards = [&](bool onlyChecked) {
             QStringList names;
             for (const QQuickItem *item : itemsOf(dialog.page)) {
-                if (item->objectName().startsWith("theme-"_L1) && (!onlyChecked || item->property("checked").toBool())) {
+                if ((item->objectName().startsWith("theme-"_L1) || item->objectName().startsWith("mode-"_L1)) && (!onlyChecked || item->property("checked").toBool())) {
                     names.append(item->objectName());
                 }
             }
             return names;
         };
-        QCOMPARE(cards(false).size(), qsizetype(3 + theme::themes().size()));
-        QCOMPARE(cards(true), QStringList{u"theme-system"_s});
+        QCOMPARE(cards(false).size(), qsizetype(3 + 2 + theme::themes().size()));
+        QCOMPARE(cards(true), QStringList{u"mode-system"_s});
         QMetaObject::invokeMethod(find(dialog.page, u"theme-dracula"_s), "click");
         QTRY_COMPARE(window->editor()->property("theme").toString(), u"Dracula"_s);
-        QCOMPARE(cards(true), QStringList{u"theme-dracula"_s});
+        QCOMPARE(cards(true), (QStringList{u"mode-dark"_s, u"theme-dracula"_s}));
+        take(u"dark.png"_s);
         QVERIFY(window->editor()->property("dark").toBool() && window->isHighlighted());
         {
             const Window other;
             QCOMPARE(other.backend.colorTheme(), u"dracula"_s);
             QVERIFY(!other.backend.showActionText());
         }
+        // Light and dark bring back what was chosen last.
+        QMetaObject::invokeMethod(find(dialog.page, u"mode-light"_s), "click");
+        QCOMPARE(backend.colorTheme(), u"light"_s);
+        QMetaObject::invokeMethod(find(dialog.page, u"mode-dark"_s), "click");
+        QCOMPARE(backend.colorTheme(), u"dracula"_s);
+        tabs->setProperty("currentIndex", 0);
+        take(u"remembered.png"_s);
+        QMetaObject::invokeMethod(find(dialog.page, u"theme-dark"_s), "click"); // Breeze again
+        QCOMPARE(cards(true), (QStringList{u"mode-dark"_s, u"theme-dark"_s}));
         backend.setColorTheme(u"system"_s);
         dialog.window->close();
+    }
+
+    void lightAndDarkThemesAreRemembered()
+    {
+        Backend &backend = window->backend;
+        backend.setColorTheme(u"dracula"_s);
+        backend.setColorTheme(u"solarized-light"_s);
+        QCOMPARE(backend.colorMode(), u"light"_s);
+        backend.setColorMode(u"system"_s);
+        QCOMPARE(backend.colorTheme(), u"system"_s);
+        {
+            Window other; // They are kept, too.
+            QCOMPARE(other.backend.colorMode(), u"system"_s);
+            other.backend.setColorMode(u"dark"_s);
+            QCOMPARE(other.backend.colorTheme(), u"dracula"_s);
+            other.backend.setColorMode(u"light"_s);
+            QCOMPARE(other.backend.colorTheme(), u"solarized-light"_s);
+        }
+        QSettings settings;
+        settings.setValue("darkTheme"_L1, u"solarized-light"_s); // not a dark one
+        settings.setValue("lightTheme"_L1, u"gone"_s);
+        settings.setValue("theme"_L1, u"nord"_s); // as from a version that did not remember
+        {
+            Window other;
+            QCOMPARE(other.backend.colorMode(), u"dark"_s);
+            other.backend.setColorMode(u"light"_s);
+            QCOMPARE(other.backend.colorTheme(), u"light"_s);
+            other.backend.setColorMode(u"dark"_s);
+            QCOMPARE(other.backend.colorTheme(), u"nord"_s);
+        }
+        backend.setColorTheme(u"light"_s);
+        backend.setColorTheme(u"dark"_s);
+        backend.setColorTheme(u"system"_s);
     }
 
     void themesOfKate()
