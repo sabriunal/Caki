@@ -84,6 +84,25 @@ void ToolController::setOption(const QString &key, const QVariant &value)
     optionChanged(*option);
 }
 
+void ToolController::resetOptions()
+{
+    QVariantMap changes;
+    bool format = false;
+    for (const Option &option : m_tool.options) {
+        if (option.type != Option::File && m_values[option.key] != option.defaultValue) {
+            changes[option.key] = option.defaultValue;
+            format = format || option.type == Option::Format;
+        }
+    }
+    if (!changes.isEmpty()) {
+        changeOptions(changes);
+        optionsReset(format);
+    }
+    for (const Option &option : m_tool.options) {
+        m_settings.remove(settingsKey(option));
+    }
+}
+
 void ToolController::changeOptions(const QVariantMap &changes)
 {
     m_values.insert(changes);

@@ -39,6 +39,8 @@ public:
     virtual void stop() = 0;
 
     Q_INVOKABLE void setOption(const QString &key, const QVariant &value);
+    /// All options as they were at first, but not the files.
+    void resetOptions();
 
 Q_SIGNALS:
     void optionsChanged();
@@ -50,6 +52,8 @@ protected:
     void writeFile(const QUrl &url, const QByteArray &data);
     /// Called after the user has changed an option.
     virtual void optionChanged(const Option &option) = 0;
+    /// Called after resetOptions() has changed something; `format` tells whether that was one too.
+    virtual void optionsReset(bool format) = 0;
 
     const Tool &m_tool;
     QVariantMap m_values;

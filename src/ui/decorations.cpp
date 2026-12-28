@@ -28,14 +28,21 @@ void LineDecorations::setDocument(QQuickTextDocument *document)
     }
     if (m_document) {
         m_document->textDocument()->disconnect(this);
+        m_document->textDocument()->documentLayout()->disconnect(this);
     }
     m_document = document;
     if (document) {
         connect(document->textDocument(), &QTextDocument::contentsChanged, this, [this] {
             update();
         });
+        connect(document->textDocument(), &QTextDocument::blockCountChanged, this, &LineDecorations::lineCountChanged);
+        // Lines that wrap move those below when the width changes.
+        connect(document->textDocument()->documentLayout(), &QAbstractTextDocumentLayout::documentSizeChanged, this, [this] {
+            update();
+        });
     }
     Q_EMIT changed();
+    Q_EMIT lineCountChanged();
 }
 
 QRectF LineDecorations::rect(const QTextBlock &block) const

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 02:19+0300\n"
+"POT-Creation-Date: 2026-12-29 02:26+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -166,8 +166,8 @@ msgstr ""
 msgid "This is not a regular file"
 msgstr ""
 
-#: src/core/checksum.cpp:137 src/ui/textcontroller.cpp:319
-#: src/ui/textcontroller.cpp:324
+#: src/core/checksum.cpp:137 src/ui/textcontroller.cpp:330
+#: src/ui/textcontroller.cpp:335
 msgid "Could not open the file: {error}"
 msgstr ""
 
@@ -557,28 +557,32 @@ msgstr ""
 msgid "js-beautify, which indents JavaScript and CSS"
 msgstr ""
 
-#: src/ui/backend.cpp:133 src/ui/language.cpp:44
+#: src/ui/backend.cpp:136 src/ui/language.cpp:44
 msgid "Follow System"
 msgstr ""
 
-#: src/ui/backend.cpp:134
+#: src/ui/backend.cpp:137
 msgid "Light"
 msgstr ""
 
-#: src/ui/backend.cpp:135
+#: src/ui/backend.cpp:138
 msgid "Dark"
 msgstr ""
 
-#: src/ui/backend.cpp:137
+#: src/ui/backend.cpp:140
 msgid "Dark Themes"
 msgstr ""
 
-#: src/ui/backend.cpp:138
+#: src/ui/backend.cpp:141
 msgid "Light Themes"
 msgstr ""
 
-#: src/ui/backend.cpp:230
+#: src/ui/backend.cpp:233
 msgid "Choose a Font"
+msgstr ""
+
+#: src/ui/backend.cpp:253
+msgid "As the color theme"
 msgstr ""
 
 #: src/ui/checksumcontroller.cpp:47
@@ -717,63 +721,115 @@ msgstr ""
 msgid "Choose…"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:37 src/ui/qml/ShortcutsPage.qml:31
+#: src/ui/qml/SettingsPage.qml:35 src/ui/qml/ShortcutsPage.qml:31
 msgid "General"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:65
+#: src/ui/qml/SettingsPage.qml:39
+msgid "Editor"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:67
 msgid "Reset Settings"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:66
+#: src/ui/qml/SettingsPage.qml:68
 msgid ""
 "Do you want to set all settings back to how they were at first, including "
 "the color theme and the language?"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:66
-msgid "The options of the tools and their lists of files stay."
+#: src/ui/qml/SettingsPage.qml:68
+msgid "The lists of files stay."
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:70
+#: src/ui/qml/SettingsPage.qml:72
 msgid "Reset"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:100
+#: src/ui/qml/SettingsPage.qml:85
+msgid "Also reset the options of the tools"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:109
 msgid "Language"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:111
+#: src/ui/qml/SettingsPage.qml:120
 msgid "Restart Now"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:112
+#: src/ui/qml/SettingsPage.qml:121
 msgid ""
 "The language changes when Caki starts again. Text that is not saved is lost."
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:119
-msgid "Show text beside the icons"
-msgstr ""
-
-#: src/ui/qml/SettingsPage.qml:120
-msgid "For the buttons of the toolbars"
-msgstr ""
-
 #: src/ui/qml/SettingsPage.qml:128
-msgid "Font"
+msgid "First tool"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:129
+msgid "What is shown when Caki starts"
 msgstr ""
 
 #: src/ui/qml/SettingsPage.qml:135
+msgid "The last one used"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:149
+msgid "Show text beside the icons"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:150
+msgid "For the buttons of the toolbars"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:162
+msgid "Reset Settings…"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:187
+msgid "Wrap long lines"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:188
+msgid "Only on the screen, and not in very large texts"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:195
+msgid "Show line numbers"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:202
+msgid "Width of tabs"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:212
+msgid "Font"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:219
 msgid "Use the monospace font of the system"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:143
+#: src/ui/qml/SettingsPage.qml:227
 msgid "Font and size of the text"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:155
-msgid "Reset Settings…"
+#: src/ui/qml/SettingsPage.qml:235
+msgid "Colors of the Code"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:242
+msgid "Color the code after its language"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:250
+msgid "Colors while the interface is dark"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:250
+msgid "Colors while the interface is light"
 msgstr ""
 
 #: src/ui/qml/ShortcutsPage.qml:43
@@ -848,26 +904,26 @@ msgstr ""
 msgid "Line {line}"
 msgstr ""
 
-#: src/ui/textcontroller.cpp:261
+#: src/ui/textcontroller.cpp:272
 msgid "… {count} more message"
 msgid_plural "… {count} more messages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui/textcontroller.cpp:329
+#: src/ui/textcontroller.cpp:340
 msgid "Not a text file, or its encoding is unknown:"
 msgstr ""
 
-#: src/ui/textcontroller.cpp:370
+#: src/ui/textcontroller.cpp:381
 msgid "output"
 msgstr ""
 
-#: src/ui/textcontroller.cpp:391
+#: src/ui/textcontroller.cpp:402
 msgid ""
 "The text cannot be written in the encoding given in the XML declaration. "
 "Change the declaration to UTF-8."
 msgstr ""
 
-#: src/ui/toolcontroller.cpp:103
+#: src/ui/toolcontroller.cpp:122
 msgid "Could not save the file: {error}"
 msgstr ""

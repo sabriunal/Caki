@@ -20,6 +20,7 @@ public:
 
 private:
     void optionChanged(const Option &option) override;
+    void optionsReset(bool) override { optionChanged({}); }
     QString algorithm() const override { return m_values[u"algorithm"_s].toString(); }
     bool isListReady() const override;
 };

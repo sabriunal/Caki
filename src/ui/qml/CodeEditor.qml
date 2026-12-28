@@ -18,7 +18,8 @@ ColumnLayout {
 
     readonly property bool dark: Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.backgroundColor) === Kirigami.ColorUtils.Dark
 
-    readonly property string wantedTheme: syntaxTheme || (dark ? "Breeze Dark" : "Breeze Light")
+    readonly property string wantedLanguage: highlightsCode ? language : ""
+    readonly property string wantedTheme: (dark ? darkCodeScheme : lightCodeScheme) || syntaxTheme || (dark ? "Breeze Dark" : "Breeze Light")
 
     signal edited
     signal fileDropped(url url)
@@ -57,8 +58,8 @@ ColumnLayout {
     }
 
     function updateHighlighting(): void {
-        const wantedDefinition = !heavy && language ? language : "None";
-        if (changing || area.lineCount < 1000) {
+        const wantedDefinition = !heavy && wantedLanguage ? wantedLanguage : "None";
+        if (changing || gutter.lineCount < 1000) {
             theme = wantedTheme;
             definition = wantedDefinition;
         } else if (definition !== wantedDefinition || theme !== wantedTheme) {
@@ -77,7 +78,7 @@ ColumnLayout {
         highlighter.textEdit = area;
     }
 
-    onLanguageChanged: updateHighlighting()
+    onWantedLanguageChanged: updateHighlighting()
     // Later, because the colors of the interface may change in several steps.
     onWantedThemeChanged: Qt.callLater(updateHighlighting)
     Component.onCompleted: updateHighlighting()
@@ -139,7 +140,9 @@ ColumnLayout {
                 bottom: parent.bottom
                 left: parent.left
             }
-            width: metrics.advanceWidth("9") * Math.max(3, String(area.lineCount).length) + 16
+            objectName: "lineNumbers"
+            visible: showsLineNumbers
+            width: visible ? metrics.advanceWidth("9") * Math.max(3, String(lineCount).length) + 16 : 0
             document: area.textDocument
             offset: area.topPadding - scroll.contentItem.contentY
             numbers: true
@@ -170,9 +173,10 @@ ColumnLayout {
                 font: usesSystemFont ? Kirigami.Theme.fixedWidthFont : codeFont
                 placeholderText: editor.placeholderText
                 textFormat: TextEdit.PlainText
-                wrapMode: TextEdit.NoWrap
+                // Each change of the width would take more than a tenth of a second for longer text.
+                wrapMode: wrapsLines && length < 200000 ? TextEdit.Wrap : TextEdit.NoWrap
                 selectByMouse: true
-                tabStopDistance: metrics.advanceWidth(" ") * 4
+                tabStopDistance: metrics.advanceWidth(" ") * tabWidth
                 Keys.onPressed: event => {
                     if (event.matches(StandardKey.Paste)) {
                         editor.pasting();

@@ -16,9 +16,7 @@ FormCard.FormCardPage {
     // tabs.
     readonly property real scrollBarWidth: width - flickable.width
 
-    // Without the color themes, there is nothing to choose between.
     header: Item {
-        visible: tabs.count > 1
         implicitHeight: tabs.implicitHeight
 
         QQC2.TabBar {
@@ -35,6 +33,10 @@ FormCard.FormCardPage {
             QQC2.TabButton {
                 width: tabs.width / tabs.count
                 text: i18n("General")
+            }
+            QQC2.TabButton {
+                width: tabs.width / tabs.count
+                text: i18n("Editor")
             }
             // The first group is only in the menu; see ThemeAction.
             Repeater {
@@ -63,7 +65,7 @@ FormCard.FormCardPage {
             objectName: "resetDialog"
             parent: page.QQC2.Overlay.overlay // Kirigami would take that of the main window.
             title: i18n("Reset Settings")
-            subtitle: i18n("Do you want to set all settings back to how they were at first, including the color theme and the language?") + "\n\n" + i18n("The options of the tools and their lists of files stay.")
+            subtitle: i18n("Do you want to set all settings back to how they were at first, including the color theme and the language?") + "\n\n" + i18n("The lists of files stay.")
             standardButtons: Kirigami.Dialog.Cancel
             customFooterActions: Kirigami.Action {
                 objectName: "confirmReset"
@@ -71,9 +73,16 @@ FormCard.FormCardPage {
                 icon.name: "edit-reset"
                 onTriggered: {
                     resetDialog.close();
-                    resetSettings();
+                    resetSettings(resetTools.checked);
                     page.showAnew();
                 }
+            }
+
+            QQC2.CheckBox {
+                id: resetTools
+
+                objectName: "resetTools"
+                text: i18n("Also reset the options of the tools")
             }
         }
     ]
@@ -114,12 +123,87 @@ FormCard.FormCardPage {
                         onClicked: restart()
                     }
                     FormCard.FormDelegateSeparator {}
+                    FormCard.FormComboBoxDelegate {
+                        objectName: "startToolSetting"
+                        text: i18n("First tool")
+                        description: i18n("What is shown when Caki starts")
+                        displayMode: FormCard.FormComboBoxDelegate.ComboBox
+                        textRole: "text"
+                        valueRole: "value"
+                        model: [
+                            {
+                                text: i18n("The last one used"),
+                                value: ""
+                            },
+                            ...tools.map(tool => ({
+                                        text: tool.name,
+                                        value: tool.toolId
+                                    }))
+                        ]
+                        Component.onCompleted: currentIndex = Math.max(0, indexOfValue(startTool))
+                        onActivated: startTool = currentValue
+                    }
+                    FormCard.FormDelegateSeparator {}
                     FormCard.FormSwitchDelegate {
                         objectName: "actionTextSetting"
                         text: i18n("Show text beside the icons")
                         description: i18n("For the buttons of the toolbars")
                         checked: showActionText
                         onToggled: showActionText = checked
+                    }
+                }
+
+                FormCard.FormCard {
+                    maximumWidth: tabs.width
+                    Layout.topMargin: Kirigami.Units.largeSpacing * 2
+
+                    FormCard.FormButtonDelegate {
+                        objectName: "resetSettings"
+                        text: i18n("Reset Settings…")
+                        icon.name: "edit-reset"
+                        onClicked: {
+                            resetTools.checked = false;
+                            resetDialog.open();
+                        }
+                    }
+                }
+            }
+
+            ColumnLayout {
+                id: editorOptions
+
+                Layout.fillWidth: true
+                spacing: 0
+                visible: tabs.currentIndex === 1
+
+                readonly property bool dark: Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.backgroundColor) === Kirigami.ColorUtils.Dark
+
+                FormCard.FormCard {
+                    maximumWidth: tabs.width
+                    Layout.topMargin: Kirigami.Units.largeSpacing
+
+                    FormCard.FormSwitchDelegate {
+                        objectName: "wrapSetting"
+                        text: i18n("Wrap long lines")
+                        description: i18n("Only on the screen, and not in very large texts")
+                        checked: wrapsLines
+                        onToggled: wrapsLines = checked
+                    }
+                    FormCard.FormDelegateSeparator {}
+                    FormCard.FormSwitchDelegate {
+                        objectName: "lineNumbersSetting"
+                        text: i18n("Show line numbers")
+                        checked: showsLineNumbers
+                        onToggled: showsLineNumbers = checked
+                    }
+                    FormCard.FormDelegateSeparator {}
+                    FormCard.FormComboBoxDelegate {
+                        objectName: "tabWidthSetting"
+                        text: i18n("Width of tabs")
+                        displayMode: FormCard.FormComboBoxDelegate.ComboBox
+                        model: [2, 4, 8]
+                        Component.onCompleted: currentIndex = model.indexOf(tabWidth)
+                        onActivated: index => tabWidth = model[index]
                     }
                 }
 
@@ -146,15 +230,45 @@ FormCard.FormCardPage {
                     }
                 }
 
+                FormCard.FormHeader {
+                    maximumWidth: tabs.width
+                    title: i18n("Colors of the Code")
+                }
                 FormCard.FormCard {
                     maximumWidth: tabs.width
-                    Layout.topMargin: Kirigami.Units.largeSpacing * 2
 
-                    FormCard.FormButtonDelegate {
-                        objectName: "resetSettings"
-                        text: i18n("Reset Settings…")
-                        icon.name: "edit-reset"
-                        onClicked: resetDialog.open()
+                    FormCard.FormSwitchDelegate {
+                        objectName: "highlightSetting"
+                        text: i18n("Color the code after its language")
+                        checked: highlightsCode
+                        onToggled: highlightsCode = checked
+                    }
+                    FormCard.FormComboBoxDelegate {
+                        objectName: "schemeSetting"
+
+                        visible: highlightsCode
+                        text: editorOptions.dark ? i18n("Colors while the interface is dark") : i18n("Colors while the interface is light")
+                        displayMode: FormCard.FormComboBoxDelegate.ComboBox
+                        textRole: "text"
+                        valueRole: "value"
+                        model: codeSchemes(editorOptions.dark)
+                        onModelChanged: later.start()
+                            // Unlike Qt.callLater(), it is gone when the page is made anew.
+                            readonly property Timer later: Timer {
+                                interval: 0
+                                onTriggered: show()
+                            }
+                        Component.onCompleted: show()
+                        function show(): void {
+                            currentIndex = Math.max(0, indexOfValue(editorOptions.dark ? darkCodeScheme : lightCodeScheme));
+                        }
+                        onActivated: {
+                            if (editorOptions.dark) {
+                                darkCodeScheme = currentValue;
+                            } else {
+                                lightCodeScheme = currentValue;
+                            }
+                        }
                     }
                 }
             }
@@ -170,7 +284,7 @@ FormCard.FormCardPage {
 
                     Layout.fillWidth: true
                     spacing: 0
-                    visible: tabs.currentIndex === index + 1
+                    visible: tabs.currentIndex === index + 2
 
                     FormCard.FormCard {
                         maximumWidth: tabs.width

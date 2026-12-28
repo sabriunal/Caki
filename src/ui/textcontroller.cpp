@@ -93,6 +93,17 @@ void TextController::optionChanged(const Option &option)
     }
 }
 
+void TextController::optionsReset(bool format)
+{
+    // The text stays as it is, and is only checked again.
+    m_applied.reset();
+    if (format) {
+        m_original.reset();
+        setConverted(false);
+    }
+    schedule();
+}
+
 // State
 
 void TextController::setReady(bool ready)

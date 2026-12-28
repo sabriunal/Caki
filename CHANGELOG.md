@@ -7,7 +7,10 @@ released yet are under "Unreleased".
 
 - The choice between light and dark is only in the menu, and no longer in the settings too
 - Choose the font of the text and its size
-- Reset the settings
+- Wrap long lines, choose the width of tabs, and hide the line numbers
+- Choose the colors of the code apart from the color theme, or no colors
+- Start with the tool used last, or always with the same one
+- Reset the settings, also with the options of the tools
 - The tabs of the settings stay above them when the window gets larger
 
 ## 0.2.2 – 2026-12-29

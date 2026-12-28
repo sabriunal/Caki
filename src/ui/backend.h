@@ -8,6 +8,8 @@
 #include <QThreadPool>
 #include <QWindow>
 
+#include <algorithm>
+
 namespace caki {
 
 /// Context object of the QML engine
@@ -35,6 +37,16 @@ class Backend : public QObject
     /// Whether the text has the monospace font of the system, and not codeFont
     Q_PROPERTY(bool usesSystemFont READ usesSystemFont WRITE setUsesSystemFont NOTIFY codeFontChanged)
     Q_PROPERTY(QFont codeFont READ codeFont NOTIFY codeFontChanged)
+    // The editor
+    Q_PROPERTY(bool wrapsLines READ wrapsLines WRITE setWrapsLines NOTIFY editorOptionsChanged)
+    Q_PROPERTY(int tabWidth READ tabWidth WRITE setTabWidth NOTIFY editorOptionsChanged)
+    Q_PROPERTY(bool showsLineNumbers READ showsLineNumbers WRITE setShowsLineNumbers NOTIFY editorOptionsChanged)
+    Q_PROPERTY(bool highlightsCode READ highlightsCode WRITE setHighlightsCode NOTIFY editorOptionsChanged)
+    /// Themes of KSyntaxHighlighting for light and dark interfaces; empty for that of the interface
+    Q_PROPERTY(QString lightCodeScheme READ lightCodeScheme WRITE setLightCodeScheme NOTIFY editorOptionsChanged)
+    Q_PROPERTY(QString darkCodeScheme READ darkCodeScheme WRITE setDarkCodeScheme NOTIFY editorOptionsChanged)
+    /// The id of the tool that is shown first; empty for the one used last
+    Q_PROPERTY(QString startTool READ startTool WRITE setStartTool NOTIFY startToolChanged)
     Q_PROPERTY(KAboutData aboutData READ aboutData CONSTANT)
 
 public:
@@ -62,12 +74,29 @@ public:
     void setUsesSystemFont(bool uses);
     QFont codeFont() const;
     void setCodeFont(const QFont &font);
+    bool wrapsLines() const { return m_wrapsLines; }
+    void setWrapsLines(bool value) { set(m_wrapsLines, value, "wrapLines", &Backend::editorOptionsChanged); }
+    int tabWidth() const { return m_tabWidth; }
+    void setTabWidth(int value) { set(m_tabWidth, value, "tabWidth", &Backend::editorOptionsChanged); }
+    bool showsLineNumbers() const { return m_showsLineNumbers; }
+    void setShowsLineNumbers(bool value) { set(m_showsLineNumbers, value, "showLineNumbers", &Backend::editorOptionsChanged); }
+    bool highlightsCode() const { return m_highlightsCode; }
+    void setHighlightsCode(bool value) { set(m_highlightsCode, value, "highlightCode", &Backend::editorOptionsChanged); }
+    QString lightCodeScheme() const { return m_lightCodeScheme; }
+    void setLightCodeScheme(const QString &value) { set(m_lightCodeScheme, value, "lightCodeScheme", &Backend::editorOptionsChanged); }
+    QString darkCodeScheme() const { return m_darkCodeScheme; }
+    void setDarkCodeScheme(const QString &value) { set(m_darkCodeScheme, value, "darkCodeScheme", &Backend::editorOptionsChanged); }
+    QString startTool() const { return m_startTool; }
+    void setStartTool(const QString &id) { set(m_startTool, id, "startTool", &Backend::startToolChanged); }
     KAboutData aboutData() const { return KAboutData::applicationData(); }
 
     Q_INVOKABLE QString i18n(const QString &text) const;
     Q_INVOKABLE void restart();
-    /// All settings as they were at first. The options of the tools and their lists of files stay.
-    Q_INVOKABLE void resetSettings();
+    /// What can be chosen for lightCodeScheme or darkCodeScheme, with `value` and `text`
+    Q_INVOKABLE QVariantList codeSchemes(bool dark) const;
+    /// All settings as they were at first, and the options of the tools if wanted. Their lists of
+    /// files stay.
+    Q_INVOKABLE void resetSettings(bool withTools);
     /// Opens the font dialog of KDE above `window`.
     Q_INVOKABLE void chooseCodeFont(QWindow *window);
     /// Such as "Hack Bold 11"
@@ -91,8 +120,19 @@ Q_SIGNALS:
     void colorThemeChanged();
     void showActionTextChanged();
     void codeFontChanged();
+    void editorOptionsChanged();
+    void startToolChanged();
 
 private:
+    template<typename T>
+    void set(T &member, const T &value, const char *key, void (Backend::*changed)())
+    {
+        if (value != member) {
+            member = value;
+            m_settings.setValue(key, value);
+            Q_EMIT(this->*changed)();
+        }
+    }
     void rememberTheme();
 
     const ToolList m_tools;
@@ -106,6 +146,13 @@ private:
     QString m_lightTheme;
     QString m_darkTheme;
     bool m_showActionText;
+    bool m_wrapsLines = m_settings.value("wrapLines", false).toBool();
+    int m_tabWidth = std::clamp(m_settings.value("tabWidth", 4).toInt(), 1, 16);
+    bool m_showsLineNumbers = m_settings.value("showLineNumbers", true).toBool();
+    bool m_highlightsCode = m_settings.value("highlightCode", true).toBool();
+    QString m_lightCodeScheme = m_settings.value("lightCodeScheme").toString();
+    QString m_darkCodeScheme = m_settings.value("darkCodeScheme").toString();
+    QString m_startTool = m_settings.value("startTool").toString();
     bool m_usesSystemFont = m_settings.value("useSystemFont", true).toBool();
     QString m_codeFont = m_settings.value("codeFont").toString(); // see QFont::toString(); empty until one is chosen
 };

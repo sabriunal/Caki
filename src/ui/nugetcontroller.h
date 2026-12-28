@@ -33,6 +33,7 @@ Q_SIGNALS:
 
 private:
     void optionChanged(const Option &) override {}
+    void optionsReset(bool) override {}
     QString algorithm() const override { return u"sha512"_s; }
     bool isListReady() const override;
     QString manifest() const;

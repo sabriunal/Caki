@@ -25,9 +25,12 @@ Backend::Backend(ToolList tools)
     , m_showActionText(m_settings.value("showActionText"_L1, true).toBool())
 {
     m_pool.setMaxThreadCount(1);
-    const QString last = m_settings.value("tool"_L1).toString();
+    const bool startsWithLast = std::ranges::none_of(m_tools, [this](const auto &tool) {
+        return tool->id == m_startTool;
+    });
+    const QString first = startsWithLast ? m_settings.value("tool"_L1).toString() : m_startTool;
     for (const auto &tool : m_tools) {
-        if (tool->id == last) {
+        if (tool->id == first) {
             m_index = int(m_controllers.size());
         }
         switch (tool->view) {
@@ -245,7 +248,20 @@ QString Backend::fontName(const QFont &font)
     return font.family() + (isUsual ? QString() : u' ' + style) + u' ' + QString::number(font.pointSizeF());
 }
 
-void Backend::resetSettings()
+QVariantList Backend::codeSchemes(bool dark) const
+{
+    QVariantList list{QVariantMap{{u"value"_s, QString()}, {u"text"_s, _("As the color theme")}}};
+    const QString breeze = dark ? u"Breeze Dark"_s : u"Breeze Light"_s;
+    list.append(QVariantMap{{u"value"_s, breeze}, {u"text"_s, breeze}});
+    for (const theme::Theme &theme : theme::themes()) {
+        if (theme::isDark(theme.id) == dark) {
+            list.append(QVariantMap{{u"value"_s, theme.name}, {u"text"_s, theme.name.first(1).toUpper() + theme.name.sliced(1)}});
+        }
+    }
+    return list;
+}
+
+void Backend::resetSettings(bool withTools)
 {
     setLanguage({});
     setColorTheme(u"system"_s);
@@ -256,8 +272,21 @@ void Backend::resetSettings()
     setUsesSystemFont(true);
     m_codeFont.clear();
     Q_EMIT codeFontChanged();
+    setWrapsLines(false);
+    setTabWidth(4);
+    setShowsLineNumbers(true);
+    setHighlightsCode(true);
+    setLightCodeScheme({});
+    setDarkCodeScheme({});
+    setStartTool({});
+    if (withTools) {
+        for (ToolController *controller : std::as_const(m_controllers)) {
+            controller->resetOptions();
+        }
+    }
     // What was not chosen may be different in a later version.
-    for (const char *key : {"language", "theme", "lightTheme", "darkTheme", "showActionText", "useSystemFont", "codeFont"}) {
+    for (const char *key : {"language", "theme", "lightTheme", "darkTheme", "showActionText", "useSystemFont", "codeFont",
+                            "wrapLines", "tabWidth", "showLineNumbers", "highlightCode", "lightCodeScheme", "darkCodeScheme", "startTool"}) {
         m_settings.remove(QLatin1StringView(key));
     }
 }

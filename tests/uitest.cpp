@@ -1008,7 +1008,10 @@ private Q_SLOTS:
         QCOMPARE(used(), system); // It only counts if that of the system is not wanted.
 
         const Dialog dialog = openDialog(u"settingsAction"_s, u"settingsPage"_s);
-        QVERIFY(dialog.page && !find(dialog.page, u"fontSetting"_s)->isVisible());
+        QVERIFY(dialog.page);
+        find(dialog.page, u"settingsTabs"_s)->setProperty("currentIndex", 1);
+        QTRY_VERIFY(find(dialog.page, u"systemFontSetting"_s)->isVisible());
+        QVERIFY(!find(dialog.page, u"fontSetting"_s)->isVisible());
         QMetaObject::invokeMethod(find(dialog.page, u"systemFontSetting"_s), "click");
         QVERIFY(!backend.usesSystemFont());
         QTRY_VERIFY(find(dialog.page, u"fontSetting"_s)->isVisible());
@@ -1048,6 +1051,86 @@ private Q_SLOTS:
         dialog.window->close();
     }
 
+    void editorOptions()
+    {
+        Backend &backend = window->backend;
+        TextController *controller = window->select(u"json-format"_s);
+        controller->replaceText(u"[\"%1\"]\n\t2"_s.arg(u"word "_s.repeated(400)));
+        QQuickItem *area = window->area();
+        QTRY_VERIFY(window->isHighlighted());
+        const auto lines = [&] {
+            return area->property("contentHeight").toDouble();
+        };
+        const double height = lines();
+        QVERIFY(area->property("contentWidth").toDouble() > 5000);
+        backend.setWrapsLines(true);
+        QTRY_VERIFY(lines() > height * 2);
+        QVERIFY(area->property("contentWidth").toDouble() <= area->width() + 1);
+        QCOMPARE(controller->text().count(u'\n'), 1);
+        if (const QString pictures = qEnvironmentVariable("CAKI_PICTURES"); !pictures.isEmpty()) {
+            QTest::qWait(300);
+            window->root->grabWindow().save(pictures + "/wrap.png"_L1);
+        }
+        backend.setWrapsLines(false);
+        QTRY_COMPARE(lines(), height);
+
+        const double tab = area->property("tabStopDistance").toDouble();
+        backend.setTabWidth(8);
+        QVERIFY(std::abs(area->property("tabStopDistance").toDouble() - 2 * tab) < 5);
+        const double left = area->mapToScene({0, 0}).x();
+        QVERIFY(window->item(u"lineNumbers"_s)->isVisible());
+        backend.setShowsLineNumbers(false);
+        QTRY_VERIFY(!window->item(u"lineNumbers"_s)->isVisible() && area->mapToScene({0, 0}).x() < left - 20);
+
+        const auto theme = [this] {
+            return window->editor()->property("theme").toString();
+        };
+        backend.setHighlightsCode(false);
+        QVERIFY(!window->isHighlighted());
+        controller->replaceText(u"[1]"_s);
+        QTest::qWait(50);
+        QVERIFY(!window->isHighlighted());
+        backend.setHighlightsCode(true);
+        QVERIFY(window->isHighlighted());
+        // Each kind of interface has its own scheme.
+        const bool dark = window->editor()->property("dark").toBool();
+        const QString usual = theme();
+        dark ? backend.setLightCodeScheme(u"Solarized Light"_s) : backend.setDarkCodeScheme(u"Dracula"_s);
+        QTest::qWait(50);
+        QCOMPARE(theme(), usual);
+        const QString wanted = dark ? u"Dracula"_s : u"Solarized Light"_s;
+        QVERIFY(std::ranges::any_of(backend.codeSchemes(dark), [&](const QVariant &scheme) {
+            return scheme.toMap()[u"value"_s] == wanted;
+        }));
+        dark ? backend.setDarkCodeScheme(wanted) : backend.setLightCodeScheme(wanted);
+        QTRY_COMPARE(theme(), wanted);
+
+        // The first tool
+        window->select(u"css-minify"_s);
+        QCOMPARE(Window().backend.currentIndex(), backend.currentIndex());
+        backend.setStartTool(u"json-format"_s);
+        {
+            const Window other;
+            QCOMPARE(other.backend.controllers()[other.backend.currentIndex()]->toolId(), u"json-format"_s);
+            QVERIFY(!other.backend.showsLineNumbers());
+            QCOMPARE(other.backend.tabWidth(), 8);
+        }
+        backend.setStartTool(u"gone"_s); // from another version
+        QCOMPARE(Window().backend.currentIndex(), backend.currentIndex());
+    }
+
+    void largeTextDoesNotWrap()
+    {
+        window->backend.setWrapsLines(true);
+        TextController *controller = window->select(u"json-format"_s);
+        // Each change of the width would take long.
+        controller->replaceText(u'[' + u"1,"_s.repeated(300'000) + u"1]"_s);
+        QTRY_VERIFY(window->area()->property("contentWidth").toDouble() > 100'000);
+        controller->replaceText(u'[' + u"1,"_s.repeated(20'000) + u"1]"_s);
+        QTRY_VERIFY(window->area()->property("contentWidth").toDouble() <= window->area()->width() + 1);
+        QCOMPARE(window->item(u"lineNumbers"_s)->property("lineCount").toInt(), 1);
+    }
+
     void settingsAreReset()
     {
         Backend &backend = window->backend;
@@ -1085,12 +1168,23 @@ private Q_SLOTS:
         QVERIFY(backend.codeFont().pointSize() != 20);
         backend.setColorMode(u"dark"_s);
         QCOMPARE(backend.colorTheme(), u"dark"_s); // and not Dracula
-        backend.resetSettings();
+        backend.resetSettings(false);
         QTest::qWait(100);
         QVERIFY(find(dialog.page, u"actionTextSetting"_s)->property("checked").toBool());
         // Only what is no setting is left.
         QCOMPARE(controller->optionValues()[u"indent"_s].toString(), u"2"_s);
         QCOMPARE(QSettings().allKeys(), QStringList{u"tools/convert/indent"_s});
+        // The options of the tools only if wanted
+        QMetaObject::invokeMethod(find(dialog.page, u"resetSettings"_s), "click");
+        QTRY_VERIFY(question->property("opened").toBool());
+        QObject *withTools = dialog.page->findChild<QObject *>(u"resetTools"_s);
+        QVERIFY(withTools && !withTools->property("checked").toBool());
+        withTools->setProperty("checked", true);
+        controller->replaceText(u"{\"a\": 1}"_s);
+        QMetaObject::invokeMethod(dialog.page->findChild<QObject *>(u"confirmReset"_s), "trigger");
+        QCOMPARE(controller->optionValues()[u"indent"_s].toString(), u"4"_s);
+        QCOMPARE(controller->text(), u"{\"a\": 1}"_s); // It is not converted by this.
+        QCOMPARE(QSettings().allKeys(), QStringList());
         {
             // A new window has the same as this one.
             const Window other;
@@ -1122,7 +1216,7 @@ private Q_SLOTS:
 
         // The themes have tabs, each of which starts at its top.
         QQuickItem *tabs = find(dialog.page, u"settingsTabs"_s);
-        QCOMPARE(tabs->property("count").toInt(), 3);
+        QCOMPARE(tabs->property("count").toInt(), 4);
         const auto take = [&](const QString &name) {
             if (const QString folder = qEnvironmentVariable("CAKI_PICTURES"); !folder.isEmpty()) {
                 QTest::qWait(500);
@@ -1130,6 +1224,13 @@ private Q_SLOTS:
             }
         };
         take(u"general.png"_s);
+        tabs->setProperty("currentIndex", 1);
+        QTRY_VERIFY(find(dialog.page, u"wrapSetting"_s)->isVisible() && !find(dialog.page, u"languageSetting"_s)->isVisible());
+        take(u"editor.png"_s);
+        QMetaObject::invokeMethod(find(dialog.page, u"wrapSetting"_s), "click");
+        QVERIFY(backend.wrapsLines());
+        backend.setWrapsLines(false);
+        tabs->setProperty("currentIndex", 0);
         // The tabs are as wide as the settings, with and without a scroll bar.
         const auto isBelowTabs = [&](const QString &name) {
             const auto isAt = [](const QQuickItem *item, double left, double right) {
@@ -1138,11 +1239,11 @@ private Q_SLOTS:
             const double left = tabs->mapToScene({0, 0}).x();
             const double right = left + tabs->width();
             QQuickItem *last = nullptr;
-            QMetaObject::invokeMethod(tabs, "itemAt", Q_RETURN_ARG(QQuickItem *, last), Q_ARG(int, 2));
+            QMetaObject::invokeMethod(tabs, "itemAt", Q_RETURN_ARG(QQuickItem *, last), Q_ARG(int, 3));
             const QQuickItem *setting = find(dialog.page, name);
             // The cards of the themes are in a grid with a margin.
             const bool matches = name.startsWith("theme-"_L1) ? isAt(setting->parentItem()->parentItem(), left, right) || isAt(setting->parentItem(), left + 8, right - 8) : isAt(setting, left, right);
-            return last && isAt(last, right - tabs->width() / 3, right) && matches;
+            return last && isAt(last, right - tabs->width() / 4, right) && matches;
         };
         QTRY_VERIFY(isBelowTabs(u"languageSetting"_s));
         // The tabs stay above the settings when the window gets larger.
@@ -1154,7 +1255,7 @@ private Q_SLOTS:
         dialog.page->window()->setWidth(width);
         QTRY_COMPARE(dialog.page->width(), width);
         QVERIFY(find(dialog.page, u"languageSetting"_s)->isVisible() && !find(dialog.page, u"theme-dracula"_s)->isVisible());
-        tabs->setProperty("currentIndex", 1);
+        tabs->setProperty("currentIndex", 2);
         QTRY_VERIFY(!find(dialog.page, u"languageSetting"_s)->isVisible() && find(dialog.page, u"theme-dracula"_s)->isVisible());
         QTRY_VERIFY(isBelowTabs(u"theme-dracula"_s));
         auto *flickable = dialog.page->property("flickable").value<QQuickItem *>();

@@ -71,6 +71,7 @@ Q_SIGNALS:
 
 private:
     void optionChanged(const Option &option) override;
+    void optionsReset(bool format) override;
     void setReady(bool ready);
     void setCanApply(bool canApply);
     void setConverted(bool converted);

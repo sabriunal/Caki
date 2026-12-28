@@ -36,12 +36,12 @@ Undo brings the text from before a tool back. Comments are lost when converting.
 - The default indent is 4 spaces.
 - The buttons above the editor are on the left and have text beside their icons by default.
   That and the color theme are in the settings. Themes are chosen from
-  cards with a preview, not from a drop-down list. The settings have tabs, as in Civi: General, dark
+  cards with a preview, not from a drop-down list. The settings have tabs, as in Civi: General, Editor, dark
   and light themes. Light and Dark are only in the menu, and are the theme of this kind chosen last
   (`colorMode`); Breeze itself is the first one on each tab.
 - The font is chosen in the dialog of KDE (`KFontChooserDialog`), not from a list.
 - A new option also goes into `Backend::resetSettings()`, with its key. The options of the tools and the lists of
-  files are no settings and stay.
+  files are no settings; the former are only reset if the user ticks that.
 - The translations of Kirigami are loaded before the interface (`loadLibraryTranslations()`), or the first
   window has English tooltips and menus. Actions take `standardKeys(StandardKey.Open)` and not the
   key itself, of which Kirigami shows the number.
