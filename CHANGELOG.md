@@ -5,6 +5,7 @@ released yet are under "Unreleased".
 
 ## Unreleased
 
+- Settings and About are in a menu at the top right, which also changes between light and dark
 - The settings have tabs for the dark and the light themes, and Light and Dark bring back the
   theme of this kind that was chosen last
 - After an update, Caki no longer uses parts of the version before, with which it could fail

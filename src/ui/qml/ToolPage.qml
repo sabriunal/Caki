@@ -6,12 +6,32 @@ import org.kde.kirigami as Kirigami
 Kirigami.Page {
     id: page
 
+    required property Kirigami.Action settingsAction
+    required property Kirigami.Action aboutAction
+
     readonly property var tool: tools[currentIndex]
     readonly property var view: stack.children[currentIndex]?.item ?? null
 
     objectName: "toolPage"
     title: tool.name
     padding: 0
+
+    actions: Kirigami.Action {
+        objectName: "menuButton"
+        text: i18n("Menu")
+        icon.name: "application-menu"
+        displayHint: Kirigami.DisplayHint.KeepVisible | Kirigami.DisplayHint.HideChildIndicator | (showActionText ? 0 : Kirigami.DisplayHint.IconOnly)
+        children: [themeAction, themeSeparator, page.settingsAction, page.aboutAction]
+    }
+    ThemeAction {
+        id: themeAction
+    }
+    Kirigami.Action {
+        id: themeSeparator
+
+        separator: true
+        visible: themeAction.visible
+    }
 
     onToolChanged: errorMessage.visible = false
 

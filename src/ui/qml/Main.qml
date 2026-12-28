@@ -104,30 +104,25 @@ Kirigami.ApplicationWindow {
                     }
                 }
             }
-
-            Kirigami.Separator {
-                Layout.fillWidth: true
-            }
-            Delegates.RoundedItemDelegate {
-                objectName: "settingsButton"
-                Layout.fillWidth: true
-                text: i18n("Settings")
-                icon.name: "settings-configure"
-                onClicked: root.openDialog(settingsPage, 36)
-            }
-            Delegates.RoundedItemDelegate {
-                objectName: "aboutButton"
-                Layout.fillWidth: true
-                text: i18n("About Caki")
-                icon.name: "help-about"
-                onClicked: root.openDialog(aboutPage, 32)
-            }
         }
     }
 
-    Shortcut {
-        sequences: [StandardKey.Preferences]
-        onActivated: root.openDialog(settingsPage, 36)
+    Kirigami.Action {
+        id: settingsAction
+
+        objectName: "settingsAction"
+        text: i18n("Settings")
+        icon.name: "settings-configure"
+        shortcut: StandardKey.Preferences
+        onTriggered: root.openDialog(settingsPage, 36)
+    }
+    Kirigami.Action {
+        id: aboutAction
+
+        objectName: "aboutAction"
+        text: i18n("About Caki")
+        icon.name: "help-about"
+        onTriggered: root.openDialog(aboutPage, 32)
     }
 
     function openDialog(component: Component, height: int): void {
@@ -165,5 +160,8 @@ Kirigami.ApplicationWindow {
         SettingsPage {}
     }
 
-    pageStack.initialPage: ToolPage {}
+    pageStack.initialPage: ToolPage {
+        settingsAction: settingsAction
+        aboutAction: aboutAction
+    }
 }

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 21:55+0300\n"
+"POT-Creation-Date: 2026-12-28 23:36+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -662,7 +662,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: src/ui/qml/Main.qml:121
+#: src/ui/qml/Main.qml:123
 msgid "About Caki"
 msgstr ""
 
@@ -716,7 +716,7 @@ msgid "Show text beside the icons"
 msgstr ""
 
 #: src/ui/qml/SettingsPage.qml:50
-msgid "For the buttons above the editor"
+msgid "For the buttons of the toolbars"
 msgstr ""
 
 #: src/ui/qml/TextView.qml:19
@@ -749,6 +749,10 @@ msgstr ""
 
 #: src/ui/qml/TextView.qml:134
 msgid "Paste text or drop a file here…"
+msgstr ""
+
+#: src/ui/qml/ToolPage.qml:21
+msgid "Menu"
 msgstr ""
 
 #: src/ui/textcontroller.cpp:46

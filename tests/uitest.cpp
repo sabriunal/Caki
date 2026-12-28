@@ -126,10 +126,10 @@ class UiTest : public QObject
         QWindow *window = nullptr;
     };
 
-    /// Opens a dialog from the sidebar.
-    Dialog openDialog(const QString &button, const QString &page)
+    /// Opens a dialog as the menu does.
+    Dialog openDialog(const QString &action, const QString &page)
     {
-        QMetaObject::invokeMethod(find(window->root->contentItem(), button), "clicked");
+        QMetaObject::invokeMethod(window->root->findChild<QObject *>(action), "trigger");
         QTest::qWait(500);
         Dialog dialog{window->root->findChild<QQuickItem *>(page)};
         for (QWindow *other : QGuiApplication::topLevelWindows()) {
@@ -797,20 +797,84 @@ private Q_SLOTS:
         QVERIFY(!qApp->dynamicPropertyNames().contains("KDE_COLOR_SCHEME_PATH"));
     }
 
+    void menu()
+    {
+        Backend &backend = window->backend;
+        QTest::qWait(300);
+        const auto button = [&]() -> QQuickItem * {
+            for (QQuickItem *item : itemsOf(window->root->contentItem())) {
+                const auto *action = item->property("action").value<QObject *>();
+                if (item->isVisible() && action && action->objectName() == "menuButton"_L1) {
+                    return item;
+                }
+            }
+            return nullptr;
+        };
+        const auto click = [&](const QQuickItem *item) {
+            QTest::mouseClick(window->root, Qt::LeftButton, {}, item->mapToScene(QPointF(item->width() / 2, item->height() / 2)).toPoint());
+        };
+        const auto visible = [&](const QString &name) -> QQuickItem * {
+            QQuickItem *item = find(window->root->contentItem(), name);
+            return item && item->isVisible() ? item : nullptr;
+        };
+        // It is at the right end, also in a narrow window, and has text like the other buttons.
+        for (const int width : {window->root->minimumWidth(), 960}) {
+            window->root->setWidth(width);
+            QTest::qWait(400);
+            for (const bool text : {false, true}) {
+                backend.setShowActionText(text);
+                QTRY_VERIFY(button());
+                QTRY_COMPARE(button()->property("display").toInt() != 0, text);
+                const double end = button()->mapToScene({button()->width(), 0}).x();
+                QVERIFY(end <= width && end > width - 20);
+            }
+        }
+        click(button());
+        QTRY_VERIFY(visible(u"quick-dark"_s));
+        QTest::qWait(300);
+        for (const QString &mode : {u"dark"_s, u"light"_s, u"dark"_s}) {
+            click(visible("quick-"_L1 + mode));
+            QTRY_COMPARE(backend.colorMode(), mode);
+            QTRY_VERIFY(visible("quick-"_L1 + mode) && visible("quick-"_L1 + mode)->property("checked").toBool());
+        }
+        if (const QString pictures = qEnvironmentVariable("CAKI_PICTURES"); !pictures.isEmpty()) {
+            QTest::qWait(400);
+            window->root->grabWindow().save(pictures + "/menu.png"_L1);
+        }
+        backend.setColorTheme(u"system"_s);
+        // The last entry is about Caki.
+        const auto entry = [&]() -> QQuickItem * {
+            for (QQuickItem *item : itemsOf(window->root->contentItem())) {
+                const auto *action = item->property("action").value<QObject *>();
+                if (item->isVisible() && action && action->objectName() == "aboutAction"_L1) {
+                    return item;
+                }
+            }
+            return nullptr;
+        };
+        QTRY_VERIFY(entry());
+        click(entry());
+        QTRY_VERIFY(window->root->findChild<QQuickItem *>(u"aboutPage"_s));
+        auto *about = window->root->findChild<QQuickItem *>(u"aboutPage"_s);
+        QTRY_VERIFY(about->window() && about->window() != window->root && about->window()->isVisible());
+        about->window()->close();
+        QTRY_VERIFY(!window->root->findChild<QQuickItem *>(u"aboutPage"_s));
+    }
+
     void dialogsOpenAndClose_data()
     {
-        QTest::addColumn<QString>("button");
+        QTest::addColumn<QString>("action");
         QTest::addColumn<QString>("page");
-        QTest::newRow("about") << u"aboutButton"_s << u"aboutPage"_s;
-        QTest::newRow("settings") << u"settingsButton"_s << u"settingsPage"_s;
+        QTest::newRow("about") << u"aboutAction"_s << u"aboutPage"_s;
+        QTest::newRow("settings") << u"settingsAction"_s << u"settingsPage"_s;
     }
 
     void dialogsOpenAndClose()
     {
-        QFETCH(QString, button);
+        QFETCH(QString, action);
         QFETCH(QString, page);
         for (int i = 0; i < 2; ++i) {
-            const Dialog dialog = openDialog(button, page);
+            const Dialog dialog = openDialog(action, page);
             QVERIFY(dialog.page && dialog.window);
             dialog.window->close();
             QTRY_VERIFY(!window->root->findChild<QQuickItem *>(page));
@@ -823,7 +887,7 @@ private Q_SLOTS:
     {
         Backend &backend = window->backend;
         window->select(u"json-format"_s)->replaceText(u"[1]"_s);
-        const Dialog dialog = openDialog(u"settingsButton"_s, u"settingsPage"_s);
+        const Dialog dialog = openDialog(u"settingsAction"_s, u"settingsPage"_s);
         QVERIFY(dialog.page && dialog.window);
 
         QVERIFY(backend.showActionText());

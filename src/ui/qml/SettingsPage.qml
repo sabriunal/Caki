@@ -47,7 +47,7 @@ FormCard.FormCardPage {
             FormCard.FormSwitchDelegate {
                 objectName: "actionTextSetting"
                 text: i18n("Show text beside the icons")
-                description: i18n("For the buttons above the editor")
+                description: i18n("For the buttons of the toolbars")
                 checked: showActionText
                 onToggled: showActionText = checked
             }

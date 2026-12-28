@@ -35,10 +35,12 @@ Undo brings the text from before a tool back. Comments are lost when converting.
   Flatpak, with JSON ↔ YAML, Sort MetaInfo and NuGet Sources in this order.
 - The default indent is 4 spaces.
 - The buttons above the editor are on the left and have text beside their icons by default.
-  That and the color theme are in the settings, not in the sidebar. Themes are chosen from
+  That and the color theme are in the settings. Themes are chosen from
   cards with a preview, not from a drop-down list. The settings have tabs, as in Civi: General, dark
   and light themes. Light and Dark under General are the theme of this kind chosen last
   (`colorMode`); Breeze itself is the first one on each tab.
+- Settings and About are in the menu at the right end of the toolbar, as in Civi, and not in the
+  sidebar, which only has the tools. At the top of the menu are the buttons for system, light and dark.
 - JSON → YAML puts a blank line before each module of a Flatpak manifest.
 - Meson builds the application.
 
@@ -62,7 +64,7 @@ top, together with the change itself. Leave out changes that only matter to the 
 | `src/ui/theme.cpp` | Color themes; makes a KDE color scheme for each syntax theme such as Dracula |
 | `src/ui/decorations.cpp` | Line numbers and line marks of the editor |
 | `src/ui/application.cpp` | Style, icon theme and QML engine; shared by `main.cpp` and the tests |
-| `src/ui/qml/` | `Main` (window, sidebar), `ToolPage`, `TextView`, `ChecksumView`, `NugetView`, `FileList`, `OptionsBar`, `CodeEditor`, `SettingsPage`, `ThemeCard` |
+| `src/ui/qml/` | `Main` (window, sidebar), `ToolPage`, `TextView`, `ChecksumView`, `NugetView`, `FileList`, `OptionsBar`, `CodeEditor`, `SettingsPage`, `ThemeCard`, `ThemeAction` (the top of the menu) |
 | `src/caki.qrc` | QML and js-beautify, which are compiled into the program |
 | `data/` | Desktop file, metainfo and icons |
 | `po/` | Translations, including those of the desktop file and metainfo |

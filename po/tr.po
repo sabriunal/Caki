@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 21:55+0300\n"
+"POT-Creation-Date: 2026-12-28 23:36+0300\n"
 "PO-Revision-Date: 2026-12-23 23:00+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Turkish\n"
@@ -692,7 +692,7 @@ msgstr "Araçlar"
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: src/ui/qml/Main.qml:121
+#: src/ui/qml/Main.qml:123
 msgid "About Caki"
 msgstr "Çakı Hakkında"
 
@@ -748,8 +748,8 @@ msgid "Show text beside the icons"
 msgstr "Simgelerin yanında metin göster"
 
 #: src/ui/qml/SettingsPage.qml:50
-msgid "For the buttons above the editor"
-msgstr "Düzenleyicinin üstündeki düğmeler için"
+msgid "For the buttons of the toolbars"
+msgstr "Araç çubuklarındaki düğmeler için"
 
 #: src/ui/qml/TextView.qml:19
 msgid "Save…"
@@ -783,6 +783,10 @@ msgstr "Metin"
 msgid "Paste text or drop a file here…"
 msgstr "Metni buraya yapıştır ya da bir dosya bırak…"
 
+#: src/ui/qml/ToolPage.qml:21
+msgid "Menu"
+msgstr "Menü"
+
 #: src/ui/textcontroller.cpp:46
 msgid "Line {line}, column {column}"
 msgstr "Satır {line}, sütun {column}"
@@ -814,6 +818,9 @@ msgstr "Metin, XML bildirimindeki kodlamayla yazılamıyor. Bildirimi UTF-8 yap.
 #: src/ui/toolcontroller.cpp:103
 msgid "Could not save the file: {error}"
 msgstr "Dosya kaydedilemedi: {error}"
+
+#~ msgid "For the buttons above the editor"
+#~ msgstr "Düzenleyicinin üstündeki düğmeler için"
 
 #~ msgid "Buttons"
 #~ msgstr "Düğmeler"
