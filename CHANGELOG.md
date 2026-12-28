@@ -5,6 +5,7 @@ released yet are under "Unreleased".
 
 ## Unreleased
 
+- The menu has a list of all keyboard shortcuts (Ctrl+F1)
 - Settings and About are in a menu at the top right, which also changes between light and dark
 - The settings have tabs for the dark and the light themes, and Light and Dark bring back the
   theme of this kind that was chosen last

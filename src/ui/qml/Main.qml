@@ -107,14 +107,31 @@ Kirigami.ApplicationWindow {
         }
     }
 
+    // Not in the actions, whose shortcuts the menu would show. ShortcutsPage has all of them.
+    Shortcut {
+        sequences: [StandardKey.Preferences]
+        onActivated: settingsAction.trigger()
+    }
+    Shortcut {
+        sequence: "Ctrl+F1"
+        onActivated: shortcutsAction.trigger()
+    }
+
     Kirigami.Action {
         id: settingsAction
 
         objectName: "settingsAction"
         text: i18n("Settings")
         icon.name: "settings-configure"
-        shortcut: StandardKey.Preferences
         onTriggered: root.openDialog(settingsPage, 36)
+    }
+    Kirigami.Action {
+        id: shortcutsAction
+
+        objectName: "shortcutsAction"
+        text: i18n("Keyboard Shortcuts")
+        icon.name: "input-keyboard"
+        onTriggered: root.openDialog(shortcutsPage, 32)
     }
     Kirigami.Action {
         id: aboutAction
@@ -160,8 +177,15 @@ Kirigami.ApplicationWindow {
         SettingsPage {}
     }
 
+    Component {
+        id: shortcutsPage
+
+        ShortcutsPage {}
+    }
+
     pageStack.initialPage: ToolPage {
         settingsAction: settingsAction
+        shortcutsAction: shortcutsAction
         aboutAction: aboutAction
     }
 }

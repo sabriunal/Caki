@@ -7,6 +7,7 @@ Kirigami.Page {
     id: page
 
     required property Kirigami.Action settingsAction
+    required property Kirigami.Action shortcutsAction
     required property Kirigami.Action aboutAction
 
     readonly property var tool: tools[currentIndex]
@@ -21,7 +22,7 @@ Kirigami.Page {
         text: i18n("Menu")
         icon.name: "application-menu"
         displayHint: Kirigami.DisplayHint.KeepVisible | Kirigami.DisplayHint.HideChildIndicator | (showActionText ? 0 : Kirigami.DisplayHint.IconOnly)
-        children: [themeAction, themeSeparator, page.settingsAction, page.aboutAction]
+        children: [themeAction, themeSeparator, page.settingsAction, page.shortcutsAction, page.aboutAction]
     }
     ThemeAction {
         id: themeAction

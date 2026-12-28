@@ -47,6 +47,8 @@ public:
     KAboutData aboutData() const { return KAboutData::applicationData(); }
 
     Q_INVOKABLE QString i18n(const QString &text) const;
+    /// The keys as the user reads them; takes a text or a StandardKey.
+    Q_INVOKABLE QString shortcutText(const QVariant &keys) const;
 
     /// The files of a drop. In the sandbox the paths in `urls` do not exist; there
     /// the document portal has other paths for the key in `transfer`, if there is one.

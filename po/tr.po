@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 23:36+0300\n"
+"POT-Creation-Date: 2026-12-28 23:47+0300\n"
 "PO-Revision-Date: 2026-12-23 23:00+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Turkish\n"
@@ -583,27 +583,27 @@ msgstr "flatpak-json2yaml, JSON → YAML dönüşümünün temeli"
 msgid "js-beautify, which indents JavaScript and CSS"
 msgstr "JavaScript ve CSS girintilerini yapan js-beautify"
 
-#: src/ui/backend.cpp:99
+#: src/ui/backend.cpp:100
 msgid "Color Theme"
 msgstr "Renk Teması"
 
-#: src/ui/backend.cpp:101
+#: src/ui/backend.cpp:102
 msgid "Follow System"
 msgstr "Sistemi İzle"
 
-#: src/ui/backend.cpp:102
+#: src/ui/backend.cpp:103
 msgid "Light"
 msgstr "Açık"
 
-#: src/ui/backend.cpp:103
+#: src/ui/backend.cpp:104
 msgid "Dark"
 msgstr "Koyu"
 
-#: src/ui/backend.cpp:105
+#: src/ui/backend.cpp:106
 msgid "Dark Themes"
 msgstr "Koyu Temalar"
 
-#: src/ui/backend.cpp:106
+#: src/ui/backend.cpp:107
 msgid "Light Themes"
 msgstr "Açık Temalar"
 
@@ -684,15 +684,21 @@ msgstr "İptal"
 msgid "Remove"
 msgstr "Kaldır"
 
-#: src/ui/qml/Main.qml:74
+#: src/ui/qml/Main.qml:74 src/ui/qml/ShortcutsPage.qml:49
 msgid "Tools"
 msgstr "Araçlar"
 
-#: src/ui/qml/Main.qml:114 src/ui/qml/SettingsPage.qml:13
+#: src/ui/qml/Main.qml:124 src/ui/qml/SettingsPage.qml:13
+#: src/ui/qml/ShortcutsPage.qml:35
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: src/ui/qml/Main.qml:123
+#: src/ui/qml/Main.qml:132 src/ui/qml/ShortcutsPage.qml:13
+#: src/ui/qml/ShortcutsPage.qml:39
+msgid "Keyboard Shortcuts"
+msgstr "Klavye Kısayolları"
+
+#: src/ui/qml/Main.qml:140
 msgid "About Caki"
 msgstr "Çakı Hakkında"
 
@@ -739,7 +745,7 @@ msgstr ""
 msgid "Choose…"
 msgstr "Seç…"
 
-#: src/ui/qml/SettingsPage.qml:25
+#: src/ui/qml/SettingsPage.qml:25 src/ui/qml/ShortcutsPage.qml:31
 msgid "General"
 msgstr "Genel"
 
@@ -750,6 +756,34 @@ msgstr "Simgelerin yanında metin göster"
 #: src/ui/qml/SettingsPage.qml:50
 msgid "For the buttons of the toolbars"
 msgstr "Araç çubuklarındaki düğmeler için"
+
+#: src/ui/qml/ShortcutsPage.qml:43
+msgid "Quit"
+msgstr "Çık"
+
+#: src/ui/qml/ShortcutsPage.qml:53
+msgid "Open or add files"
+msgstr "Dosya aç ya da ekle"
+
+#: src/ui/qml/ShortcutsPage.qml:57
+msgid "Change the text with the tool"
+msgstr "Metni araçla değiştir"
+
+#: src/ui/qml/ShortcutsPage.qml:61
+msgid "Copy the result"
+msgstr "Sonucu kopyala"
+
+#: src/ui/qml/ShortcutsPage.qml:65
+msgid "Save the result"
+msgstr "Sonucu kaydet"
+
+#: src/ui/qml/ShortcutsPage.qml:69
+msgid "Undo"
+msgstr "Geri al"
+
+#: src/ui/qml/ShortcutsPage.qml:73
+msgid "Redo"
+msgstr "Yinele"
 
 #: src/ui/qml/TextView.qml:19
 msgid "Save…"
@@ -783,7 +817,7 @@ msgstr "Metin"
 msgid "Paste text or drop a file here…"
 msgstr "Metni buraya yapıştır ya da bir dosya bırak…"
 
-#: src/ui/qml/ToolPage.qml:21
+#: src/ui/qml/ToolPage.qml:22
 msgid "Menu"
 msgstr "Menü"
 

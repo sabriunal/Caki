@@ -30,6 +30,7 @@ src/ui/qml/Main.qml
 src/ui/qml/NugetView.qml
 src/ui/qml/OptionsBar.qml
 src/ui/qml/SettingsPage.qml
+src/ui/qml/ShortcutsPage.qml
 src/ui/qml/TextView.qml
 src/ui/qml/ToolPage.qml
 src/ui/textcontroller.cpp

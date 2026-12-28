@@ -861,12 +861,52 @@ private Q_SLOTS:
         QTRY_VERIFY(!window->root->findChild<QQuickItem *>(u"aboutPage"_s));
     }
 
+    void shortcuts()
+    {
+        // The menu does not show them, but the page does, and they work.
+        for (const QString &name : {u"settingsAction"_s, u"shortcutsAction"_s, u"aboutAction"_s}) {
+            const auto *action = window->root->findChild<QObject *>(name);
+            QVERIFY(action && action->property("shortcut").value<QKeySequence>().isEmpty());
+        }
+        const auto opens = [&](const QKeySequence &keys, const QString &name) {
+            window->root->requestActivate();
+            QTRY_VERIFY(window->root->isActive());
+            QTest::keySequence(window->root, keys);
+            QTRY_VERIFY(window->root->findChild<QQuickItem *>(name));
+            auto *page = window->root->findChild<QQuickItem *>(name);
+            QTRY_VERIFY(page->window() && page->window() != window->root && page->window()->isVisible());
+            if (name == "shortcutsPage"_L1) {
+                QStringList texts;
+                for (const QQuickItem *item : itemsOf(page)) {
+                    texts.append(item->property("text").toString());
+                }
+                for (const QKeySequence &known : {QKeySequence(u"Ctrl+F1"_s), QKeySequence(u"Ctrl+Return"_s), QKeySequence(u"Ctrl+Shift+C"_s), QKeySequence(QKeySequence::Save)}) {
+                    QVERIFY2(texts.contains(known.toString(QKeySequence::NativeText)), qPrintable(known.toString()));
+                }
+                if (const QString pictures = qEnvironmentVariable("CAKI_PICTURES"); !pictures.isEmpty()) {
+                    QTest::qWait(400);
+                    page->window()->grabWindow().save(pictures + "/shortcuts.png"_L1);
+                }
+            }
+            page->window()->close();
+            QTRY_VERIFY(!window->root->findChild<QQuickItem *>(name));
+        };
+        opens(QKeySequence(u"Ctrl+F1"_s), u"shortcutsPage"_s);
+        // Not every platform has keys for the settings.
+        if (const QKeySequence keys(QKeySequence::Preferences); !keys.isEmpty()) {
+            opens(keys, u"settingsPage"_s);
+        } else {
+            qInfo("No keys for the settings here");
+        }
+    }
+
     void dialogsOpenAndClose_data()
     {
         QTest::addColumn<QString>("action");
         QTest::addColumn<QString>("page");
         QTest::newRow("about") << u"aboutAction"_s << u"aboutPage"_s;
         QTest::newRow("settings") << u"settingsAction"_s << u"settingsPage"_s;
+        QTest::newRow("shortcuts") << u"shortcutsAction"_s << u"shortcutsPage"_s;
     }
 
     void dialogsOpenAndClose()

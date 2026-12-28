@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 23:36+0300\n"
+"POT-Creation-Date: 2026-12-28 23:47+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -553,27 +553,27 @@ msgstr ""
 msgid "js-beautify, which indents JavaScript and CSS"
 msgstr ""
 
-#: src/ui/backend.cpp:99
+#: src/ui/backend.cpp:100
 msgid "Color Theme"
 msgstr ""
 
-#: src/ui/backend.cpp:101
+#: src/ui/backend.cpp:102
 msgid "Follow System"
 msgstr ""
 
-#: src/ui/backend.cpp:102
+#: src/ui/backend.cpp:103
 msgid "Light"
 msgstr ""
 
-#: src/ui/backend.cpp:103
+#: src/ui/backend.cpp:104
 msgid "Dark"
 msgstr ""
 
-#: src/ui/backend.cpp:105
+#: src/ui/backend.cpp:106
 msgid "Dark Themes"
 msgstr ""
 
-#: src/ui/backend.cpp:106
+#: src/ui/backend.cpp:107
 msgid "Light Themes"
 msgstr ""
 
@@ -654,15 +654,21 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: src/ui/qml/Main.qml:74
+#: src/ui/qml/Main.qml:74 src/ui/qml/ShortcutsPage.qml:49
 msgid "Tools"
 msgstr ""
 
-#: src/ui/qml/Main.qml:114 src/ui/qml/SettingsPage.qml:13
+#: src/ui/qml/Main.qml:124 src/ui/qml/SettingsPage.qml:13
+#: src/ui/qml/ShortcutsPage.qml:35
 msgid "Settings"
 msgstr ""
 
-#: src/ui/qml/Main.qml:123
+#: src/ui/qml/Main.qml:132 src/ui/qml/ShortcutsPage.qml:13
+#: src/ui/qml/ShortcutsPage.qml:39
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: src/ui/qml/Main.qml:140
 msgid "About Caki"
 msgstr ""
 
@@ -707,7 +713,7 @@ msgstr ""
 msgid "Choose…"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:25
+#: src/ui/qml/SettingsPage.qml:25 src/ui/qml/ShortcutsPage.qml:31
 msgid "General"
 msgstr ""
 
@@ -717,6 +723,34 @@ msgstr ""
 
 #: src/ui/qml/SettingsPage.qml:50
 msgid "For the buttons of the toolbars"
+msgstr ""
+
+#: src/ui/qml/ShortcutsPage.qml:43
+msgid "Quit"
+msgstr ""
+
+#: src/ui/qml/ShortcutsPage.qml:53
+msgid "Open or add files"
+msgstr ""
+
+#: src/ui/qml/ShortcutsPage.qml:57
+msgid "Change the text with the tool"
+msgstr ""
+
+#: src/ui/qml/ShortcutsPage.qml:61
+msgid "Copy the result"
+msgstr ""
+
+#: src/ui/qml/ShortcutsPage.qml:65
+msgid "Save the result"
+msgstr ""
+
+#: src/ui/qml/ShortcutsPage.qml:69
+msgid "Undo"
+msgstr ""
+
+#: src/ui/qml/ShortcutsPage.qml:73
+msgid "Redo"
 msgstr ""
 
 #: src/ui/qml/TextView.qml:19
@@ -751,7 +785,7 @@ msgstr ""
 msgid "Paste text or drop a file here…"
 msgstr ""
 
-#: src/ui/qml/ToolPage.qml:21
+#: src/ui/qml/ToolPage.qml:22
 msgid "Menu"
 msgstr ""
 

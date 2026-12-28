@@ -9,6 +9,7 @@
     <file alias="OptionsBar.qml">ui/qml/OptionsBar.qml</file>
     <file alias="SettingsPage.qml">ui/qml/SettingsPage.qml</file>
     <file alias="TextView.qml">ui/qml/TextView.qml</file>
+    <file alias="ShortcutsPage.qml">ui/qml/ShortcutsPage.qml</file>
     <file alias="ThemeAction.qml">ui/qml/ThemeAction.qml</file>
     <file alias="ThemeCard.qml">ui/qml/ThemeCard.qml</file>
     <file alias="ToolPage.qml">ui/qml/ToolPage.qml</file>

@@ -8,6 +8,7 @@
 #include <KUrlMimeData>
 
 #include <QApplication>
+#include <QKeySequence>
 #include <QMimeData>
 
 namespace caki {
@@ -164,6 +165,12 @@ void Backend::setShowActionText(bool show)
 QString Backend::i18n(const QString &text) const
 {
     return _(text.toUtf8().constData());
+}
+
+QString Backend::shortcutText(const QVariant &keys) const
+{
+    const bool isStandard = keys.typeId() != QMetaType::QString;
+    return (isStandard ? QKeySequence(QKeySequence::StandardKey(keys.toInt())) : QKeySequence(keys.toString())).toString(QKeySequence::NativeText);
 }
 
 QList<QUrl> Backend::droppedFiles(const QList<QUrl> &urls, const QString &transfer) const
