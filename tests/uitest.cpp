@@ -1020,6 +1020,13 @@ private Q_SLOTS:
             }
         };
         take(u"general.png"_s);
+        // The tabs stay above the settings when the window gets larger.
+        const int width = dialog.page->window()->width();
+        dialog.page->window()->setWidth(1800);
+        QTRY_VERIFY(dialog.page->width() == 1800 && std::abs(tabs->mapToScene({tabs->width() / 2, 0}).x() - 900) < 2);
+        take(u"wide.png"_s);
+        dialog.page->window()->setWidth(width);
+        QTRY_COMPARE(dialog.page->width(), width);
         QVERIFY(find(dialog.page, u"languageSetting"_s)->isVisible() && !find(dialog.page, u"theme-dracula"_s)->isVisible());
         tabs->setProperty("currentIndex", 1);
         QTRY_VERIFY(!find(dialog.page, u"languageSetting"_s)->isVisible() && find(dialog.page, u"theme-dracula"_s)->isVisible());

@@ -13,25 +13,33 @@ FormCard.FormCardPage {
     title: i18n("Settings")
 
     // Without the color themes, there is nothing to choose between.
-    header: QQC2.TabBar {
-        id: tabs
+    header: Item {
+        visible: tabs.count > 1
+        implicitHeight: tabs.implicitHeight
 
-        objectName: "settingsTabs"
-        visible: count > 1
-        // From the top, when the other tab has its place
-        onCurrentIndexChanged: Qt.callLater(() => page.flickable.contentY = page.flickable.originY - page.flickable.topMargin)
+        QQC2.TabBar {
+            id: tabs
 
-        QQC2.TabButton {
-            text: i18n("General")
-        }
-        // The first group is only in the menu; see ThemeAction.
-        Repeater {
-            model: colorThemes.slice(1)
+            // Above the settings, which stay in the middle of a wide window
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: Math.min(implicitWidth, parent.width)
+
+            objectName: "settingsTabs"
+            // From the top, when the other tab has its place
+            onCurrentIndexChanged: Qt.callLater(() => page.flickable.contentY = page.flickable.originY - page.flickable.topMargin)
 
             QQC2.TabButton {
-                required property var modelData
+                text: i18n("General")
+            }
+            // The first group is only in the menu; see ThemeAction.
+            Repeater {
+                model: colorThemes.slice(1)
 
-                text: modelData.title
+                QQC2.TabButton {
+                    required property var modelData
+
+                    text: modelData.title
+                }
             }
         }
     }
