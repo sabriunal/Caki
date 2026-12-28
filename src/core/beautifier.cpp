@@ -9,7 +9,7 @@ using namespace Qt::StringLiterals;
 
 namespace {
 
-// The engine of Qt 6.11 puts a second backslash before a slash, so /\//.source
+// The engine of Qt 6.11 and 6.12 puts a second backslash before a slash, so /\//.source
 // is not the pattern it was made from. js-beautify copies its patterns that way
 // and would never find the end of a comment.
 constexpr auto SourceFix = uR"(

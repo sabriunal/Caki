@@ -37,9 +37,9 @@ prepare)
     sed -i "s/^## Unreleased$/## $version – $(date +%F)/" CHANGELOG.md
     [ -n "$(notes)" ] || fail "CHANGELOG.md has nothing for $version"
 
-    tests=$PWD/_release/tests
+    tests=$PWD/_release/tests-6.12 # not one of another SDK
     mkdir -p _release
-    flatpak run --filesystem="$PWD" --command=sh --devel org.kde.Sdk//6.11 -c '
+    flatpak run --filesystem="$PWD" --share=network --command=sh --devel org.kde.Sdk//6.12 -c '
         set -e
         [ -d "$1" ] || meson setup "$1" --prefix=/app -Dui_tests=true
         meson compile -C "$1"

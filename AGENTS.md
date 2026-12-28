@@ -72,10 +72,11 @@ The version is only in `meson.build`.
 
 ## Building
 
-The SDK of the Flatpak has everything that is needed:
+The SDK of the Flatpak has everything that is needed except libyaml, which Meson downloads
+(`subprojects/libyaml.wrap`):
 
 ```sh
-flatpak run --filesystem="$PWD" --share=network --command=bash --devel org.kde.Sdk//6.11
+flatpak run --filesystem="$PWD" --share=network --command=bash --devel org.kde.Sdk//6.12
 meson setup build -Dui_tests=true
 meson compile -C build
 ```
@@ -186,7 +187,7 @@ chosen with `Tool::view`.
   silently changed the meaning of some code. When in doubt, keep the space or line break.
 - The beautifiers run js-beautify in a `QJSEngine`, and then compare the tokens before
   and after. If they differ, the tool reports an error instead of returning broken code.
-- `RegExp.prototype.source` of Qt 6.11 escapes a slash that is escaped already. With that,
+- `RegExp.prototype.source` escapes, in Qt 6.11 and 6.12, a slash that is escaped already. With that,
   js-beautify loops forever at the first block comment; `beautifier.cpp` repairs it.
 - To update js-beautify, replace the files with `js/lib/beautify.js` and
   `js/lib/beautify-css.js` of its npm package.
@@ -252,7 +253,10 @@ SDK, that has Kirigami. Building the Flatpak runs the other tests.
 
 ## Flatpak
 
-- Runtime `org.kde.Platform` 6.11, which has every library that Caki uses. Nothing is bundled.
+- Runtime `org.kde.Platform` 6.12, which has every library that Caki uses except libyaml. That one is a module
+  of the manifest; `subprojects/libyaml.wrap` has the same version, for building in the SDK.
+- The SDK no longer has `appstreamcli`, so the test of the metainfo is left out there. Run
+  `flatpak run --filesystem="$PWD":ro org.freedesktop.appstream.cli validate --no-net --explain FILE`.
 - Files are opened through portals, so the application has no access to the file system.
   Their paths in the sandbox mean nothing to the user, so do not show them.
 - The paths of a drop do not exist in the sandbox. `Backend::droppedFiles()` asks the portal

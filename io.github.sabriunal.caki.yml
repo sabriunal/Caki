@@ -1,6 +1,6 @@
 id: io.github.sabriunal.caki
 runtime: org.kde.Platform
-runtime-version: '6.11'
+runtime-version: '6.12'
 sdk: org.kde.Sdk
 command: caki
 finish-args:
@@ -10,6 +10,18 @@ finish-args:
   - --socket=fallback-x11
   - --device=dri
 modules:
+  # Not in the runtime since 6.12. subprojects/libyaml.wrap has the same version.
+  - name: libyaml
+    config-opts:
+      - --disable-static
+    sources:
+      - type: archive
+        url: https://github.com/yaml/libyaml/releases/download/0.2.7/yaml-0.2.7.tar.gz
+        sha256: 0c39256b8be0fc689f5c7bfdea1bc9f3fb1fd648468fd3cc6fd375e09ffb6f13
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+      - '*.la'
   - name: caki
     buildsystem: meson
     run-tests: true
@@ -22,3 +34,4 @@ modules:
           - build-dir
           - repo
           - _release
+          - subprojects
