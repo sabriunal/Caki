@@ -56,7 +56,7 @@ void caki::setupApplication()
     setupTranslations();
     loadLibraryTranslations();
 
-    KAboutData about(u"caki"_s, _("Caki"), QStringLiteral(VERSION), _("A pocket knife for developers."), KAboutLicense::GPL_V3, u"© 2026 Sabri Ünal"_s);
+    KAboutData about(u"caki"_s, _("Caki"), QStringLiteral(VERSION), _("A pocket knife for developers"), KAboutLicense::GPL_V3, u"© 2026 Sabri Ünal"_s);
     about.setLicense(KAboutLicense::GPL_V3, KAboutLicense::OrLaterVersions);
     about.setHomepage(u"https://sabriunal.github.io/Caki/"_s);
     about.setBugAddress("https://github.com/sabriunal/Caki/issues");

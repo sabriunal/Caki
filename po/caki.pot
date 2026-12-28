@@ -546,7 +546,7 @@ msgid "XML matches the schema"
 msgstr ""
 
 #: src/ui/application.cpp:59
-msgid "A pocket knife for developers."
+msgid "A pocket knife for developers"
 msgstr ""
 
 #: src/ui/application.cpp:65

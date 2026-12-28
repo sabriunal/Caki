@@ -577,8 +577,8 @@ msgid "XML matches the schema"
 msgstr "XML şemaya uygun"
 
 #: src/ui/application.cpp:59
-msgid "A pocket knife for developers."
-msgstr "Geliştiriciler için bir cep çakısı."
+msgid "A pocket knife for developers"
+msgstr "Geliştiriciler için cep çakısı"
 
 #: src/ui/application.cpp:65
 msgid "flatpak-json2yaml, the basis of the JSON → YAML conversion"
