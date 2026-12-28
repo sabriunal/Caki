@@ -66,6 +66,12 @@
     </screenshots>
 
     <releases>
+        <release version="0.2.2" date="2026-12-29">
+            <url type="details">https://github.com/sabriunal/Caki/releases/tag/0.2.2</url>
+            <description>
+                <p>A menu with quick access to light and dark, and settings with tabs.</p>
+            </description>
+        </release>
         <release version="0.2.1" date="2026-12-24">
             <url type="details">https://github.com/sabriunal/Caki/releases/tag/0.2.1</url>
             <description>

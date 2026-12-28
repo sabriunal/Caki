@@ -3,14 +3,15 @@
 What changed for the people who use Caki, newest version first. Changes that are not
 released yet are under "Unreleased".
 
-## Unreleased
+## 0.2.2 – 2026-12-29
 
-- Some tooltips and menus were in English, whatever the language; and a tooltip had a number in
-  place of the keys
-- The menu has a list of all keyboard shortcuts (Ctrl+F1)
 - Settings and About are in a menu at the top right, which also changes between light and dark
 - The settings have tabs for the dark and the light themes, and Light and Dark bring back the
   theme of this kind that was chosen last
+- The language can be chosen in the settings
+- The menu has a list of all keyboard shortcuts (Ctrl+F1)
+- Some tooltips and menus were in English, whatever the language; and a tooltip had a number in
+  place of the keys
 - After an update, Caki no longer uses parts of the version before, with which it could fail
   to start
 
