@@ -44,6 +44,25 @@ FormCard.FormCardPage {
         FormCard.FormCard {
             Layout.topMargin: Kirigami.Units.largeSpacing
 
+            FormCard.FormComboBoxDelegate {
+                objectName: "languageSetting"
+                text: i18n("Language")
+                displayMode: FormCard.FormComboBoxDelegate.ComboBox
+                textRole: "text"
+                valueRole: "value"
+                model: languages
+                Component.onCompleted: currentIndex = Math.max(0, indexOfValue(language))
+                onActivated: language = currentValue
+            }
+            FormCard.FormButtonDelegate {
+                objectName: "restartButton"
+                visible: languageNeedsRestart
+                text: i18n("Restart Now")
+                description: i18n("The language changes when Caki starts again. Text that is not saved is lost.")
+                icon.name: "system-reboot"
+                onClicked: restart()
+            }
+            FormCard.FormDelegateSeparator {}
             FormCard.FormSwitchDelegate {
                 objectName: "actionTextSetting"
                 text: i18n("Show text beside the icons")

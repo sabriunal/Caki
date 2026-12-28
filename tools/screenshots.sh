@@ -21,8 +21,7 @@ if [ -n "$APP_REPO" ]; then
     # An installation of its own; the runtime comes from that of the system.
     export FLATPAK_USER_DIR="$settings/flatpak"
     flatpak remote-add --user --no-gpg-verify release "$(realpath "$APP_REPO")"
-    flatpak config --user --set languages "en;tr"
-    flatpak install --user --noninteractive --no-deps release io.github.sabriunal.caki io.github.sabriunal.caki.Locale
+    flatpak install --user --noninteractive --no-deps release io.github.sabriunal.caki
 fi
 # A bus that starts no services; portals would only crash here.
 cat > "$settings/bus.conf" <<EOF

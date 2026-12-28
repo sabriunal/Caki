@@ -49,6 +49,7 @@ ui = static_library(
   'ui/backend.cpp',
   'ui/checksumcontroller.cpp',
   'ui/decorations.cpp',
+  'ui/language.cpp',
   'ui/listcontroller.cpp',
   'ui/nugetcontroller.cpp',
   'ui/textcontroller.cpp',

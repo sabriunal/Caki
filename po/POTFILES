@@ -22,6 +22,7 @@ src/tools/xmltools.cpp
 src/ui/application.cpp
 src/ui/backend.cpp
 src/ui/checksumcontroller.cpp
+src/ui/language.cpp
 src/ui/listcontroller.cpp
 src/ui/nugetcontroller.cpp
 src/ui/qml/ChecksumView.qml

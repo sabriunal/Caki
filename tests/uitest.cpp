@@ -7,6 +7,7 @@
 #include "ui/checksumcontroller.h"
 #include "ui/nugetcontroller.h"
 #include "ui/textcontroller.h"
+#include "ui/language.h"
 #include "ui/theme.h"
 
 #include <QApplication>
@@ -24,6 +25,8 @@
 #include <QStandardPaths>
 #include <QLocale>
 #include <QRegularExpression>
+#include <QScopeGuard>
+#include <QSettings>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -799,6 +802,40 @@ private Q_SLOTS:
         QVERIFY(!qApp->dynamicPropertyNames().contains("KDE_COLOR_SCHEME_PATH"));
     }
 
+    void languageFromTheSettings()
+    {
+        const QByteArray before = qgetenv("LANGUAGE");
+        const QLocale locale;
+        const auto restore = qScopeGuard([&] {
+            QSettings().remove("language"_L1);
+            language::apply();
+            qputenv("LANGUAGE", before);
+            QLocale::setDefault(locale);
+        });
+        Backend &settings = window->backend;
+        QCOMPARE(settings.language(), QString());
+        QVERIFY(!settings.languageNeedsRestart());
+        const QVariantList choices = settings.languages();
+        QVERIFY(choices.size() >= 2);
+        QCOMPARE(choices[0].toMap()[u"value"_s].toString(), QString());
+        QCOMPARE(choices[1].toMap()[u"text"_s].toString(), u"English"_s);
+
+        settings.setLanguage(u"en"_s);
+        QVERIFY(settings.languageNeedsRestart());
+        qputenv("LANGUAGE", "tr");
+        language::apply(); // as at the next start
+        QVERIFY(!settings.languageNeedsRestart());
+        QCOMPARE(qgetenv("LANGUAGE"), "en");
+        QCOMPARE(QLocale().language(), QLocale::English);
+
+        // There is no such translation, so nothing changes.
+        qputenv("LANGUAGE", "tr");
+        QSettings().setValue("language"_L1, u"xx"_s);
+        language::apply();
+        QCOMPARE(language::current(), QString());
+        QCOMPARE(qgetenv("LANGUAGE"), "tr");
+    }
+
     /// Runs in Turkish and alone, since the texts of the first window were English.
     void textsOfTheLibraries()
     {
@@ -818,7 +855,8 @@ private Q_SLOTS:
             texts.append(object->property("tooltip").toString());
         }
         QVERIFY(texts.contains(u"Daha fazla eylem"_s));
-        for (const QString &text : {u"More Actions"_s, u"Select All"_s, u"Copy"_s, u"Close"_s, u"Quit"_s}) {
+        // Not those that the application has too, whose translations may not be installed yet
+        for (const QString &text : {u"More Actions"_s, u"Select All"_s, u"Close"_s, u"Close drawer"_s}) {
             QVERIFY2(!texts.contains(text), qPrintable(text));
         }
         // A standard key was only a number in the tooltips.

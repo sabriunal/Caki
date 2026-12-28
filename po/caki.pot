@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 23:58+0300\n"
+"POT-Creation-Date: 2026-12-29 00:14+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #: data/io.github.sabriunal.caki.desktop.in:3
-#: data/io.github.sabriunal.caki.metainfo.xml.in:8 src/ui/application.cpp:57
+#: data/io.github.sabriunal.caki.metainfo.xml.in:8 src/ui/application.cpp:59
 #: src/ui/qml/Main.qml:12 src/ui/qml/Main.qml:58
 msgid "Caki"
 msgstr ""
@@ -94,31 +94,35 @@ msgid "Some of the color themes"
 msgstr ""
 
 #: data/io.github.sabriunal.caki.metainfo.xml.in:72
-msgid "All color themes of Kate, and the tools for Flatpak in one category."
+msgid "A menu with quick access to light and dark, and settings with tabs."
 msgstr ""
 
 #: data/io.github.sabriunal.caki.metainfo.xml.in:78
+msgid "All color themes of Kate, and the tools for Flatpak in one category."
+msgstr ""
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:84
 msgid ""
 "Three new tools, and files can be dropped into Caki from a file manager."
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:80
+#: data/io.github.sabriunal.caki.metainfo.xml.in:86
 msgid "File Checksums computes the hashes of files and downloads"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:81
+#: data/io.github.sabriunal.caki.metainfo.xml.in:87
 msgid ""
 "NuGet Sources makes the sources of a Flatpak manifest from the names of "
 "packages"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:85
+#: data/io.github.sabriunal.caki.metainfo.xml.in:91
 msgid ""
 "Sort MetaInfo sorts AppStream files, updates old formats and finds missing "
 "tags"
 msgstr ""
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:95
+#: data/io.github.sabriunal.caki.metainfo.xml.in:101
 msgid "The first version."
 msgstr ""
 
@@ -541,39 +545,39 @@ msgstr ""
 msgid "XML matches the schema"
 msgstr ""
 
-#: src/ui/application.cpp:57
+#: src/ui/application.cpp:59
 msgid "A pocket knife for developers."
 msgstr ""
 
-#: src/ui/application.cpp:63
+#: src/ui/application.cpp:65
 msgid "flatpak-json2yaml, the basis of the JSON → YAML conversion"
 msgstr ""
 
-#: src/ui/application.cpp:64
+#: src/ui/application.cpp:66
 msgid "js-beautify, which indents JavaScript and CSS"
 msgstr ""
 
-#: src/ui/backend.cpp:100
+#: src/ui/backend.cpp:126
 msgid "Color Theme"
 msgstr ""
 
-#: src/ui/backend.cpp:102
+#: src/ui/backend.cpp:128 src/ui/language.cpp:44
 msgid "Follow System"
 msgstr ""
 
-#: src/ui/backend.cpp:103
+#: src/ui/backend.cpp:129
 msgid "Light"
 msgstr ""
 
-#: src/ui/backend.cpp:104
+#: src/ui/backend.cpp:130
 msgid "Dark"
 msgstr ""
 
-#: src/ui/backend.cpp:106
+#: src/ui/backend.cpp:132
 msgid "Dark Themes"
 msgstr ""
 
-#: src/ui/backend.cpp:107
+#: src/ui/backend.cpp:133
 msgid "Light Themes"
 msgstr ""
 
@@ -718,10 +722,23 @@ msgid "General"
 msgstr ""
 
 #: src/ui/qml/SettingsPage.qml:49
+msgid "Language"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:60
+msgid "Restart Now"
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:61
+msgid ""
+"The language changes when Caki starts again. Text that is not saved is lost."
+msgstr ""
+
+#: src/ui/qml/SettingsPage.qml:68
 msgid "Show text beside the icons"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:50
+#: src/ui/qml/SettingsPage.qml:69
 msgid "For the buttons of the toolbars"
 msgstr ""
 

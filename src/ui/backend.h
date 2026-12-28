@@ -14,6 +14,11 @@ class Backend : public QObject
     Q_OBJECT
     Q_PROPERTY(QVariantList tools READ tools CONSTANT)
     Q_PROPERTY(int currentIndex READ currentIndex WRITE setCurrentIndex NOTIFY currentIndexChanged)
+    /// Choices with `value` and `text`; an empty value is the language of the system
+    Q_PROPERTY(QVariantList languages READ languages CONSTANT)
+    Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY languageChanged)
+    /// Whether another language is only used after a restart
+    Q_PROPERTY(bool languageNeedsRestart READ languageNeedsRestart NOTIFY languageChanged)
     /// Groups of choices, empty if Breeze is not installed: first those for colorMode, whose
     /// previews are in modePreviews, then the dark and the light ones for colorTheme.
     Q_PROPERTY(QVariantList colorThemes READ colorThemes CONSTANT)
@@ -35,6 +40,10 @@ public:
     const QList<ToolController *> &controllers() const { return m_controllers; }
     int currentIndex() const { return m_index; }
     void setCurrentIndex(int index);
+    QVariantList languages() const;
+    QString language() const { return m_language; }
+    void setLanguage(const QString &code);
+    bool languageNeedsRestart() const;
     QVariantList colorThemes() const;
     QString colorMode() const;
     void setColorMode(const QString &mode);
@@ -47,6 +56,7 @@ public:
     KAboutData aboutData() const { return KAboutData::applicationData(); }
 
     Q_INVOKABLE QString i18n(const QString &text) const;
+    Q_INVOKABLE void restart();
     /// The keys as the user reads them; takes a text or a StandardKey.
     Q_INVOKABLE QString shortcutText(const QVariant &keys) const;
     /// The keys for the shortcut of an action; takes a StandardKey, of which Kirigami would only
@@ -62,6 +72,7 @@ public:
 
 Q_SIGNALS:
     void currentIndexChanged();
+    void languageChanged();
     void colorThemeChanged();
     void showActionTextChanged();
 
@@ -73,6 +84,7 @@ private:
     QThreadPool m_pool;
     QList<ToolController *> m_controllers;
     int m_index = 0;
+    QString m_language = m_settings.value("language").toString();
     QString m_theme;
     // Chosen last, for colorMode
     QString m_lightTheme;

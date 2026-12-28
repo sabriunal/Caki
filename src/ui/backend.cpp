@@ -1,6 +1,7 @@
 #include "backend.h"
 
 #include "checksumcontroller.h"
+#include "language.h"
 #include "nugetcontroller.h"
 #include "textcontroller.h"
 #include "theme.h"
@@ -73,6 +74,31 @@ void Backend::setCurrentIndex(int index)
         m_settings.setValue("tool"_L1, m_controllers[index]->toolId());
         Q_EMIT currentIndexChanged();
     }
+}
+
+QVariantList Backend::languages() const
+{
+    return language::choices();
+}
+
+void Backend::setLanguage(const QString &code)
+{
+    if (code != m_language) {
+        m_language = code;
+        m_settings.setValue("language"_L1, code);
+        Q_EMIT languageChanged();
+    }
+}
+
+bool Backend::languageNeedsRestart() const
+{
+    return m_language != language::current();
+}
+
+void Backend::restart()
+{
+    m_settings.sync();
+    language::restart();
 }
 
 QVariantList Backend::colorThemes() const

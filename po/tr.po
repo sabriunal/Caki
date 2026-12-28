@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 23:58+0300\n"
+"POT-Creation-Date: 2026-12-29 00:14+0300\n"
 "PO-Revision-Date: 2026-12-23 23:00+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Turkish\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: data/io.github.sabriunal.caki.desktop.in:3
-#: data/io.github.sabriunal.caki.metainfo.xml.in:8 src/ui/application.cpp:57
+#: data/io.github.sabriunal.caki.metainfo.xml.in:8 src/ui/application.cpp:59
 #: src/ui/qml/Main.qml:12 src/ui/qml/Main.qml:58
 msgid "Caki"
 msgstr "Çakı"
@@ -98,23 +98,28 @@ msgid "Some of the color themes"
 msgstr "Renk temalarından bazıları"
 
 #: data/io.github.sabriunal.caki.metainfo.xml.in:72
+msgid "A menu with quick access to light and dark, and settings with tabs."
+msgstr ""
+"Açık ve koyu görünüme hızlı erişim sağlayan bir menü ve sekmeli ayarlar."
+
+#: data/io.github.sabriunal.caki.metainfo.xml.in:78
 msgid "All color themes of Kate, and the tools for Flatpak in one category."
 msgstr ""
 "Kate’in bütün renk temaları geldi, Flatpak araçları tek kategoride toplandı."
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:78
+#: data/io.github.sabriunal.caki.metainfo.xml.in:84
 msgid ""
 "Three new tools, and files can be dropped into Caki from a file manager."
 msgstr ""
 "Üç yeni araç geldi; dosyalar artık dosya yöneticisinden Çakı’ya "
 "sürüklenebiliyor."
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:80
+#: data/io.github.sabriunal.caki.metainfo.xml.in:86
 msgid "File Checksums computes the hashes of files and downloads"
 msgstr ""
 "Dosya Hash Değerleri, dosyaların ve indirmelerin hash değerlerini hesaplar"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:81
+#: data/io.github.sabriunal.caki.metainfo.xml.in:87
 msgid ""
 "NuGet Sources makes the sources of a Flatpak manifest from the names of "
 "packages"
@@ -122,7 +127,7 @@ msgstr ""
 "NuGet Kaynakları, paket adlarından Flatpak manifestosu için kaynak listesi "
 "oluşturur"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:85
+#: data/io.github.sabriunal.caki.metainfo.xml.in:91
 msgid ""
 "Sort MetaInfo sorts AppStream files, updates old formats and finds missing "
 "tags"
@@ -130,7 +135,7 @@ msgstr ""
 "MetaInfo Sırala, AppStream dosyalarını sıralar, eski biçimleri günceller, "
 "eksik etiketleri bulur"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:95
+#: data/io.github.sabriunal.caki.metainfo.xml.in:101
 msgid "The first version."
 msgstr "İlk sürüm."
 
@@ -571,39 +576,39 @@ msgstr "XML sözdizimi geçerli"
 msgid "XML matches the schema"
 msgstr "XML şemaya uygun"
 
-#: src/ui/application.cpp:57
+#: src/ui/application.cpp:59
 msgid "A pocket knife for developers."
 msgstr "Geliştiriciler için bir cep çakısı."
 
-#: src/ui/application.cpp:63
+#: src/ui/application.cpp:65
 msgid "flatpak-json2yaml, the basis of the JSON → YAML conversion"
 msgstr "flatpak-json2yaml, JSON → YAML dönüşümünün temeli"
 
-#: src/ui/application.cpp:64
+#: src/ui/application.cpp:66
 msgid "js-beautify, which indents JavaScript and CSS"
 msgstr "JavaScript ve CSS girintilerini yapan js-beautify"
 
-#: src/ui/backend.cpp:100
+#: src/ui/backend.cpp:126
 msgid "Color Theme"
 msgstr "Renk Teması"
 
-#: src/ui/backend.cpp:102
+#: src/ui/backend.cpp:128 src/ui/language.cpp:44
 msgid "Follow System"
 msgstr "Sistemi İzle"
 
-#: src/ui/backend.cpp:103
+#: src/ui/backend.cpp:129
 msgid "Light"
 msgstr "Açık"
 
-#: src/ui/backend.cpp:104
+#: src/ui/backend.cpp:130
 msgid "Dark"
 msgstr "Koyu"
 
-#: src/ui/backend.cpp:106
+#: src/ui/backend.cpp:132
 msgid "Dark Themes"
 msgstr "Koyu Temalar"
 
-#: src/ui/backend.cpp:107
+#: src/ui/backend.cpp:133
 msgid "Light Themes"
 msgstr "Açık Temalar"
 
@@ -750,10 +755,23 @@ msgid "General"
 msgstr "Genel"
 
 #: src/ui/qml/SettingsPage.qml:49
+msgid "Language"
+msgstr "Dil"
+
+#: src/ui/qml/SettingsPage.qml:60
+msgid "Restart Now"
+msgstr "Şimdi Yeniden Başlat"
+
+#: src/ui/qml/SettingsPage.qml:61
+msgid ""
+"The language changes when Caki starts again. Text that is not saved is lost."
+msgstr "Dil, Çakı yeniden başlayınca değişir. Kaydedilmemiş metinler kaybolur."
+
+#: src/ui/qml/SettingsPage.qml:68
 msgid "Show text beside the icons"
 msgstr "Simgelerin yanında metin göster"
 
-#: src/ui/qml/SettingsPage.qml:50
+#: src/ui/qml/SettingsPage.qml:69
 msgid "For the buttons of the toolbars"
 msgstr "Araç çubuklarındaki düğmeler için"
 

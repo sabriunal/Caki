@@ -1,13 +1,15 @@
 #include "tools/tools.h"
 #include "ui/application.h"
+#include "ui/language.h"
 
 #include <QApplication>
 #include <QLibraryInfo>
 #include <QTranslator>
 
-int main(int argc, char **argv)
+static int run(int argc, char **argv)
 {
     caki::setupStyle();
+    caki::language::apply();
     // The org.kde.desktop style draws with QStyle, so QGuiApplication is not enough.
     QApplication app(argc, argv);
     caki::setupApplication();
@@ -26,4 +28,11 @@ int main(int argc, char **argv)
     }
     QObject::connect(&app, &QCoreApplication::aboutToQuit, &backend, &caki::Backend::shutdown);
     return QCoreApplication::exec();
+}
+
+int main(int argc, char **argv)
+{
+    const int code = run(argc, argv);
+    caki::language::restartIfWanted(argv[0]);
+    return code;
 }

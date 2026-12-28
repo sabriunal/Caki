@@ -3,6 +3,8 @@ runtime: org.kde.Platform
 runtime-version: '6.12'
 sdk: org.kde.Sdk
 command: caki
+# All translations are in the application, because its language can be chosen in the settings.
+separate-locales: false
 finish-args:
   - --share=ipc
   - --share=network
