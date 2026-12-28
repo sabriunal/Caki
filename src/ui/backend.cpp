@@ -6,11 +6,16 @@
 #include "textcontroller.h"
 #include "theme.h"
 
+#include <KFontChooserDialog>
 #include <KUrlMimeData>
 
 #include <QApplication>
+#include <QFontDatabase>
+#include <QFontInfo>
 #include <QKeySequence>
 #include <QMimeData>
+
+#include <algorithm>
 
 namespace caki {
 
@@ -185,6 +190,75 @@ void Backend::setShowActionText(bool show)
         m_showActionText = show;
         m_settings.setValue("showActionText"_L1, show);
         Q_EMIT showActionTextChanged();
+    }
+}
+
+void Backend::setUsesSystemFont(bool uses)
+{
+    if (uses != m_usesSystemFont) {
+        m_usesSystemFont = uses;
+        m_settings.setValue("useSystemFont"_L1, uses);
+        Q_EMIT codeFontChanged();
+    }
+}
+
+QFont Backend::codeFont() const
+{
+    QFont font;
+    if (m_codeFont.isEmpty() || !font.fromString(m_codeFont)) {
+        return QFontDatabase::systemFont(QFontDatabase::FixedFont);
+    }
+    return font;
+}
+
+void Backend::setCodeFont(const QFont &font)
+{
+    QFont readable = font;
+    readable.setPointSizeF(std::clamp(font.pointSizeF(), 6.0, 48.0));
+    if (readable.toString() != m_codeFont) {
+        m_codeFont = readable.toString();
+        m_settings.setValue("codeFont"_L1, m_codeFont);
+        Q_EMIT codeFontChanged();
+    }
+}
+
+void Backend::chooseCodeFont(QWindow *window)
+{
+    auto *dialog = new KFontChooserDialog(KFontChooser::FixedFontsOnly);
+    dialog->setObjectName("fontDialog"_L1);
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    dialog->setWindowTitle(_("Choose a Font"));
+    dialog->setFont(codeFont(), true);
+    connect(dialog, &QDialog::accepted, this, [this, dialog] {
+        setCodeFont(dialog->font());
+    });
+    connect(this, &QObject::destroyed, dialog, &QObject::deleteLater);
+    dialog->winId(); // makes windowHandle()
+    dialog->windowHandle()->setTransientParent(window);
+    dialog->open();
+}
+
+QString Backend::fontName(const QFont &font)
+{
+    const QString style = QFontInfo(font).styleName();
+    const bool isUsual = style.isEmpty() || (font.weight() == QFont::Normal && !font.italic());
+    return font.family() + (isUsual ? QString() : u' ' + style) + u' ' + QString::number(font.pointSizeF());
+}
+
+void Backend::resetSettings()
+{
+    setLanguage({});
+    setColorTheme(u"system"_s);
+    m_lightTheme = u"light"_s;
+    m_darkTheme = u"dark"_s;
+    Q_EMIT colorThemeChanged(); // The last light and dark ones may have changed alone.
+    setShowActionText(true);
+    setUsesSystemFont(true);
+    m_codeFont.clear();
+    Q_EMIT codeFontChanged();
+    // What was not chosen may be different in a later version.
+    for (const char *key : {"language", "theme", "lightTheme", "darkTheme", "showActionText", "useSystemFont", "codeFont"}) {
+        m_settings.remove(QLatin1StringView(key));
     }
 }
 

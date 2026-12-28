@@ -6,6 +6,8 @@ released yet are under "Unreleased".
 ## Unreleased
 
 - The choice between light and dark is only in the menu, and no longer in the settings too
+- Choose the font of the text and its size
+- Reset the settings
 - The tabs of the settings stay above them when the window gets larger
 
 ## 0.2.2 – 2026-12-29

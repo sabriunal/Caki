@@ -39,6 +39,9 @@ Undo brings the text from before a tool back. Comments are lost when converting.
   cards with a preview, not from a drop-down list. The settings have tabs, as in Civi: General, dark
   and light themes. Light and Dark are only in the menu, and are the theme of this kind chosen last
   (`colorMode`); Breeze itself is the first one on each tab.
+- The font is chosen in the dialog of KDE (`KFontChooserDialog`), not from a list.
+- A new option also goes into `Backend::resetSettings()`, with its key. The options of the tools and the lists of
+  files are no settings and stay.
 - The translations of Kirigami are loaded before the interface (`loadLibraryTranslations()`), or the first
   window has English tooltips and menus. Actions take `standardKeys(StandardKey.Open)` and not the
   key itself, of which Kirigami shows the number.

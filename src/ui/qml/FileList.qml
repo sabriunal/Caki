@@ -77,7 +77,7 @@ Rectangle {
                             text: file.hash
                             textFormat: Text.PlainText
                             wrapMode: Text.WrapAnywhere
-                            font: Kirigami.Theme.fixedWidthFont
+                            font: usesSystemFont ? Kirigami.Theme.fixedWidthFont : codeFont
                             Accessible.name: i18n("Hash")
                         }
                         QQC2.ProgressBar {

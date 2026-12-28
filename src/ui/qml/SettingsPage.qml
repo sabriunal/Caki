@@ -50,82 +50,153 @@ FormCard.FormCardPage {
         }
     }
 
-    ColumnLayout {
-        Layout.fillWidth: true
-        Layout.leftMargin: page.scrollBarWidth
-        spacing: 0
-        visible: tabs.currentIndex === 0
-
-        FormCard.FormCard {
-            maximumWidth: tabs.width
-            Layout.topMargin: Kirigami.Units.largeSpacing
-
-            FormCard.FormComboBoxDelegate {
-                objectName: "languageSetting"
-                text: i18n("Language")
-                displayMode: FormCard.FormComboBoxDelegate.ComboBox
-                textRole: "text"
-                valueRole: "value"
-                model: languages
-                Component.onCompleted: currentIndex = Math.max(0, indexOfValue(language))
-                onActivated: language = currentValue
-            }
-            FormCard.FormButtonDelegate {
-                objectName: "restartButton"
-                visible: languageNeedsRestart
-                text: i18n("Restart Now")
-                description: i18n("The language changes when Caki starts again. Text that is not saved is lost.")
-                icon.name: "system-reboot"
-                onClicked: restart()
-            }
-            FormCard.FormDelegateSeparator {}
-            FormCard.FormSwitchDelegate {
-                objectName: "actionTextSetting"
-                text: i18n("Show text beside the icons")
-                description: i18n("For the buttons of the toolbars")
-                checked: showActionText
-                onToggled: showActionText = checked
-            }
-        }
+    // Many of these do not follow their setting any more once the user has changed them.
+    function showAnew(): void {
+        content.active = false;
+        content.active = true;
     }
 
-    Repeater {
-        model: colorThemes.slice(1)
+    data: [
+        Kirigami.PromptDialog {
+            id: resetDialog
 
-        ColumnLayout {
-            id: group
+            objectName: "resetDialog"
+            parent: page.QQC2.Overlay.overlay // Kirigami would take that of the main window.
+            title: i18n("Reset Settings")
+            subtitle: i18n("Do you want to set all settings back to how they were at first, including the color theme and the language?") + "\n\n" + i18n("The options of the tools and their lists of files stay.")
+            standardButtons: Kirigami.Dialog.Cancel
+            customFooterActions: Kirigami.Action {
+                objectName: "confirmReset"
+                text: i18n("Reset")
+                icon.name: "edit-reset"
+                onTriggered: {
+                    resetDialog.close();
+                    resetSettings();
+                    page.showAnew();
+                }
+            }
+        }
+    ]
 
-            required property int index
-            required property var modelData
+    Loader {
+        id: content
 
-            Layout.fillWidth: true
-            Layout.leftMargin: page.scrollBarWidth
+        Layout.fillWidth: true
+        Layout.leftMargin: page.scrollBarWidth
+        sourceComponent: ColumnLayout {
             spacing: 0
-            visible: tabs.currentIndex === index + 1
 
-            FormCard.FormCard {
-                maximumWidth: tabs.width
-                Layout.topMargin: Kirigami.Units.largeSpacing
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 0
+                visible: tabs.currentIndex === 0
 
-                GridLayout {
+                FormCard.FormCard {
+                    maximumWidth: tabs.width
+                    Layout.topMargin: Kirigami.Units.largeSpacing
+
+                    FormCard.FormComboBoxDelegate {
+                        objectName: "languageSetting"
+                        text: i18n("Language")
+                        displayMode: FormCard.FormComboBoxDelegate.ComboBox
+                        textRole: "text"
+                        valueRole: "value"
+                        model: languages
+                        Component.onCompleted: currentIndex = Math.max(0, indexOfValue(language))
+                        onActivated: language = currentValue
+                    }
+                    FormCard.FormButtonDelegate {
+                        objectName: "restartButton"
+                        visible: languageNeedsRestart
+                        text: i18n("Restart Now")
+                        description: i18n("The language changes when Caki starts again. Text that is not saved is lost.")
+                        icon.name: "system-reboot"
+                        onClicked: restart()
+                    }
+                    FormCard.FormDelegateSeparator {}
+                    FormCard.FormSwitchDelegate {
+                        objectName: "actionTextSetting"
+                        text: i18n("Show text beside the icons")
+                        description: i18n("For the buttons of the toolbars")
+                        checked: showActionText
+                        onToggled: showActionText = checked
+                    }
+                }
+
+                FormCard.FormHeader {
+                    maximumWidth: tabs.width
+                    title: i18n("Font")
+                }
+                FormCard.FormCard {
+                    maximumWidth: tabs.width
+
+                    FormCard.FormSwitchDelegate {
+                        objectName: "systemFontSetting"
+                        text: i18n("Use the monospace font of the system")
+                        description: fontName(Kirigami.Theme.fixedWidthFont)
+                        checked: usesSystemFont
+                        onToggled: usesSystemFont = checked
+                    }
+                    FormCard.FormButtonDelegate {
+                        objectName: "fontSetting"
+                        visible: !usesSystemFont
+                        text: i18n("Font and size of the text")
+                        description: fontName(codeFont)
+                        onClicked: chooseCodeFont(Window.window)
+                    }
+                }
+
+                FormCard.FormCard {
+                    maximumWidth: tabs.width
+                    Layout.topMargin: Kirigami.Units.largeSpacing * 2
+
+                    FormCard.FormButtonDelegate {
+                        objectName: "resetSettings"
+                        text: i18n("Reset Settings…")
+                        icon.name: "edit-reset"
+                        onClicked: resetDialog.open()
+                    }
+                }
+            }
+
+            Repeater {
+                model: colorThemes.slice(1)
+
+                ColumnLayout {
+                    id: group
+
+                    required property int index
+                    required property var modelData
+
                     Layout.fillWidth: true
-                    Layout.margins: Kirigami.Units.largeSpacing
-                    columns: Math.max(1, Math.floor(width / (Kirigami.Units.gridUnit * 8)))
-                    columnSpacing: Kirigami.Units.largeSpacing
-                    rowSpacing: Kirigami.Units.largeSpacing
-                    uniformCellWidths: true
+                    spacing: 0
+                    visible: tabs.currentIndex === index + 1
 
-                    Repeater {
-                        model: group.modelData.themes
+                    FormCard.FormCard {
+                        maximumWidth: tabs.width
+                        Layout.topMargin: Kirigami.Units.largeSpacing
 
-                        ThemeCard {
-                            required property var modelData
-
-                            objectName: "theme-" + modelData.value
+                        GridLayout {
                             Layout.fillWidth: true
-                            theme: modelData
-                            checked: colorTheme === modelData.value
-                            onClicked: colorTheme = modelData.value
+                            Layout.margins: Kirigami.Units.largeSpacing
+                            columns: Math.max(1, Math.floor(width / (Kirigami.Units.gridUnit * 8)))
+                            columnSpacing: Kirigami.Units.largeSpacing
+                            rowSpacing: Kirigami.Units.largeSpacing
+                            uniformCellWidths: true
+
+                            Repeater {
+                                model: group.modelData.themes
+
+                                ThemeCard {
+                                    required property var modelData
+
+                                    objectName: "theme-" + modelData.value
+                                    Layout.fillWidth: true
+                                    theme: modelData
+                                    checked: colorTheme === modelData.value
+                                    onClicked: colorTheme = modelData.value
+                                }
+                            }
                         }
                     }
                 }

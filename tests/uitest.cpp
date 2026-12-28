@@ -10,8 +10,11 @@
 #include "ui/language.h"
 #include "ui/theme.h"
 
+#include <KFontChooserDialog>
+
 #include <QApplication>
 #include <QClipboard>
+#include <QFontDatabase>
 #include <QMimeData>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -988,6 +991,113 @@ private Q_SLOTS:
         }
         QVERIFY(messages.filter(u"graphics scene"_s).isEmpty());
         QVERIFY(messages.filter(u"Error"_s).isEmpty());
+    }
+
+    void fontOfTheText()
+    {
+        Backend &backend = window->backend;
+        window->select(u"json-format"_s)->replaceText(u"[1, 2]"_s);
+        const auto used = [this] {
+            return window->area()->property("font").value<QFont>();
+        };
+        const QFont system = used();
+        QFont font = QFontDatabase::systemFont(QFontDatabase::FixedFont);
+        font.setPointSize(20);
+        font.setBold(true);
+        backend.setCodeFont(font);
+        QCOMPARE(used(), system); // It only counts if that of the system is not wanted.
+
+        const Dialog dialog = openDialog(u"settingsAction"_s, u"settingsPage"_s);
+        QVERIFY(dialog.page && !find(dialog.page, u"fontSetting"_s)->isVisible());
+        QMetaObject::invokeMethod(find(dialog.page, u"systemFontSetting"_s), "click");
+        QVERIFY(!backend.usesSystemFont());
+        QTRY_VERIFY(find(dialog.page, u"fontSetting"_s)->isVisible());
+        QTRY_VERIFY(used().pointSize() == 20 && used().bold());
+        QCOMPARE(window->area()->property("text").toString(), u"[1, 2]"_s);
+
+        // The dialog of KDE
+        const auto chooser = [] {
+            for (QWidget *widget : QApplication::topLevelWidgets()) {
+                if (widget->objectName() == "fontDialog"_L1) {
+                    return qobject_cast<KFontChooserDialog *>(widget);
+                }
+            }
+            return static_cast<KFontChooserDialog *>(nullptr);
+        };
+        for (const bool accept : {false, true}) {
+            QMetaObject::invokeMethod(find(dialog.page, u"fontSetting"_s), "click");
+            QTRY_VERIFY(chooser() && chooser()->isVisible());
+            QCOMPARE(chooser()->windowHandle()->transientParent(), dialog.page->window());
+            QCOMPARE(chooser()->font().pointSize(), 20);
+            QFont other = font;
+            other.setPointSize(17);
+            chooser()->setFont(other, true);
+            accept ? chooser()->accept() : chooser()->reject();
+            QTRY_VERIFY(!chooser());
+            QTRY_COMPARE(used().pointSize(), accept ? 17 : 20);
+        }
+        if (const QString pictures = qEnvironmentVariable("CAKI_PICTURES"); !pictures.isEmpty()) {
+            QTest::qWait(300);
+            dialog.page->window()->grabWindow().save(pictures + "/font.png"_L1);
+        }
+        {
+            const Window other;
+            QVERIFY(!other.backend.usesSystemFont());
+            QCOMPARE(other.backend.codeFont(), backend.codeFont());
+        }
+        dialog.window->close();
+    }
+
+    void settingsAreReset()
+    {
+        Backend &backend = window->backend;
+        auto *controller = window->select(u"convert"_s);
+        controller->setOption(u"indent"_s, u"2"_s);
+        const Dialog dialog = openDialog(u"settingsAction"_s, u"settingsPage"_s);
+        QMetaObject::invokeMethod(find(dialog.page, u"actionTextSetting"_s), "click");
+        QMetaObject::invokeMethod(find(dialog.page, u"systemFontSetting"_s), "click");
+        backend.setLanguage(u"de"_s);
+        backend.setColorTheme(u"dracula"_s);
+        QFont font = backend.codeFont();
+        font.setPointSize(20);
+        backend.setCodeFont(font);
+        QVERIFY(!backend.showActionText() && !backend.usesSystemFont());
+
+        // Nothing happens without an answer.
+        auto *question = dialog.page->findChild<QObject *>(u"resetDialog"_s);
+        QMetaObject::invokeMethod(find(dialog.page, u"resetSettings"_s), "click");
+        QTRY_VERIFY(question->property("opened").toBool());
+        QCOMPARE(question->property("parent").value<QQuickItem *>()->window(), dialog.page->window());
+        if (const QString pictures = qEnvironmentVariable("CAKI_PICTURES"); !pictures.isEmpty()) {
+            QTest::qWait(300);
+            dialog.page->window()->grabWindow().save(pictures + "/reset.png"_L1);
+        }
+        QMetaObject::invokeMethod(question, "close");
+        QTRY_VERIFY(!question->property("visible").toBool());
+        QVERIFY(!backend.showActionText());
+
+        QMetaObject::invokeMethod(find(dialog.page, u"resetSettings"_s), "click");
+        QTRY_VERIFY(question->property("opened").toBool());
+        QMetaObject::invokeMethod(dialog.page->findChild<QObject *>(u"confirmReset"_s), "trigger");
+        QVERIFY(backend.showActionText() && backend.usesSystemFont());
+        QCOMPARE(backend.language(), QString());
+        QCOMPARE(backend.colorTheme(), u"system"_s);
+        QVERIFY(backend.codeFont().pointSize() != 20);
+        backend.setColorMode(u"dark"_s);
+        QCOMPARE(backend.colorTheme(), u"dark"_s); // and not Dracula
+        backend.resetSettings();
+        QTest::qWait(100);
+        QVERIFY(find(dialog.page, u"actionTextSetting"_s)->property("checked").toBool());
+        // Only what is no setting is left.
+        QCOMPARE(controller->optionValues()[u"indent"_s].toString(), u"2"_s);
+        QCOMPARE(QSettings().allKeys(), QStringList{u"tools/convert/indent"_s});
+        {
+            // A new window has the same as this one.
+            const Window other;
+            QVERIFY(other.backend.showActionText() && other.backend.usesSystemFont());
+            QCOMPARE(other.backend.colorTheme(), u"system"_s);
+        }
+        dialog.window->close();
     }
 
     void settings()

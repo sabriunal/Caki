@@ -4,7 +4,9 @@
 
 #include <KAboutData>
 
+#include <QFont>
 #include <QThreadPool>
+#include <QWindow>
 
 namespace caki {
 
@@ -30,6 +32,9 @@ class Backend : public QObject
     Q_PROPERTY(QString syntaxTheme READ syntaxTheme NOTIFY colorThemeChanged)
     /// Whether the buttons above the editor have text beside their icons
     Q_PROPERTY(bool showActionText READ showActionText WRITE setShowActionText NOTIFY showActionTextChanged)
+    /// Whether the text has the monospace font of the system, and not codeFont
+    Q_PROPERTY(bool usesSystemFont READ usesSystemFont WRITE setUsesSystemFont NOTIFY codeFontChanged)
+    Q_PROPERTY(QFont codeFont READ codeFont NOTIFY codeFontChanged)
     Q_PROPERTY(KAboutData aboutData READ aboutData CONSTANT)
 
 public:
@@ -53,10 +58,20 @@ public:
     QString syntaxTheme() const;
     bool showActionText() const { return m_showActionText; }
     void setShowActionText(bool show);
+    bool usesSystemFont() const { return m_usesSystemFont; }
+    void setUsesSystemFont(bool uses);
+    QFont codeFont() const;
+    void setCodeFont(const QFont &font);
     KAboutData aboutData() const { return KAboutData::applicationData(); }
 
     Q_INVOKABLE QString i18n(const QString &text) const;
     Q_INVOKABLE void restart();
+    /// All settings as they were at first. The options of the tools and their lists of files stay.
+    Q_INVOKABLE void resetSettings();
+    /// Opens the font dialog of KDE above `window`.
+    Q_INVOKABLE void chooseCodeFont(QWindow *window);
+    /// Such as "Hack Bold 11"
+    Q_INVOKABLE static QString fontName(const QFont &font);
     /// The keys as the user reads them; takes a text or a StandardKey.
     Q_INVOKABLE QString shortcutText(const QVariant &keys) const;
     /// The keys for the shortcut of an action; takes a StandardKey, of which Kirigami would only
@@ -75,6 +90,7 @@ Q_SIGNALS:
     void languageChanged();
     void colorThemeChanged();
     void showActionTextChanged();
+    void codeFontChanged();
 
 private:
     void rememberTheme();
@@ -90,6 +106,8 @@ private:
     QString m_lightTheme;
     QString m_darkTheme;
     bool m_showActionText;
+    bool m_usesSystemFont = m_settings.value("useSystemFont", true).toBool();
+    QString m_codeFont = m_settings.value("codeFont").toString(); // see QFont::toString(); empty until one is chosen
 };
 
 } // namespace caki

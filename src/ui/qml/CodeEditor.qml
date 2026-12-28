@@ -167,7 +167,7 @@ ColumnLayout {
                 objectName: editor.objectName + "Area"
                 Accessible.name: editor.title
                 background: null
-                font: Kirigami.Theme.fixedWidthFont
+                font: usesSystemFont ? Kirigami.Theme.fixedWidthFont : codeFont
                 placeholderText: editor.placeholderText
                 textFormat: TextEdit.PlainText
                 wrapMode: TextEdit.NoWrap

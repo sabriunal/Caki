@@ -18,7 +18,7 @@ libyaml = dependency('yaml-0.1')
 openssl = dependency('libcrypto', version: '>= 3.0')
 # KDE Frameworks only come with files for CMake.
 kde = []
-foreach name : ['ConfigCore', 'CoreAddons', 'ColorScheme']
+foreach name : ['ConfigCore', 'CoreAddons', 'ColorScheme', 'WidgetsAddons']
   package = name == 'ConfigCore' ? 'KF6Config' : 'KF6' + name
   kde += dependency(package, method: 'cmake', modules: ['KF6::' + name])
 endforeach
