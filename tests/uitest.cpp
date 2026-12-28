@@ -1020,16 +1020,33 @@ private Q_SLOTS:
             }
         };
         take(u"general.png"_s);
+        // The tabs are as wide as the settings, with and without a scroll bar.
+        const auto isBelowTabs = [&](const QString &name) {
+            const auto isAt = [](const QQuickItem *item, double left, double right) {
+                return std::abs(item->mapToScene({0, 0}).x() - left) < 3 && std::abs(item->mapToScene({item->width(), 0}).x() - right) < 3;
+            };
+            const double left = tabs->mapToScene({0, 0}).x();
+            const double right = left + tabs->width();
+            QQuickItem *last = nullptr;
+            QMetaObject::invokeMethod(tabs, "itemAt", Q_RETURN_ARG(QQuickItem *, last), Q_ARG(int, 2));
+            const QQuickItem *setting = find(dialog.page, name);
+            // The cards of the themes are in a grid with a margin.
+            const bool matches = name.startsWith("theme-"_L1) ? isAt(setting->parentItem()->parentItem(), left, right) || isAt(setting->parentItem(), left + 8, right - 8) : isAt(setting, left, right);
+            return last && isAt(last, right - tabs->width() / 3, right) && matches;
+        };
+        QTRY_VERIFY(isBelowTabs(u"languageSetting"_s));
         // The tabs stay above the settings when the window gets larger.
         const int width = dialog.page->window()->width();
         dialog.page->window()->setWidth(1800);
         QTRY_VERIFY(dialog.page->width() == 1800 && std::abs(tabs->mapToScene({tabs->width() / 2, 0}).x() - 900) < 2);
+        QTRY_VERIFY(isBelowTabs(u"languageSetting"_s));
         take(u"wide.png"_s);
         dialog.page->window()->setWidth(width);
         QTRY_COMPARE(dialog.page->width(), width);
         QVERIFY(find(dialog.page, u"languageSetting"_s)->isVisible() && !find(dialog.page, u"theme-dracula"_s)->isVisible());
         tabs->setProperty("currentIndex", 1);
         QTRY_VERIFY(!find(dialog.page, u"languageSetting"_s)->isVisible() && find(dialog.page, u"theme-dracula"_s)->isVisible());
+        QTRY_VERIFY(isBelowTabs(u"theme-dracula"_s));
         auto *flickable = dialog.page->property("flickable").value<QQuickItem *>();
         QTRY_COMPARE(flickable->property("contentY").toDouble(), flickable->property("originY").toDouble() - flickable->property("topMargin").toDouble());
 

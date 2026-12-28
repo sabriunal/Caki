@@ -12,6 +12,10 @@ FormCard.FormCardPage {
     objectName: "settingsPage"
     title: i18n("Settings")
 
+    // It takes room at the right; without the same at the left, the settings would not be below the
+    // tabs.
+    readonly property real scrollBarWidth: width - flickable.width
+
     // Without the color themes, there is nothing to choose between.
     header: Item {
         visible: tabs.count > 1
@@ -22,13 +26,14 @@ FormCard.FormCardPage {
 
             // Above the settings, which stay in the middle of a wide window
             anchors.horizontalCenter: parent.horizontalCenter
-            width: Math.min(implicitWidth, parent.width)
+            width: Math.min(Kirigami.Units.gridUnit * 30, parent.width)
 
             objectName: "settingsTabs"
             // From the top, when the other tab has its place
             onCurrentIndexChanged: Qt.callLater(() => page.flickable.contentY = page.flickable.originY - page.flickable.topMargin)
 
             QQC2.TabButton {
+                width: tabs.width / tabs.count
                 text: i18n("General")
             }
             // The first group is only in the menu; see ThemeAction.
@@ -36,6 +41,7 @@ FormCard.FormCardPage {
                 model: colorThemes.slice(1)
 
                 QQC2.TabButton {
+                    width: tabs.width / tabs.count
                     required property var modelData
 
                     text: modelData.title
@@ -46,10 +52,12 @@ FormCard.FormCardPage {
 
     ColumnLayout {
         Layout.fillWidth: true
+        Layout.leftMargin: page.scrollBarWidth
         spacing: 0
         visible: tabs.currentIndex === 0
 
         FormCard.FormCard {
+            maximumWidth: tabs.width
             Layout.topMargin: Kirigami.Units.largeSpacing
 
             FormCard.FormComboBoxDelegate {
@@ -91,10 +99,12 @@ FormCard.FormCardPage {
             required property var modelData
 
             Layout.fillWidth: true
+            Layout.leftMargin: page.scrollBarWidth
             spacing: 0
             visible: tabs.currentIndex === index + 1
 
             FormCard.FormCard {
+                maximumWidth: tabs.width
                 Layout.topMargin: Kirigami.Units.largeSpacing
 
                 GridLayout {
