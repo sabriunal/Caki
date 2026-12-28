@@ -85,7 +85,7 @@ ColumnLayout {
                 text: i18n("Add Files…")
                 displayHint: view.actionHint
                 icon.name: "document-open"
-                shortcut: StandardKey.Open
+                shortcut: standardKeys(StandardKey.Open)
                 enabled: view.visible
                 onTriggered: openDialog.open()
             },

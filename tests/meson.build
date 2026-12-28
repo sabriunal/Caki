@@ -28,6 +28,7 @@ if get_option('ui_tests')
   slow = ['largeInput', 'undoToLargeText', 'largePasteWithTheKeyboard']
   test('uitest-large', uitest, args: slow, env: ui_env, timeout: 120)
   test('uitest', uitest, env: ui_env + {'CAKI_SKIP': ','.join(slow)}, timeout: 120)
+  test('uitest-turkish', uitest, args: 'textsOfTheLibraries', env: ui_env + {'LANGUAGE': 'tr', 'LANG': 'tr_TR.UTF-8'}, timeout: 60)
 
   # tools/screenshots.sh runs it.
   executable('screenshots', 'screenshots.cpp', dependencies: [ui_dep, test_core, dependency('qt6', modules: ['DBus'])])

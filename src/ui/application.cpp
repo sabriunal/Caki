@@ -4,8 +4,35 @@
 
 #include <QApplication>
 #include <QIcon>
+#include <QLocale>
 #include <QLoggingCategory>
 #include <QQmlContext>
+#include <QStandardPaths>
+#include <QTranslator>
+
+using namespace Qt::StringLiterals;
+
+namespace {
+
+// KDE Frameworks load their translations when the interface loads the libraries. That is too late
+// for the first window, whose tooltips and menus would stay English.
+void loadLibraryTranslations()
+{
+    for (const QString &catalog : {u"libkirigami6_qt"_s, u"qqc2desktopstyle_qt"_s}) {
+        for (QString language : QLocale().uiLanguages()) {
+            language.replace(u'-', u'_');
+            const QString file = QStandardPaths::locate(QStandardPaths::GenericDataLocation, u"locale/%1/LC_MESSAGES/%2.qm"_s.arg(language, catalog));
+            auto translator = std::make_unique<QTranslator>();
+            if (!file.isEmpty() && translator->load(file)) {
+                translator->setParent(qApp);
+                QCoreApplication::installTranslator(translator.release());
+                break;
+            }
+        }
+    }
+}
+
+} // namespace
 
 void caki::setupStyle()
 {
@@ -27,6 +54,7 @@ void caki::setupStyle()
 void caki::setupApplication()
 {
     setupTranslations();
+    loadLibraryTranslations();
 
     KAboutData about(u"caki"_s, _("Caki"), QStringLiteral(VERSION), _("A pocket knife for developers."), KAboutLicense::GPL_V3, u"© 2026 Sabri Ünal"_s);
     about.setLicense(KAboutLicense::GPL_V3, KAboutLicense::OrLaterVersions);

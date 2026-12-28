@@ -19,7 +19,7 @@ ColumnLayout {
             text: i18n("Save…")
             displayHint: view.actionHint
             icon.name: "document-save-as"
-            shortcut: StandardKey.Save
+            shortcut: standardKeys(StandardKey.Save)
             enabled: view.visible && view.tool.ready
             onTriggered: {
                 saveDialog.selectedFile = view.tool.suggestedFile();
@@ -54,7 +54,7 @@ ColumnLayout {
             text: i18n("Open…")
             displayHint: view.actionHint
             icon.name: "document-open"
-            shortcut: StandardKey.Open
+            shortcut: standardKeys(StandardKey.Open)
             enabled: view.visible
             onTriggered: openDialog.open()
         },

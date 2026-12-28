@@ -22,6 +22,8 @@
 #include <QQuickTextDocument>
 #include <QQuickWindow>
 #include <QStandardPaths>
+#include <QLocale>
+#include <QRegularExpression>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -795,6 +797,33 @@ private Q_SLOTS:
         check(true);
         backend.setColorTheme(u"system"_s);
         QVERIFY(!qApp->dynamicPropertyNames().contains("KDE_COLOR_SCHEME_PATH"));
+    }
+
+    /// Runs in Turkish and alone, since the texts of the first window were English.
+    void textsOfTheLibraries()
+    {
+        if (QLocale().language() != QLocale::Turkish || QStandardPaths::locate(QStandardPaths::GenericDataLocation, u"locale/tr/LC_MESSAGES/libkirigami6_qt.qm"_s).isEmpty()) {
+            QSKIP("Needs the Turkish translations of KDE");
+        }
+        QTest::qWait(500);
+        QStringList texts;
+        QObjectList objects = window->root->findChildren<QObject *>();
+        QList<QQuickItem *> items{window->root->contentItem()};
+        for (qsizetype i = 0; i < items.size(); ++i) {
+            objects.append(items[i]);
+            items += items[i]->childItems();
+        }
+        for (const QObject *object : std::as_const(objects)) {
+            texts.append(object->property("text").toString().remove(u'&'));
+            texts.append(object->property("tooltip").toString());
+        }
+        QVERIFY(texts.contains(u"Daha fazla eylem"_s));
+        for (const QString &text : {u"More Actions"_s, u"Select All"_s, u"Copy"_s, u"Close"_s, u"Quit"_s}) {
+            QVERIFY2(!texts.contains(text), qPrintable(text));
+        }
+        // A standard key was only a number in the tooltips.
+        QVERIFY(texts.filter(QRegularExpression(u"kısayolu ile"_s)).filter(QRegularExpression(u" \\d+ "_s)).isEmpty());
+        QVERIFY(texts.filter(QRegularExpression(u"… \\(\\d+\\)$"_s)).isEmpty());
     }
 
     void menu()

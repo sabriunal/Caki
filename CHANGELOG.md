@@ -5,6 +5,8 @@ released yet are under "Unreleased".
 
 ## Unreleased
 
+- Some tooltips and menus were in English, whatever the language; and a tooltip had a number in
+  place of the keys
 - The menu has a list of all keyboard shortcuts (Ctrl+F1)
 - Settings and About are in a menu at the top right, which also changes between light and dark
 - The settings have tabs for the dark and the light themes, and Light and Dark bring back the

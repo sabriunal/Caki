@@ -107,7 +107,7 @@ ColumnLayout {
                 text: i18n("Save JSON…")
                 displayHint: view.actionHint
                 icon.name: "document-save-as"
-                shortcut: StandardKey.Save
+                shortcut: standardKeys(StandardKey.Save)
                 enabled: view.visible && view.tool.ready
                 onTriggered: {
                     saveDialog.selectedFile = view.tool.suggestedFile();

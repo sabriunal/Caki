@@ -39,6 +39,9 @@ Undo brings the text from before a tool back. Comments are lost when converting.
   cards with a preview, not from a drop-down list. The settings have tabs, as in Civi: General, dark
   and light themes. Light and Dark under General are the theme of this kind chosen last
   (`colorMode`); Breeze itself is the first one on each tab.
+- The translations of Kirigami are loaded before the interface (`loadLibraryTranslations()`), or the first
+  window has English tooltips and menus. Actions take `standardKeys(StandardKey.Open)` and not the
+  key itself, of which Kirigami shows the number.
 - Every shortcut is listed in `ShortcutsPage`; add new ones there. The menu shows none, so its entries
   have theirs in a `Shortcut` in `Main.qml` and not in the action.
 - Settings, Keyboard Shortcuts and About are in the menu at the right end of the toolbar, as in Civi, and not in the

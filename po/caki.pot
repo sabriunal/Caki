@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 23:47+0300\n"
+"POT-Creation-Date: 2026-12-28 23:58+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #: data/io.github.sabriunal.caki.desktop.in:3
-#: data/io.github.sabriunal.caki.metainfo.xml.in:8 src/ui/application.cpp:31
+#: data/io.github.sabriunal.caki.metainfo.xml.in:8 src/ui/application.cpp:57
 #: src/ui/qml/Main.qml:12 src/ui/qml/Main.qml:58
 msgid "Caki"
 msgstr ""
@@ -541,15 +541,15 @@ msgstr ""
 msgid "XML matches the schema"
 msgstr ""
 
-#: src/ui/application.cpp:31
+#: src/ui/application.cpp:57
 msgid "A pocket knife for developers."
 msgstr ""
 
-#: src/ui/application.cpp:37
+#: src/ui/application.cpp:63
 msgid "flatpak-json2yaml, the basis of the JSON → YAML conversion"
 msgstr ""
 
-#: src/ui/application.cpp:38
+#: src/ui/application.cpp:64
 msgid "js-beautify, which indents JavaScript and CSS"
 msgstr ""
 

@@ -167,6 +167,11 @@ QString Backend::i18n(const QString &text) const
     return _(text.toUtf8().constData());
 }
 
+QString Backend::standardKeys(int key) const
+{
+    return QKeySequence(QKeySequence::StandardKey(key)).toString(QKeySequence::PortableText);
+}
+
 QString Backend::shortcutText(const QVariant &keys) const
 {
     const bool isStandard = keys.typeId() != QMetaType::QString;
