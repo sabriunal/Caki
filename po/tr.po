@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 02:39+0300\n"
+"POT-Creation-Date: 2026-12-31 12:10+0300\n"
 "PO-Revision-Date: 2026-12-23 23:00+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Turkish\n"
@@ -13,29 +13,29 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: data/io.github.sabriunal.caki.desktop.in:3
-#: data/io.github.sabriunal.caki.metainfo.xml.in:8 src/ui/application.cpp:59
+#: data/io.github.sabriunal.Caki.desktop.in:3
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:8 src/ui/application.cpp:59
 #: src/ui/qml/Main.qml:12 src/ui/qml/Main.qml:58
 msgid "Caki"
 msgstr "Çakı"
 
-#: data/io.github.sabriunal.caki.desktop.in:4
+#: data/io.github.sabriunal.Caki.desktop.in:4
 msgid "Developer Toolbox"
 msgstr "Geliştirici Alet Çantası"
 
-#: data/io.github.sabriunal.caki.desktop.in:5
+#: data/io.github.sabriunal.Caki.desktop.in:5
 msgid "Format, validate and convert code, and compute checksums"
 msgstr "Kod biçimlendirme, doğrulama ve dönüştürme, hash değeri hesaplama"
 
-#: data/io.github.sabriunal.caki.desktop.in:10
+#: data/io.github.sabriunal.Caki.desktop.in:10
 msgid "json;yaml;xml;javascript;css;formatter;minify;beautify;prettify;validator;lint;xsd;converter;checksum;hash;sha256;md5;flatpak;manifest;"
 msgstr "json;yaml;xml;javascript;css;biçimlendir;küçült;güzelleştir;düzenle;doğrula;denetle;xsd;dönüştür;sağlama;hash;özet;sha256;md5;flatpak;manifesto;"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:9
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:9
 msgid "Handy tools for developers"
 msgstr "Geliştiriciler için kullanışlı araçlar"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:37
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:40
 msgid ""
 "Caki is a pocket knife for developers: one small application with many tools "
 "for everyday chores. Texts are changed right in the editor and never leave "
@@ -45,81 +45,81 @@ msgstr ""
 "küçük bir uygulama. Metinler düzenleyicide yerinde değişir ve "
 "bilgisayarından hiç çıkmaz."
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:42
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:45
 msgid ""
 "Convert between JSON and YAML, including Flatpak manifests with comments"
 msgstr ""
 "Yorum içeren Flatpak manifestoları dahil, JSON ile YAML arasında dönüştürme"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:43
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:46
 msgid ""
 "Format JSON and XML without altering numbers, key order or mixed content"
 msgstr ""
 "Sayıları, anahtar sırasını ve karışık içeriği bozmadan JSON ve XML "
 "biçimlendirme"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:44
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:47
 msgid "Validate JSON and XML, optionally against XSD, RELAX NG or DTD schemas"
 msgstr ""
 "JSON ve XML doğrulama; XML için isteğe bağlı XSD, RELAX NG veya DTD şemaları"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:45
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:48
 msgid "Beautify and minify JavaScript and CSS"
 msgstr "JavaScript ve CSS güzelleştirme ve küçültme"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:46
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:49
 msgid "Compute SHA-256 and other checksums of files and downloads"
 msgstr "Dosyaların ve indirmelerin SHA-256 ve diğer hash değerlerini hesaplama"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:47
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:50
 msgid "Sort the tags of AppStream metainfo files by importance"
 msgstr "AppStream metainfo dosyalarındaki etiketleri önem sırasına dizme"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:48
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:51
 msgid "Make the sources of a Flatpak manifest from the names of NuGet packages"
 msgstr ""
 "NuGet paketlerinin adlarından Flatpak manifestosu için kaynak listesi "
 "oluşturma"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:49
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:52
 msgid "Pick a color theme such as Dracula, Nord or Solarized"
 msgstr "Dracula, Nord veya Solarized gibi renk temaları"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:56
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:59
 msgid "A Flatpak manifest converted from JSON to YAML"
 msgstr "JSON’dan YAML’ye dönüştürülmüş bir Flatpak manifestosu"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:60
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:63
 msgid "The same in the dark theme"
 msgstr "Aynı dönüşüm, koyu temada"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:64
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:67
 msgid "Some of the color themes"
 msgstr "Renk temalarından bazıları"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:72
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:75
 msgid "A menu with quick access to light and dark, and settings with tabs."
 msgstr ""
 "Açık ve koyu görünüme hızlı erişim sağlayan bir menü ve sekmeli ayarlar."
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:78
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:81
 msgid "All color themes of Kate, and the tools for Flatpak in one category."
 msgstr ""
 "Kate’in bütün renk temaları geldi, Flatpak araçları tek kategoride toplandı."
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:84
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:87
 msgid ""
 "Three new tools, and files can be dropped into Caki from a file manager."
 msgstr ""
 "Üç yeni araç geldi; dosyalar artık dosya yöneticisinden Çakı’ya "
 "sürüklenebiliyor."
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:86
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:89
 msgid "File Checksums computes the hashes of files and downloads"
 msgstr ""
 "Dosya Hash Değerleri, dosyaların ve indirmelerin hash değerlerini hesaplar"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:87
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:90
 msgid ""
 "NuGet Sources makes the sources of a Flatpak manifest from the names of "
 "packages"
@@ -127,7 +127,7 @@ msgstr ""
 "NuGet Kaynakları, paket adlarından Flatpak manifestosu için kaynak listesi "
 "oluşturur"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:91
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:94
 msgid ""
 "Sort MetaInfo sorts AppStream files, updates old formats and finds missing "
 "tags"
@@ -135,7 +135,7 @@ msgstr ""
 "MetaInfo Sırala, AppStream dosyalarını sıralar, eski biçimleri günceller, "
 "eksik etiketleri bulur"
 
-#: data/io.github.sabriunal.caki.metainfo.xml.in:101
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:104
 msgid "The first version."
 msgstr "İlk sürüm."
 

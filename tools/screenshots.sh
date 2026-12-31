@@ -21,7 +21,7 @@ if [ -n "$APP_REPO" ]; then
     # An installation of its own; the runtime comes from that of the system.
     export FLATPAK_USER_DIR="$settings/flatpak"
     flatpak remote-add --user --no-gpg-verify release "$(realpath "$APP_REPO")"
-    flatpak install --user --noninteractive --no-deps release io.github.sabriunal.caki
+    flatpak install --user --noninteractive --no-deps release io.github.sabriunal.Caki
 fi
 # A bus that starts no services; portals would only crash here.
 cat > "$settings/bus.conf" <<EOF
@@ -43,7 +43,7 @@ for language in en tr; do
         --exit-with-session "flatpak run --filesystem=$(dirname "$program"):ro --filesystem=$folder \
         --talk-name=org.kde.KWin.ScreenShot2 --talk-name=org.kde.KWin --env=LANGUAGE=$language --env=NO_AT_BRIDGE=1 \
         --env=QT_QPA_PLATFORM=wayland --env=XDG_CONFIG_HOME=/tmp/config \
-        --command=$program io.github.sabriunal.caki $output"
+        --command=$program io.github.sabriunal.Caki $output"
 done
 if cmp -s "$folder/light.png" "$folder/tr/light.png"; then
     echo "$0: the translations were not found. Was BUILD made with --prefix=/app?" >&2

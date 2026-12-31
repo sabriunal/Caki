@@ -5,6 +5,9 @@ released yet are under "Unreleased".
 
 ## Unreleased
 
+- The application is now `io.github.sabriunal.Caki`, with a capital C. The one installed before,
+  `io.github.sabriunal.caki`, gets no more updates: install Caki again from its page. The
+  settings start anew
 - The choice between light and dark is only in the menu, and no longer in the settings too
 - Choose the font of the text and its size
 - Wrap long lines, choose the width of tabs, and hide the line numbers

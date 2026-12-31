@@ -101,7 +101,7 @@
     <h1><span lang="en">Caki</span><span lang="tr">Çakı</span></h1>
     <p class="lead" lang="en"><strong>A pocket knife for developers</strong> Formats, validates and converts JSON, YAML, XML, JavaScript and CSS, and computes checksums of files.</p><p class="lead" lang="tr"><strong>Geliştiriciler için bir cep çakısı</strong> JSON, YAML, XML, JavaScript ve CSS metinlerini biçimlendirir, doğrular ve dönüştürür, dosyaların hash değerini hesaplar.</p>
     <div class="actions">
-      <a class="button" href="io.github.sabriunal.caki.flatpakref"><span lang="en">Install</span><span lang="tr">Kur</span></a>
+      <a class="button" href="io.github.sabriunal.Caki.flatpakref"><span lang="en">Install</span><span lang="tr">Kur</span></a>
       <a class="button second" href="https://github.com/sabriunal/Caki"><span lang="en">Source code</span><span lang="tr">Kaynak kod</span></a>
     </div>
     <p class="facts"><span lang="en">Version</span><span lang="tr">Sürüm</span> <a href="https://github.com/sabriunal/Caki/releases/tag/@VERSION@">@VERSION@</a> · <span lang="en">Linux, as a Flatpak</span><span lang="tr">Linux için, Flatpak olarak</span> · <span lang="en">Free software</span><span lang="tr">Özgür yazılım</span></p>
@@ -136,11 +136,11 @@
     <div class="install">
       <div>
         <p lang="en">The Install button opens Caki in your software center. If that does not work, use the command. Your system needs <a href="https://flatpak.org/setup/">Flatpak</a>.</p><p lang="tr">Kur düğmesi Çakı’yı yazılım merkezinde açar. Açılmazsa komutu kullan. Sisteminde <a href="https://flatpak.org/setup/">Flatpak</a> kurulu olmalı.</p>
-        <p><a class="button" href="io.github.sabriunal.caki.flatpakref"><span lang="en">Install</span><span lang="tr">Kur</span></a></p>
+        <p><a class="button" href="io.github.sabriunal.Caki.flatpakref"><span lang="en">Install</span><span lang="tr">Kur</span></a></p>
       </div>
       <div>
         <span lang="en">Install with a command</span><span lang="tr">Komutla kur</span>
-        <div class="command"><code>flatpak install --user @URL@/io.github.sabriunal.caki.flatpakref</code><button type="button" hidden></button></div>
+        <div class="command"><code>flatpak install --user @URL@/io.github.sabriunal.Caki.flatpakref</code><button type="button" hidden></button></div>
         <span lang="en">Get new versions</span><span lang="tr">Yeni sürümleri al</span>
         <div class="command"><code>flatpak update</code><button type="button" hidden></button></div>
         <p lang="en">Caki comes from a signed repository, and the KDE runtime it needs from Flathub. A <a href="https://github.com/sabriunal/Caki/releases">single file</a> for offline installation is there too.</p><p lang="tr">Çakı imzalı bir depodan, gereken KDE çalışma ortamı Flathub’dan gelir. Elden kurulum için <a href="https://github.com/sabriunal/Caki/releases">tek dosyalık</a> sürümü de var.</p>

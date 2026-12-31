@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-    <id>io.github.sabriunal.caki</id>
+    <id>io.github.sabriunal.Caki</id>
 
     <metadata_license>CC0-1.0</metadata_license>
     <project_license>GPL-3.0-or-later</project_license>
@@ -15,7 +15,10 @@
     <url type="homepage">https://sabriunal.github.io/Caki/</url>
     <url type="bugtracker">https://github.com/sabriunal/Caki/issues</url>
     <url type="vcs-browser">https://github.com/sabriunal/Caki</url>
-    <launchable type="desktop-id">io.github.sabriunal.caki.desktop</launchable>
+    <launchable type="desktop-id">io.github.sabriunal.Caki.desktop</launchable>
+    <replaces>
+        <id>io.github.sabriunal.caki</id>
+    </replaces>
     <content_rating type="oars-1.1"/>
     <translation type="gettext">caki</translation>
 

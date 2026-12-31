@@ -1,6 +1,6 @@
 # Caki
 
-<img src="data/icons/hicolor/scalable/apps/io.github.sabriunal.caki.svg" width="128" align="right" alt="A red pocket knife with its tools unfolded">
+<img src="data/icons/hicolor/scalable/apps/io.github.sabriunal.Caki.svg" width="128" align="right" alt="A red pocket knife with its tools unfolded">
 
 A Kirigami toolbox for developers. The name comes from *Çakı*, Turkish for
 pocket knife, and in Turkish the application is called Çakı.

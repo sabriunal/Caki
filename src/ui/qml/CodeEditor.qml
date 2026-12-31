@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import io.github.sabriunal.caki
+import io.github.sabriunal.Caki
 import org.kde.kirigami as Kirigami
 import org.kde.syntaxhighlighting
 

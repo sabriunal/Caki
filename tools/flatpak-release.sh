@@ -24,7 +24,7 @@ if [ "$command" != build ] && { [ "$command" != site ] || [ -z "$key" ]; }; then
     exit 2
 fi
 
-APP=io.github.sabriunal.caki
+APP=io.github.sabriunal.Caki
 BRANCH=stable
 FLATHUB=https://dl.flathub.org/repo/flathub.flatpakrepo
 

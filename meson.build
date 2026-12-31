@@ -7,7 +7,7 @@ project(
   default_options: ['cpp_std=c++23', 'warning_level=2', 'buildtype=debugoptimized'],
 )
 
-app_id = 'io.github.sabriunal.caki'
+app_id = 'io.github.sabriunal.Caki'
 i18n = import('i18n')
 qt = import('qt6')
 

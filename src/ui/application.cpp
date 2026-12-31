@@ -75,7 +75,7 @@ void caki::setupApplication()
 
 std::unique_ptr<QQmlApplicationEngine> caki::createEngine(Backend &backend)
 {
-    qmlRegisterType<LineDecorations>("io.github.sabriunal.caki", 1, 0, "LineDecorations");
+    qmlRegisterType<LineDecorations>("io.github.sabriunal.Caki", 1, 0, "LineDecorations");
     auto engine = std::make_unique<QQmlApplicationEngine>();
     // The context object provides `tools`, `i18n()` and the rest to every QML file.
     engine->rootContext()->setContextObject(&backend);

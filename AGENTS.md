@@ -103,8 +103,8 @@ meson compile -C build
 The application is distributed as a Flatpak. To build and install that:
 
 ```sh
-flatpak-builder --user --install --force-clean --install-deps-from=flathub build-dir io.github.sabriunal.caki.yml
-flatpak run io.github.sabriunal.caki
+flatpak-builder --user --install --force-clean --install-deps-from=flathub build-dir io.github.sabriunal.Caki.yml
+flatpak run io.github.sabriunal.Caki
 ```
 
 Without the SDK, the development files of Qt 6 (Base, Declarative), KConfig,
@@ -290,7 +290,7 @@ The source is at <https://github.com/sabriunal/Caki>, the Flatpak repository and
 Users install it from there, and get updates with `flatpak update`:
 
 ```sh
-flatpak install --user https://sabriunal.github.io/Caki/io.github.sabriunal.caki.flatpakref
+flatpak install --user https://sabriunal.github.io/Caki/io.github.sabriunal.Caki.flatpakref
 ```
 
 A release on GitHub also has the application as a single file.

@@ -20,7 +20,7 @@ usage() { sed -n '/^# Usage/,/^set/s/^# \{0,1\}//p' "$0" >&2; exit 2; }
 fail() { echo "$0: $*" >&2; exit 1; }
 case $version in *[!0-9.]* | '') usage ;; esac
 cd "$(dirname "$0")/.."
-metainfo=data/io.github.sabriunal.caki.metainfo.xml.in
+metainfo=data/io.github.sabriunal.Caki.metainfo.xml.in
 
 # What the changelog has below the heading of the version
 notes() { awk -v heading="## $version " 'index($0, "## ") == 1 { inside = index($0, heading) == 1; next } inside' CHANGELOG.md; }
@@ -66,7 +66,7 @@ publish)
     {
         notes
         printf '\n## Installing\n\n```sh\nflatpak install --user %s\n```\n' \
-            https://sabriunal.github.io/Caki/io.github.sabriunal.caki.flatpakref
+            https://sabriunal.github.io/Caki/io.github.sabriunal.Caki.flatpakref
     } | gh release create "$version" --target "$(git rev-parse HEAD)" --title "Caki $version" --notes-file -
     ;;
 *) usage ;;

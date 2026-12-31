@@ -1,6 +1,6 @@
 # Files with translatable strings, sorted by name
-data/io.github.sabriunal.caki.desktop.in
-data/io.github.sabriunal.caki.metainfo.xml.in
+data/io.github.sabriunal.Caki.desktop.in
+data/io.github.sabriunal.Caki.metainfo.xml.in
 src/core/brackets.cpp
 src/core/categories.h
 src/core/checksum.cpp
