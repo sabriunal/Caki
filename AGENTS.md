@@ -303,8 +303,8 @@ A release on GitHub also has the application as a single file.
    `CHANGELOG.md`, builds, runs all tests and takes the screenshots, but not for a patch
    release without a new tool. `--screenshots` and `--no-screenshots` decide otherwise.
 3. Look at the changes and pictures, then run `tools/release.sh publish VERSION`. It commits,
-   pushes and publishes the release with the text from `CHANGELOG.md`. The tag is the version
-   alone, such as `0.1.0`.
+   signs the tag with the GPG key of the maintainer, pushes, and publishes the release with the
+   text from `CHANGELOG.md`. The tag is the version alone, such as `0.1.0`.
 
 `tools/screenshots.sh` uses a hidden KWin and writes three pictures to `data/screenshots/`:
 light, dark and a collage of other themes, and the same in Turkish in `tr/` for the web page.

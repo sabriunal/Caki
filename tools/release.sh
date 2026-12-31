@@ -7,7 +7,7 @@
 #   prepare  sets the version, builds, runs all tests and takes the screenshots.
 #            Without an option it takes them if the version ends with .0 or if
 #            CHANGELOG.md has a "New tool" in it.
-#   publish  commits, pushes and publishes the release on GitHub, whose workflow
+#   publish  commits, signs the tag with your GPG key, pushes and publishes the release on GitHub, whose workflow
 #            then builds the Flatpak repository and the web page
 #
 # Write the <release> in the metainfo and its translations before "prepare".
@@ -62,12 +62,13 @@ publish)
     grep -q "^  version: '$version',$" meson.build && [ -n "$(notes)" ] || fail "run \"prepare $version\" first"
     [ -z "$(git ls-files --others --exclude-standard)" ] || fail "there are files that git does not know"
     git diff --quiet HEAD || git commit -qam "${MESSAGE:-Caki $version}"
-    git push origin master
+    git tag -s "$version" -m "Caki $version" # asks for the passphrase of the key
+    git push --atomic origin master "$version"
     {
         notes
         printf '\n## Installing\n\n```sh\nflatpak install --user %s\n```\n' \
             https://sabriunal.github.io/Caki/io.github.sabriunal.Caki.flatpakref
-    } | gh release create "$version" --target "$(git rev-parse HEAD)" --title "Caki $version" --notes-file -
+    } | gh release create "$version" --verify-tag --title "Caki $version" --notes-file -
     ;;
 *) usage ;;
 esac
