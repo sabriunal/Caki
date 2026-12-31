@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 12:51+0300\n"
+"POT-Creation-Date: 2026-12-31 13:17+0300\n"
 "PO-Revision-Date: 2026-12-23 23:00+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Turkish\n"
@@ -101,13 +101,17 @@ msgstr "Renk temalarından bazıları"
 msgid ""
 "Settings for the editor: the font, the colors of the code, long lines and "
 "tabs."
-msgstr "Düzenleyici için ayarlar: yazı tipi, kodun renkleri, uzun satırlar ve sekmeler."
+msgstr ""
+"Düzenleyici için ayarlar: yazı tipi, kodun renkleri, uzun satırlar ve "
+"sekmeler."
 
 #: data/io.github.sabriunal.Caki.metainfo.xml.in:76
 msgid ""
 "The application has a new ID. Install Caki again from its homepage to get "
 "updates."
-msgstr "Uygulamanın kimliği değişti. Güncelleme almak için Çakı'yı ana sayfasından yeniden kur."
+msgstr ""
+"Uygulamanın kimliği değişti. Güncelleme almak için Çakı'yı ana sayfasından "
+"yeniden kur."
 
 #: data/io.github.sabriunal.Caki.metainfo.xml.in:82
 msgid "A menu with quick access to light and dark, and settings with tabs."
@@ -855,11 +859,11 @@ msgstr "Kodun Renkleri"
 msgid "Color the code after its language"
 msgstr "Kodu diline göre renklendir"
 
-#: src/ui/qml/SettingsPage.qml:251
+#: src/ui/qml/SettingsPage.qml:252
 msgid "Colors while the interface is dark"
 msgstr "Arayüz koyuyken renkler"
 
-#: src/ui/qml/SettingsPage.qml:251
+#: src/ui/qml/SettingsPage.qml:252
 msgid "Colors while the interface is light"
 msgstr "Arayüz açıkken renkler"
 

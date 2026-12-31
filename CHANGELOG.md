@@ -3,6 +3,11 @@
 What changed for the people who use Caki, newest version first. Changes that are not
 released yet are under "Unreleased".
 
+## Unreleased
+
+- Opening the settings no longer makes a maximized window small
+- The settings show the colors chosen for the code when the interface changes between light and dark
+
 ## 0.3.0 – 2026-12-31
 
 - The application is now `io.github.sabriunal.Caki`, with a capital C. The one installed before,

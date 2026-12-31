@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 12:51+0300\n"
+"POT-Creation-Date: 2026-12-31 13:17+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -820,11 +820,11 @@ msgstr ""
 msgid "Color the code after its language"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:251
+#: src/ui/qml/SettingsPage.qml:252
 msgid "Colors while the interface is dark"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:251
+#: src/ui/qml/SettingsPage.qml:252
 msgid "Colors while the interface is light"
 msgstr ""
 

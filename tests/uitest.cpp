@@ -992,6 +992,28 @@ private Q_SLOTS:
         QVERIFY(messages.filter(u"Error"_s).isEmpty());
     }
 
+    void settingsLeaveTheWindowMaximized()
+    {
+        window->root->showMaximized();
+        QTRY_COMPARE(window->root->visibility(), QWindow::Maximized);
+        const Dialog dialog = openDialog(u"settingsAction"_s, u"settingsPage"_s);
+        QVERIFY(dialog.page);
+        QTest::qWait(300); // for what the page does a moment later
+        QCOMPARE(window->root->visibility(), QWindow::Maximized);
+
+        // The colors that were chosen for the code are shown for the dark and the light themes.
+        Backend &backend = window->backend;
+        const QVariantList dark = backend.codeSchemes(true);
+        backend.setDarkCodeScheme(dark.at(3).toMap().value(u"value"_s).toString());
+        backend.colorThemes()->setCurrent(u"light"_s);
+        QTRY_COMPARE(find(dialog.page, u"schemeSetting"_s)->property("currentIndex").toInt(), 0);
+        backend.colorThemes()->setCurrent(u"dark"_s);
+        QTRY_COMPARE(find(dialog.page, u"schemeSetting"_s)->property("currentIndex").toInt(), 3);
+        QCOMPARE(window->root->visibility(), QWindow::Maximized);
+        dialog.window->close();
+        window->root->showNormal();
+    }
+
     void fontOfTheText()
     {
         Backend &backend = window->backend;

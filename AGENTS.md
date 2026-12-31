@@ -243,6 +243,8 @@ chosen with `Tool::view`.
   the same time, so an update would run with some QML of the version before.
 - The QML engine must be deleted before the `Backend` it is bound to; see `main()`.
 - `StartupWMClass` is `caki`, the class of the window on X11. Wayland uses the application id.
+- A function called without its object, such as `show()`, is that of the main window where QML does not find
+  another one, as in a `Timer`: that ended the maximized state of the window. Call it by the `id` of its object.
 - In a delegate `currentIndex` means that of the view, hence `contextIndex` in `Main.qml`.
 
 **Messages in the terminal that are harmless**

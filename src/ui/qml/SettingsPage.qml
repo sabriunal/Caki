@@ -245,8 +245,9 @@ FormCard.FormCardPage {
                         onToggled: highlightsCode = checked
                     }
                     FormCard.FormComboBoxDelegate {
-                        objectName: "schemeSetting"
+                        id: schemeSetting
 
+                        objectName: "schemeSetting"
                         visible: highlightsCode
                         text: editorOptions.dark ? i18n("Colors while the interface is dark") : i18n("Colors while the interface is light")
                         displayMode: FormCard.FormComboBoxDelegate.ComboBox
@@ -254,13 +255,13 @@ FormCard.FormCardPage {
                         valueRole: "value"
                         model: codeSchemes(editorOptions.dark)
                         onModelChanged: later.start()
-                            // Unlike Qt.callLater(), it is gone when the page is made anew.
-                            readonly property Timer later: Timer {
-                                interval: 0
-                                onTriggered: show()
-                            }
-                        Component.onCompleted: show()
-                        function show(): void {
+                        // Unlike Qt.callLater(), it is gone when the page is made anew.
+                        readonly property Timer later: Timer {
+                            interval: 0
+                            onTriggered: schemeSetting.showChosen()
+                        }
+                        Component.onCompleted: showChosen()
+                        function showChosen(): void {
                             currentIndex = Math.max(0, indexOfValue(editorOptions.dark ? darkCodeScheme : lightCodeScheme));
                         }
                         onActivated: {
