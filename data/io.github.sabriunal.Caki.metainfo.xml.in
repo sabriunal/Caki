@@ -69,6 +69,13 @@
     </screenshots>
 
     <releases>
+        <release version="0.3.0" date="2026-12-31">
+            <url type="details">https://github.com/sabriunal/Caki/releases/tag/0.3.0</url>
+            <description>
+                <p>Settings for the editor: the font, the colors of the code, long lines and tabs.</p>
+                <p>The application has a new ID. Install Caki again from its homepage to get updates.</p>
+            </description>
+        </release>
         <release version="0.2.2" date="2026-12-29">
             <url type="details">https://github.com/sabriunal/Caki/releases/tag/0.2.2</url>
             <description>

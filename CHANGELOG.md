@@ -3,7 +3,7 @@
 What changed for the people who use Caki, newest version first. Changes that are not
 released yet are under "Unreleased".
 
-## Unreleased
+## 0.3.0 – 2026-12-31
 
 - The application is now `io.github.sabriunal.Caki`, with a capital C. The one installed before,
   `io.github.sabriunal.caki`, gets no more updates: install Caki again from its page. The

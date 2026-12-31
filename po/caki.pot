@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 12:10+0300\n"
+"POT-Creation-Date: 2026-12-31 12:51+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -94,35 +94,47 @@ msgid "Some of the color themes"
 msgstr ""
 
 #: data/io.github.sabriunal.Caki.metainfo.xml.in:75
+msgid ""
+"Settings for the editor: the font, the colors of the code, long lines and "
+"tabs."
+msgstr ""
+
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:76
+msgid ""
+"The application has a new ID. Install Caki again from its homepage to get "
+"updates."
+msgstr ""
+
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:82
 msgid "A menu with quick access to light and dark, and settings with tabs."
 msgstr ""
 
-#: data/io.github.sabriunal.Caki.metainfo.xml.in:81
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:88
 msgid "All color themes of Kate, and the tools for Flatpak in one category."
 msgstr ""
 
-#: data/io.github.sabriunal.Caki.metainfo.xml.in:87
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:94
 msgid ""
 "Three new tools, and files can be dropped into Caki from a file manager."
 msgstr ""
 
-#: data/io.github.sabriunal.Caki.metainfo.xml.in:89
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:96
 msgid "File Checksums computes the hashes of files and downloads"
 msgstr ""
 
-#: data/io.github.sabriunal.Caki.metainfo.xml.in:90
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:97
 msgid ""
 "NuGet Sources makes the sources of a Flatpak manifest from the names of "
 "packages"
 msgstr ""
 
-#: data/io.github.sabriunal.Caki.metainfo.xml.in:94
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:101
 msgid ""
 "Sort MetaInfo sorts AppStream files, updates old formats and finds missing "
 "tags"
 msgstr ""
 
-#: data/io.github.sabriunal.Caki.metainfo.xml.in:104
+#: data/io.github.sabriunal.Caki.metainfo.xml.in:111
 msgid "The first version."
 msgstr ""
 
