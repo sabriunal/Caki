@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 02:26+0300\n"
+"POT-Creation-Date: 2026-12-29 02:39+0300\n"
 "PO-Revision-Date: 2026-12-23 23:00+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Turkish\n"
@@ -588,37 +588,21 @@ msgstr "flatpak-json2yaml, JSON → YAML dönüşümünün temeli"
 msgid "js-beautify, which indents JavaScript and CSS"
 msgstr "JavaScript ve CSS girintilerini yapan js-beautify"
 
-#: src/ui/backend.cpp:136 src/ui/language.cpp:44
-msgid "Follow System"
-msgstr "Sistemi İzle"
-
-#: src/ui/backend.cpp:137
-msgid "Light"
-msgstr "Açık"
-
-#: src/ui/backend.cpp:138
-msgid "Dark"
-msgstr "Koyu"
-
-#: src/ui/backend.cpp:140
-msgid "Dark Themes"
-msgstr "Koyu Temalar"
-
-#: src/ui/backend.cpp:141
-msgid "Light Themes"
-msgstr "Açık Temalar"
-
-#: src/ui/backend.cpp:233
+#: src/ui/backend.cpp:145
 msgid "Choose a Font"
 msgstr "Yazı Tipi Seç"
 
-#: src/ui/backend.cpp:253
+#: src/ui/backend.cpp:165
 msgid "As the color theme"
 msgstr "Renk temasıyla aynı"
 
 #: src/ui/checksumcontroller.cpp:47
 msgid "This is not a web address: {address}"
 msgstr "Bu bir web adresi değil: {address}"
+
+#: src/ui/language.cpp:44
+msgid "Follow System"
+msgstr "Sistemi İzle"
 
 #: src/ui/listcontroller.cpp:214
 msgid "There is no such package or version"
@@ -697,7 +681,7 @@ msgstr "Kaldır"
 msgid "Tools"
 msgstr "Araçlar"
 
-#: src/ui/qml/Main.qml:124 src/ui/qml/SettingsPage.qml:13
+#: src/ui/qml/Main.qml:124 src/ui/qml/SettingsPage.qml:14
 #: src/ui/qml/ShortcutsPage.qml:35
 msgid "Settings"
 msgstr "Ayarlar"
@@ -754,114 +738,116 @@ msgstr ""
 msgid "Choose…"
 msgstr "Seç…"
 
-#: src/ui/qml/SettingsPage.qml:35 src/ui/qml/ShortcutsPage.qml:31
+#: src/ui/qml/SettingsPage.qml:36 src/ui/qml/ShortcutsPage.qml:31
 msgid "General"
 msgstr "Genel"
 
-#: src/ui/qml/SettingsPage.qml:39
+#: src/ui/qml/SettingsPage.qml:40
 msgid "Editor"
 msgstr "Düzenleyici"
 
-#: src/ui/qml/SettingsPage.qml:67
+#: src/ui/qml/SettingsPage.qml:68
 msgid "Reset Settings"
 msgstr "Ayarları Sıfırla"
 
-#: src/ui/qml/SettingsPage.qml:68
+#: src/ui/qml/SettingsPage.qml:69
 msgid ""
 "Do you want to set all settings back to how they were at first, including "
 "the color theme and the language?"
 msgstr "Renk teması ve dil dahil tüm ayarlar ilk hâline döndürülsün mü?"
 
-#: src/ui/qml/SettingsPage.qml:68
+#: src/ui/qml/SettingsPage.qml:69
 msgid "The lists of files stay."
 msgstr "Dosya listeleri silinmez."
 
-#: src/ui/qml/SettingsPage.qml:72
+#: src/ui/qml/SettingsPage.qml:73
 msgid "Reset"
 msgstr "Sıfırla"
 
-#: src/ui/qml/SettingsPage.qml:85
+#: src/ui/qml/SettingsPage.qml:86
 msgid "Also reset the options of the tools"
 msgstr "Araçların seçeneklerini de sıfırla"
 
-#: src/ui/qml/SettingsPage.qml:109
+#: src/ui/qml/SettingsPage.qml:110
 msgid "Language"
 msgstr "Dil"
 
-#: src/ui/qml/SettingsPage.qml:120
+#: src/ui/qml/SettingsPage.qml:121
 msgid "Restart Now"
 msgstr "Şimdi Yeniden Başlat"
 
-#: src/ui/qml/SettingsPage.qml:121
+#: src/ui/qml/SettingsPage.qml:122
 msgid ""
 "The language changes when Caki starts again. Text that is not saved is lost."
 msgstr "Dil, Çakı yeniden başlayınca değişir. Kaydedilmemiş metinler kaybolur."
 
-#: src/ui/qml/SettingsPage.qml:128
+#: src/ui/qml/SettingsPage.qml:129
 msgid "First tool"
 msgstr "Başlangıç aracı"
 
-#: src/ui/qml/SettingsPage.qml:129
+#: src/ui/qml/SettingsPage.qml:130
 msgid "What is shown when Caki starts"
 msgstr "Çakı açıldığında gösterilecek araç"
 
-#: src/ui/qml/SettingsPage.qml:135
+#: src/ui/qml/SettingsPage.qml:136
 msgid "The last one used"
 msgstr "Son kullanılan"
 
-#: src/ui/qml/SettingsPage.qml:149
+#: src/ui/qml/SettingsPage.qml:150
 msgid "Show text beside the icons"
 msgstr "Simgelerin yanında metin göster"
 
-#: src/ui/qml/SettingsPage.qml:150
+#: src/ui/qml/SettingsPage.qml:151
 msgid "For the buttons of the toolbars"
 msgstr "Araç çubuklarındaki düğmeler için"
 
-#: src/ui/qml/SettingsPage.qml:162
+#: src/ui/qml/SettingsPage.qml:163
 msgid "Reset Settings…"
 msgstr "Ayarları Sıfırla…"
 
-#: src/ui/qml/SettingsPage.qml:187
+#: src/ui/qml/SettingsPage.qml:188
 msgid "Wrap long lines"
 msgstr "Uzun satırları kaydır"
 
-#: src/ui/qml/SettingsPage.qml:188
+#: src/ui/qml/SettingsPage.qml:189
 msgid "Only on the screen, and not in very large texts"
-msgstr "Metin değişmez, yalnızca ekranda alt satıra geçer; çok büyük metinlerde uygulanmaz"
+msgstr ""
+"Metin değişmez, yalnızca ekranda alt satıra geçer; çok büyük metinlerde "
+"uygulanmaz"
 
-#: src/ui/qml/SettingsPage.qml:195
+#: src/ui/qml/SettingsPage.qml:196
 msgid "Show line numbers"
 msgstr "Satır numaralarını göster"
 
-#: src/ui/qml/SettingsPage.qml:202
+#: src/ui/qml/SettingsPage.qml:203
 msgid "Width of tabs"
 msgstr "Sekme genişliği"
 
-#: src/ui/qml/SettingsPage.qml:212
+#: src/ui/qml/SettingsPage.qml:213
 msgid "Font"
 msgstr "Yazı Tipi"
 
-#: src/ui/qml/SettingsPage.qml:219
+#: src/ui/qml/SettingsPage.qml:220
 msgid "Use the monospace font of the system"
 msgstr "Sistemin eş aralıklı yazı tipini kullan"
 
-#: src/ui/qml/SettingsPage.qml:227
+#: src/ui/qml/SettingsPage.qml:228
 msgid "Font and size of the text"
 msgstr "Metnin yazı tipi ve boyutu"
 
-#: src/ui/qml/SettingsPage.qml:235
+#: src/ui/qml/SettingsPage.qml:236
 msgid "Colors of the Code"
 msgstr "Kodun Renkleri"
 
-#: src/ui/qml/SettingsPage.qml:242
+#: src/ui/qml/SettingsPage.qml:243
 msgid "Color the code after its language"
 msgstr "Kodu diline göre renklendir"
 
-#: src/ui/qml/SettingsPage.qml:250
+#: src/ui/qml/SettingsPage.qml:251
 msgid "Colors while the interface is dark"
 msgstr "Arayüz koyuyken renkler"
 
-#: src/ui/qml/SettingsPage.qml:250
+#: src/ui/qml/SettingsPage.qml:251
 msgid "Colors while the interface is light"
 msgstr "Arayüz açıkken renkler"
 
@@ -925,7 +911,7 @@ msgstr "Metin"
 msgid "Paste text or drop a file here…"
 msgstr "Metni buraya yapıştır ya da bir dosya bırak…"
 
-#: src/ui/qml/ToolPage.qml:22
+#: src/ui/qml/ToolPage.qml:23
 msgid "Menu"
 msgstr "Menü"
 
@@ -960,6 +946,18 @@ msgstr "Metin, XML bildirimindeki kodlamayla yazılamıyor. Bildirimi UTF-8 yap.
 #: src/ui/toolcontroller.cpp:122
 msgid "Could not save the file: {error}"
 msgstr "Dosya kaydedilemedi: {error}"
+
+#~ msgid "Light"
+#~ msgstr "Açık"
+
+#~ msgid "Dark"
+#~ msgstr "Koyu"
+
+#~ msgid "Dark Themes"
+#~ msgstr "Koyu Temalar"
+
+#~ msgid "Light Themes"
+#~ msgstr "Açık Temalar"
 
 #~ msgid "The options of the tools and their lists of files stay."
 #~ msgstr "Araçların seçenekleri ve dosya listeleri silinmez."

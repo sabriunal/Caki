@@ -41,6 +41,7 @@ jobs:
         with:
           ref: ${{ inputs.tag || github.event.release.tag_name }}
           persist-credentials: false
+          submodules: true
       - name: Compare the version with the tag
         run: |
           version=$(sed -n "s/^  version: '\(.*\)',$/\1/p" meson.build)

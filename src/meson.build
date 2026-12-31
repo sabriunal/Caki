@@ -53,7 +53,6 @@ ui = static_library(
   'ui/listcontroller.cpp',
   'ui/nugetcontroller.cpp',
   'ui/textcontroller.cpp',
-  'ui/theme.cpp',
   'ui/toolcontroller.cpp',
   qt.compile_moc(
     headers: [
@@ -69,8 +68,8 @@ ui = static_library(
     include_directories: source_dir,
   ),
   include_directories: source_dir,
-  dependencies: [qt_ui, kde],
+  dependencies: [qt_ui, kde, civit],
 )
-ui_dep = declare_dependency(link_with: ui, dependencies: [core_dep, qt_ui, kde])
+ui_dep = declare_dependency(link_with: ui, dependencies: [core_dep, qt_ui, kde, civit])
 
 executable('caki', 'main.cpp', dependencies: ui_dep, install: true)

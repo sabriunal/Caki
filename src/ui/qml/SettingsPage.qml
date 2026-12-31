@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.formcard as FormCard
+import io.github.sabriunal.civit
 
 FormCard.FormCardPage {
     id: page
@@ -38,9 +39,9 @@ FormCard.FormCardPage {
                 width: tabs.width / tabs.count
                 text: i18n("Editor")
             }
-            // The first group is only in the menu; see ThemeAction.
+            // The choice between system, light and dark is only in the menu; see ThemeAction.
             Repeater {
-                model: colorThemes.slice(1)
+                model: colorThemes.groups
 
                 QQC2.TabButton {
                     width: tabs.width / tabs.count
@@ -274,45 +275,17 @@ FormCard.FormCardPage {
             }
 
             Repeater {
-                model: colorThemes.slice(1)
+                model: colorThemes.groups
 
-                ColumnLayout {
-                    id: group
-
+                ThemeGrid {
                     required property int index
                     required property var modelData
 
-                    Layout.fillWidth: true
-                    spacing: 0
+                    maximumWidth: tabs.width
+                    Layout.topMargin: Kirigami.Units.largeSpacing
                     visible: tabs.currentIndex === index + 2
-
-                    FormCard.FormCard {
-                        maximumWidth: tabs.width
-                        Layout.topMargin: Kirigami.Units.largeSpacing
-
-                        GridLayout {
-                            Layout.fillWidth: true
-                            Layout.margins: Kirigami.Units.largeSpacing
-                            columns: Math.max(1, Math.floor(width / (Kirigami.Units.gridUnit * 8)))
-                            columnSpacing: Kirigami.Units.largeSpacing
-                            rowSpacing: Kirigami.Units.largeSpacing
-                            uniformCellWidths: true
-
-                            Repeater {
-                                model: group.modelData.themes
-
-                                ThemeCard {
-                                    required property var modelData
-
-                                    objectName: "theme-" + modelData.value
-                                    Layout.fillWidth: true
-                                    theme: modelData
-                                    checked: colorTheme === modelData.value
-                                    onClicked: colorTheme = modelData.value
-                                }
-                            }
-                        }
-                    }
+                    themes: colorThemes
+                    group: modelData
                 }
             }
         }

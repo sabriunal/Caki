@@ -19,7 +19,7 @@ ColumnLayout {
     readonly property bool dark: Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.backgroundColor) === Kirigami.ColorUtils.Dark
 
     readonly property string wantedLanguage: highlightsCode ? language : ""
-    readonly property string wantedTheme: (dark ? darkCodeScheme : lightCodeScheme) || syntaxTheme || (dark ? "Breeze Dark" : "Breeze Light")
+    readonly property string wantedTheme: (dark ? darkCodeScheme : lightCodeScheme) || colorThemes.syntaxTheme || (dark ? "Breeze Dark" : "Breeze Light")
 
     signal edited
     signal fileDropped(url url)

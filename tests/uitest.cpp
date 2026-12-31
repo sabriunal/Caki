@@ -8,7 +8,6 @@
 #include "ui/nugetcontroller.h"
 #include "ui/textcontroller.h"
 #include "ui/language.h"
-#include "ui/theme.h"
 
 #include <KFontChooserDialog>
 
@@ -754,12 +753,12 @@ private Q_SLOTS:
         // Changing the colors of long text must not take quadratic time.
         const QString pretty = controller->text();
         window->area()->setProperty("cursorPosition", 100);
-        window->backend.setColorTheme(u"dark"_s);
+        window->backend.colorThemes()->setCurrent(u"dark"_s);
         QTRY_COMPARE(window->editor()->property("theme").toString(), u"Breeze Dark"_s);
         QVERIFY(window->isHighlighted());
         QCOMPARE(controller->text(), pretty);
         QCOMPARE(window->area()->property("cursorPosition").toInt(), 100);
-        window->backend.setColorTheme(u"system"_s);
+        window->backend.colorThemes()->setCurrent(u"system"_s);
     }
 
     void largePasteWithTheKeyboard()
@@ -785,7 +784,7 @@ private Q_SLOTS:
     void colorTheme()
     {
         Backend &backend = window->backend;
-        QCOMPARE(backend.colorTheme(), u"system"_s);
+        QCOMPARE(backend.colorThemes()->current(), u"system"_s);
         window->select(u"json-format"_s);
         const auto check = [&](bool dark) {
             QTest::qWait(200);
@@ -793,15 +792,15 @@ private Q_SLOTS:
             QCOMPARE(window->area()->property("color").value<QColor>().lightness() > 128, dark);
             QCOMPARE(window->root->grabWindow().pixelColor(5, window->root->height() / 2).lightness() < 128, dark);
         };
-        backend.setColorTheme(u"dark"_s);
+        backend.colorThemes()->setCurrent(u"dark"_s);
         check(true);
-        QCOMPARE(Window().backend.colorTheme(), u"dark"_s);
-        backend.setColorTheme(u"light"_s);
+        QCOMPARE(Window().backend.colorThemes()->current(), u"dark"_s);
+        backend.colorThemes()->setCurrent(u"light"_s);
         check(false);
-        backend.setColorTheme(u"dark"_s);
+        backend.colorThemes()->setCurrent(u"dark"_s);
         window->select(u"convert"_s); // a page that is created after the switch
         check(true);
-        backend.setColorTheme(u"system"_s);
+        backend.colorThemes()->setCurrent(u"system"_s);
         QVERIFY(!qApp->dynamicPropertyNames().contains("KDE_COLOR_SCHEME_PATH"));
     }
 
@@ -904,14 +903,14 @@ private Q_SLOTS:
         QTest::qWait(300);
         for (const QString &mode : {u"dark"_s, u"light"_s, u"dark"_s}) {
             click(visible("quick-"_L1 + mode));
-            QTRY_COMPARE(backend.colorMode(), mode);
+            QTRY_COMPARE(backend.colorThemes()->mode(), mode);
             QTRY_VERIFY(visible("quick-"_L1 + mode) && visible("quick-"_L1 + mode)->property("checked").toBool());
         }
         if (const QString pictures = qEnvironmentVariable("CAKI_PICTURES"); !pictures.isEmpty()) {
             QTest::qWait(400);
             window->root->grabWindow().save(pictures + "/menu.png"_L1);
         }
-        backend.setColorTheme(u"system"_s);
+        backend.colorThemes()->setCurrent(u"system"_s);
         // The last entry is about Caki.
         const auto entry = [&]() -> QQuickItem * {
             for (QQuickItem *item : itemsOf(window->root->contentItem())) {
@@ -1140,7 +1139,7 @@ private Q_SLOTS:
         QMetaObject::invokeMethod(find(dialog.page, u"actionTextSetting"_s), "click");
         QMetaObject::invokeMethod(find(dialog.page, u"systemFontSetting"_s), "click");
         backend.setLanguage(u"de"_s);
-        backend.setColorTheme(u"dracula"_s);
+        backend.colorThemes()->setCurrent(u"dracula"_s);
         QFont font = backend.codeFont();
         font.setPointSize(20);
         backend.setCodeFont(font);
@@ -1164,10 +1163,10 @@ private Q_SLOTS:
         QMetaObject::invokeMethod(dialog.page->findChild<QObject *>(u"confirmReset"_s), "trigger");
         QVERIFY(backend.showActionText() && backend.usesSystemFont());
         QCOMPARE(backend.language(), QString());
-        QCOMPARE(backend.colorTheme(), u"system"_s);
+        QCOMPARE(backend.colorThemes()->current(), u"system"_s);
         QVERIFY(backend.codeFont().pointSize() != 20);
-        backend.setColorMode(u"dark"_s);
-        QCOMPARE(backend.colorTheme(), u"dark"_s); // and not Dracula
+        backend.colorThemes()->setMode(u"dark"_s);
+        QCOMPARE(backend.colorThemes()->current(), u"dark"_s); // and not Dracula
         backend.resetSettings(false);
         QTest::qWait(100);
         QVERIFY(find(dialog.page, u"actionTextSetting"_s)->property("checked").toBool());
@@ -1187,9 +1186,9 @@ private Q_SLOTS:
         QCOMPARE(QSettings().allKeys(), QStringList());
         {
             // A new window has the same as this one.
-            const Window other;
+            Window other;
             QVERIFY(other.backend.showActionText() && other.backend.usesSystemFont());
-            QCOMPARE(other.backend.colorTheme(), u"system"_s);
+            QCOMPARE(other.backend.colorThemes()->current(), u"system"_s);
         }
         dialog.window->close();
     }
@@ -1270,7 +1269,7 @@ private Q_SLOTS:
             }
             return names;
         };
-        QCOMPARE(cards(false).size(), qsizetype(2 + theme::themes().size()));
+        QCOMPARE(cards(false).size(), civit::Themes::ids().size());
         QCOMPARE(cards(true), QStringList());
         QMetaObject::invokeMethod(find(dialog.page, u"theme-dracula"_s), "click");
         QTRY_COMPARE(window->editor()->property("theme").toString(), u"Dracula"_s);
@@ -1278,38 +1277,38 @@ private Q_SLOTS:
         take(u"dark.png"_s);
         QVERIFY(window->editor()->property("dark").toBool() && window->isHighlighted());
         {
-            const Window other;
-            QCOMPARE(other.backend.colorTheme(), u"dracula"_s);
+            Window other;
+            QCOMPARE(other.backend.colorThemes()->current(), u"dracula"_s);
             QVERIFY(!other.backend.showActionText());
         }
         // Light and dark bring back what was chosen last.
-        backend.setColorMode(u"light"_s);
-        QCOMPARE(backend.colorTheme(), u"light"_s);
-        backend.setColorMode(u"dark"_s);
-        QCOMPARE(backend.colorTheme(), u"dracula"_s);
+        backend.colorThemes()->setMode(u"light"_s);
+        QCOMPARE(backend.colorThemes()->current(), u"light"_s);
+        backend.colorThemes()->setMode(u"dark"_s);
+        QCOMPARE(backend.colorThemes()->current(), u"dracula"_s);
         tabs->setProperty("currentIndex", 0);
         take(u"remembered.png"_s);
         QMetaObject::invokeMethod(find(dialog.page, u"theme-dark"_s), "click"); // Breeze again
         QCOMPARE(cards(true), QStringList{u"theme-dark"_s});
-        backend.setColorTheme(u"system"_s);
+        backend.colorThemes()->setCurrent(u"system"_s);
         dialog.window->close();
     }
 
     void lightAndDarkThemesAreRemembered()
     {
         Backend &backend = window->backend;
-        backend.setColorTheme(u"dracula"_s);
-        backend.setColorTheme(u"solarized-light"_s);
-        QCOMPARE(backend.colorMode(), u"light"_s);
-        backend.setColorMode(u"system"_s);
-        QCOMPARE(backend.colorTheme(), u"system"_s);
+        backend.colorThemes()->setCurrent(u"dracula"_s);
+        backend.colorThemes()->setCurrent(u"solarized-light"_s);
+        QCOMPARE(backend.colorThemes()->mode(), u"light"_s);
+        backend.colorThemes()->setMode(u"system"_s);
+        QCOMPARE(backend.colorThemes()->current(), u"system"_s);
         {
             Window other; // They are kept, too.
-            QCOMPARE(other.backend.colorMode(), u"system"_s);
-            other.backend.setColorMode(u"dark"_s);
-            QCOMPARE(other.backend.colorTheme(), u"dracula"_s);
-            other.backend.setColorMode(u"light"_s);
-            QCOMPARE(other.backend.colorTheme(), u"solarized-light"_s);
+            QCOMPARE(other.backend.colorThemes()->mode(), u"system"_s);
+            other.backend.colorThemes()->setMode(u"dark"_s);
+            QCOMPARE(other.backend.colorThemes()->current(), u"dracula"_s);
+            other.backend.colorThemes()->setMode(u"light"_s);
+            QCOMPARE(other.backend.colorThemes()->current(), u"solarized-light"_s);
         }
         QSettings settings;
         settings.setValue("darkTheme"_L1, u"solarized-light"_s); // not a dark one
@@ -1317,15 +1316,15 @@ private Q_SLOTS:
         settings.setValue("theme"_L1, u"nord"_s); // as from a version that did not remember
         {
             Window other;
-            QCOMPARE(other.backend.colorMode(), u"dark"_s);
-            other.backend.setColorMode(u"light"_s);
-            QCOMPARE(other.backend.colorTheme(), u"light"_s);
-            other.backend.setColorMode(u"dark"_s);
-            QCOMPARE(other.backend.colorTheme(), u"nord"_s);
+            QCOMPARE(other.backend.colorThemes()->mode(), u"dark"_s);
+            other.backend.colorThemes()->setMode(u"light"_s);
+            QCOMPARE(other.backend.colorThemes()->current(), u"light"_s);
+            other.backend.colorThemes()->setMode(u"dark"_s);
+            QCOMPARE(other.backend.colorThemes()->current(), u"nord"_s);
         }
-        backend.setColorTheme(u"light"_s);
-        backend.setColorTheme(u"dark"_s);
-        backend.setColorTheme(u"system"_s);
+        backend.colorThemes()->setCurrent(u"light"_s);
+        backend.colorThemes()->setCurrent(u"dark"_s);
+        backend.colorThemes()->setCurrent(u"system"_s);
     }
 
     void themesOfKate()
@@ -1339,43 +1338,13 @@ private Q_SLOTS:
             value = value.value<QJSValue>().toVariant();
         }
         QStringList names = value.toStringList();
-        QStringList ours{u"Breeze Dark"_s, u"Breeze Light"_s};
-        for (const theme::Theme &theme : theme::themes()) {
-            ours.append(theme.name);
+        QStringList ours;
+        for (const QString &id : civit::Themes::ids()) {
+            ours.append(civit::Themes::name(id));
         }
         names.sort();
         ours.sort();
         QCOMPARE(ours, names);
-    }
-
-    void themesAreReadable()
-    {
-        const auto luminance = [](const QColor &color) {
-            const auto part = [](double c) {
-                return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);
-            };
-            return 0.2126 * part(color.redF()) + 0.7152 * part(color.greenF()) + 0.0722 * part(color.blueF());
-        };
-        const auto contrast = [&](const QColor &a, const QColor &b) {
-            const auto [low, high] = std::minmax({luminance(a), luminance(b)});
-            return (high + 0.05) / (low + 0.05);
-        };
-        const std::pair<QPalette::ColorRole, QPalette::ColorRole> roles[] = {
-            {QPalette::WindowText, QPalette::Window},
-            {QPalette::Text, QPalette::Base},
-            {QPalette::ButtonText, QPalette::Button},
-            {QPalette::HighlightedText, QPalette::Highlight},
-            {QPalette::ToolTipText, QPalette::ToolTipBase},
-        };
-        for (const theme::Theme &theme : theme::themes()) {
-            window->backend.setColorTheme(theme.id);
-            const QPalette palette = QApplication::palette();
-            for (const auto &[text, background] : roles) {
-                QVERIFY2(contrast(palette.color(text), palette.color(background)) >= 3, qPrintable(theme.id));
-            }
-            QCOMPARE(palette.color(QPalette::Base).name(), theme.background);
-        }
-        window->backend.setColorTheme(u"system"_s);
     }
 };
 

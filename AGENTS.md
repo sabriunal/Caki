@@ -38,7 +38,7 @@ Undo brings the text from before a tool back. Comments are lost when converting.
   That and the color theme are in the settings. Themes are chosen from
   cards with a preview, not from a drop-down list. The settings have tabs, as in Civi: General, Editor, dark
   and light themes. Light and Dark are only in the menu, and are the theme of this kind chosen last
-  (`colorMode`); Breeze itself is the first one on each tab.
+  (`Themes::mode()`); Breeze itself is the first one on each tab.
 - The font is chosen in the dialog of KDE (`KFontChooserDialog`), not from a list.
 - A new option also goes into `Backend::resetSettings()`, with its key. The options of the tools and the lists of
   files are no settings; the former are only reset if the user ticks that.
@@ -72,10 +72,10 @@ top, together with the change itself. Leave out changes that only matter to the 
 | `src/ui/textcontroller.cpp` | `TextController`, for the tools with an editor: text, files, running |
 | `src/ui/listcontroller.cpp` | `ListController`, for the tools with a list: computing, progress, saving the list |
 | `src/ui/checksumcontroller.cpp`, `nugetcontroller.cpp` | The tools with a list |
-| `src/ui/theme.cpp` | Color themes; makes a KDE color scheme for each syntax theme such as Dracula |
+| `subprojects/civit/` | Color themes, with `ThemeAction` (the top of the menu) and `ThemeGrid` (the cards of the settings) |
 | `src/ui/decorations.cpp` | Line numbers and line marks of the editor |
 | `src/ui/application.cpp` | Style, icon theme and QML engine; shared by `main.cpp` and the tests |
-| `src/ui/qml/` | `Main` (window, sidebar), `ToolPage`, `TextView`, `ChecksumView`, `NugetView`, `FileList`, `OptionsBar`, `CodeEditor`, `SettingsPage`, `ShortcutsPage`, `ThemeCard`, `ThemeAction` (the top of the menu) |
+| `src/ui/qml/` | `Main` (window, sidebar), `ToolPage`, `TextView`, `ChecksumView`, `NugetView`, `FileList`, `OptionsBar`, `CodeEditor`, `SettingsPage`, `ShortcutsPage` |
 | `src/caki.qrc` | QML and js-beautify, which are compiled into the program |
 | `data/` | Desktop file, metainfo and icons |
 | `po/` | Translations, including those of the desktop file and metainfo |
@@ -86,6 +86,10 @@ top, together with the change itself. Leave out changes that only matter to the 
 The version is only in `meson.build`.
 
 ## Building
+
+The color themes are in the submodule `subprojects/civit`, which Civi, Caki and Sancar share. A clone
+needs `git submodule update --init`. Change a theme, the round buttons or the cards there: its README tells how to
+work on it and to take a change over. Push Civit before the application, or GitHub does not find the commit.
 
 The SDK of the Flatpak has everything that is needed except libyaml, which Meson downloads
 (`subprojects/libyaml.wrap`):

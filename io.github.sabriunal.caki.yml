@@ -36,4 +36,4 @@ modules:
           - build-dir
           - repo
           - _release
-          - subprojects
+          - subprojects/libyaml

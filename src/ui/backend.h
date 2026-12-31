@@ -2,6 +2,8 @@
 
 #include "toolcontroller.h"
 
+#include <civit/themes.h>
+
 #include <KAboutData>
 
 #include <QFont>
@@ -23,15 +25,8 @@ class Backend : public QObject
     Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY languageChanged)
     /// Whether another language is only used after a restart
     Q_PROPERTY(bool languageNeedsRestart READ languageNeedsRestart NOTIFY languageChanged)
-    /// Groups of choices, empty if Breeze is not installed: first those for colorMode, whose
-    /// previews are in modePreviews, then the dark and the light ones for colorTheme.
-    Q_PROPERTY(QVariantList colorThemes READ colorThemes CONSTANT)
-    /// "system", "light" or "dark". The last two bring back the theme of this kind chosen last.
-    Q_PROPERTY(QString colorMode READ colorMode WRITE setColorMode NOTIFY colorThemeChanged)
-    /// What to draw for each mode: two previews for the one that follows the system
-    Q_PROPERTY(QVariantMap modePreviews READ modePreviews NOTIFY colorThemeChanged)
-    Q_PROPERTY(QString colorTheme READ colorTheme WRITE setColorTheme NOTIFY colorThemeChanged)
-    Q_PROPERTY(QString syntaxTheme READ syntaxTheme NOTIFY colorThemeChanged)
+    /// Of the module Civit, which has the themes and what shows them
+    Q_PROPERTY(civit::Themes *colorThemes READ colorThemes CONSTANT)
     /// Whether the buttons above the editor have text beside their icons
     Q_PROPERTY(bool showActionText READ showActionText WRITE setShowActionText NOTIFY showActionTextChanged)
     /// Whether the text has the monospace font of the system, and not codeFont
@@ -61,13 +56,7 @@ public:
     QString language() const { return m_language; }
     void setLanguage(const QString &code);
     bool languageNeedsRestart() const;
-    QVariantList colorThemes() const;
-    QString colorMode() const;
-    void setColorMode(const QString &mode);
-    QVariantMap modePreviews() const;
-    QString colorTheme() const { return m_theme; }
-    void setColorTheme(const QString &id);
-    QString syntaxTheme() const;
+    civit::Themes *colorThemes() { return &m_colorThemes; }
     bool showActionText() const { return m_showActionText; }
     void setShowActionText(bool show);
     bool usesSystemFont() const { return m_usesSystemFont; }
@@ -117,7 +106,6 @@ public:
 Q_SIGNALS:
     void currentIndexChanged();
     void languageChanged();
-    void colorThemeChanged();
     void showActionTextChanged();
     void codeFontChanged();
     void editorOptionsChanged();
@@ -133,7 +121,6 @@ private:
             Q_EMIT(this->*changed)();
         }
     }
-    void rememberTheme();
 
     const ToolList m_tools;
     QSettings m_settings;
@@ -141,10 +128,7 @@ private:
     QList<ToolController *> m_controllers;
     int m_index = 0;
     QString m_language = m_settings.value("language").toString();
-    QString m_theme;
-    // Chosen last, for colorMode
-    QString m_lightTheme;
-    QString m_darkTheme;
+    civit::Themes m_colorThemes;
     bool m_showActionText;
     bool m_wrapsLines = m_settings.value("wrapLines", false).toBool();
     int m_tabWidth = std::clamp(m_settings.value("tabWidth", 4).toInt(), 1, 16);

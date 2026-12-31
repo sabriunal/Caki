@@ -23,6 +23,9 @@ foreach name : ['ConfigCore', 'CoreAddons', 'ColorScheme', 'WidgetsAddons']
   kde += dependency(package, method: 'cmake', modules: ['KF6::' + name])
 endforeach
 
+# The color themes, a submodule of git
+civit = subproject('civit').get_variable('civit_dep')
+
 install_data(
   'LICENSE',
   'LICENSES/MIT-flatpak-json2yaml.txt',

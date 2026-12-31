@@ -135,7 +135,7 @@ int main(int argc, char **argv)
             auto *controller = qobject_cast<TextController *>(backend.controllers()[i]);
             if (controller && controller->toolId() == example.tool) {
                 backend.setCurrentIndex(i);
-                backend.setColorTheme(example.theme);
+                backend.colorThemes()->setCurrent(example.theme);
                 controller->replaceText(example.text);
                 controller->apply();
             }

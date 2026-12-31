@@ -5,3 +5,4 @@ repo/
 _release/
 /subprojects/*
 !/subprojects/*.wrap
+!/subprojects/civit

@@ -1,0 +1,3 @@
+[submodule "subprojects/civit"]
+	path = subprojects/civit
+	url = https://github.com/sabriunal/Civit.git

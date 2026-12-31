@@ -4,7 +4,6 @@
 #include "language.h"
 #include "nugetcontroller.h"
 #include "textcontroller.h"
-#include "theme.h"
 
 #include <KFontChooserDialog>
 #include <KUrlMimeData>
@@ -21,7 +20,6 @@ namespace caki {
 
 Backend::Backend(ToolList tools)
     : m_tools(std::move(tools))
-    , m_theme(m_settings.value("theme"_L1).toString())
     , m_showActionText(m_settings.value("showActionText"_L1, true).toBool())
 {
     m_pool.setMaxThreadCount(1);
@@ -45,18 +43,10 @@ Backend::Backend(ToolList tools)
             break;
         }
     }
-    const auto lastTheme = [this](const QString &mode) {
-        const QString id = m_settings.value(mode + "Theme"_L1).toString();
-        return theme::exists(id) && theme::isDark(id) == (mode == "dark"_L1) ? id : mode;
-    };
-    m_lightTheme = lastTheme(u"light"_s);
-    m_darkTheme = lastTheme(u"dark"_s);
-    if (theme::exists(m_theme)) {
-        rememberTheme(); // It may be from a version that did not do so.
-        theme::apply(qApp, m_theme);
-    } else {
-        m_theme = u"system"_s;
-    }
+    connect(&m_colorThemes, &civit::Themes::changed, this, [this] {
+        m_colorThemes.save(m_settings);
+    });
+    m_colorThemes.load(m_settings);
 }
 
 Backend::~Backend()
@@ -107,84 +97,6 @@ void Backend::restart()
 {
     m_settings.sync();
     language::restart();
-}
-
-QVariantList Backend::colorThemes() const
-{
-    if (!theme::isAvailable()) {
-        return {};
-    }
-    const auto choice = [](const QString &id, const QString &name) {
-        return QVariantMap{{u"value"_s, id}, {u"text"_s, name}, {u"previews"_s, QVariantList{theme::preview(id)}}};
-    };
-    const auto mode = [](const QString &value, const QString &text) {
-        return QVariantMap{{u"value"_s, value}, {u"text"_s, text}};
-    };
-    const auto group = [](const QString &title, const QVariantList &themes) {
-        return QVariantMap{{u"title"_s, title}, {u"themes"_s, themes}};
-    };
-
-    QVariantList dark{choice(u"dark"_s, u"Breeze Dark"_s)};
-    QVariantList light{choice(u"light"_s, u"Breeze Light"_s)};
-    for (const theme::Theme &theme : theme::themes()) {
-        const QString name = theme.name.first(1).toUpper() + theme.name.sliced(1);
-        (theme::isDark(theme.id) ? dark : light).append(choice(theme.id, name));
-    }
-    return {
-        group({}, // only in the menu
-              {
-                  mode(u"system"_s, _("Follow System")),
-                  mode(u"light"_s, _("Light")),
-                  mode(u"dark"_s, _("Dark")),
-              }),
-        group(_("Dark Themes"), dark),
-        group(_("Light Themes"), light),
-    };
-}
-
-QString Backend::colorMode() const
-{
-    return !theme::exists(m_theme) ? u"system"_s : theme::isDark(m_theme) ? u"dark"_s : u"light"_s;
-}
-
-void Backend::setColorMode(const QString &mode)
-{
-    setColorTheme(mode == "light"_L1 ? m_lightTheme : mode == "dark"_L1 ? m_darkTheme : u"system"_s);
-}
-
-QVariantMap Backend::modePreviews() const
-{
-    // The colors of the desktop are not known here.
-    return {
-        {u"system"_s, QVariantList{theme::preview(u"light"_s), theme::preview(u"dark"_s)}},
-        {u"light"_s, QVariantList{theme::preview(m_lightTheme)}},
-        {u"dark"_s, QVariantList{theme::preview(m_darkTheme)}},
-    };
-}
-
-void Backend::rememberTheme()
-{
-    if (theme::exists(m_theme)) {
-        const bool dark = theme::isDark(m_theme);
-        (dark ? m_darkTheme : m_lightTheme) = m_theme;
-        m_settings.setValue(dark ? "darkTheme"_L1 : "lightTheme"_L1, m_theme);
-    }
-}
-
-void Backend::setColorTheme(const QString &id)
-{
-    if (id != m_theme) {
-        m_theme = id;
-        m_settings.setValue("theme"_L1, id);
-        rememberTheme();
-        theme::apply(qApp, id);
-        Q_EMIT colorThemeChanged();
-    }
-}
-
-QString Backend::syntaxTheme() const
-{
-    return theme::syntaxTheme(m_theme);
 }
 
 void Backend::setShowActionText(bool show)
@@ -251,11 +163,10 @@ QString Backend::fontName(const QFont &font)
 QVariantList Backend::codeSchemes(bool dark) const
 {
     QVariantList list{QVariantMap{{u"value"_s, QString()}, {u"text"_s, _("As the color theme")}}};
-    const QString breeze = dark ? u"Breeze Dark"_s : u"Breeze Light"_s;
-    list.append(QVariantMap{{u"value"_s, breeze}, {u"text"_s, breeze}});
-    for (const theme::Theme &theme : theme::themes()) {
-        if (theme::isDark(theme.id) == dark) {
-            list.append(QVariantMap{{u"value"_s, theme.name}, {u"text"_s, theme.name.first(1).toUpper() + theme.name.sliced(1)}});
+    for (const QString &id : civit::Themes::ids()) {
+        if (civit::Themes::isDark(id) == dark) {
+            const QString name = civit::Themes::name(id);
+            list.append(QVariantMap{{u"value"_s, name}, {u"text"_s, name.first(1).toUpper() + name.sliced(1)}});
         }
     }
     return list;
@@ -264,10 +175,7 @@ QVariantList Backend::codeSchemes(bool dark) const
 void Backend::resetSettings(bool withTools)
 {
     setLanguage({});
-    setColorTheme(u"system"_s);
-    m_lightTheme = u"light"_s;
-    m_darkTheme = u"dark"_s;
-    Q_EMIT colorThemeChanged(); // The last light and dark ones may have changed alone.
+    m_colorThemes.setChoice({});
     setShowActionText(true);
     setUsesSystemFont(true);
     m_codeFont.clear();
@@ -285,9 +193,12 @@ void Backend::resetSettings(bool withTools)
         }
     }
     // What was not chosen may be different in a later version.
-    for (const char *key : {"language", "theme", "lightTheme", "darkTheme", "showActionText", "useSystemFont", "codeFont",
+    for (const char *key : {"language", "showActionText", "useSystemFont", "codeFont",
                             "wrapLines", "tabWidth", "showLineNumbers", "highlightCode", "lightCodeScheme", "darkCodeScheme", "startTool"}) {
         m_settings.remove(QLatin1StringView(key));
+    }
+    for (const QString &key : civit::Themes::settingsKeys()) {
+        m_settings.remove(key);
     }
 }
 

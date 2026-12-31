@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: caki\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 02:26+0300\n"
+"POT-Creation-Date: 2026-12-29 02:39+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -557,36 +557,20 @@ msgstr ""
 msgid "js-beautify, which indents JavaScript and CSS"
 msgstr ""
 
-#: src/ui/backend.cpp:136 src/ui/language.cpp:44
-msgid "Follow System"
-msgstr ""
-
-#: src/ui/backend.cpp:137
-msgid "Light"
-msgstr ""
-
-#: src/ui/backend.cpp:138
-msgid "Dark"
-msgstr ""
-
-#: src/ui/backend.cpp:140
-msgid "Dark Themes"
-msgstr ""
-
-#: src/ui/backend.cpp:141
-msgid "Light Themes"
-msgstr ""
-
-#: src/ui/backend.cpp:233
+#: src/ui/backend.cpp:145
 msgid "Choose a Font"
 msgstr ""
 
-#: src/ui/backend.cpp:253
+#: src/ui/backend.cpp:165
 msgid "As the color theme"
 msgstr ""
 
 #: src/ui/checksumcontroller.cpp:47
 msgid "This is not a web address: {address}"
+msgstr ""
+
+#: src/ui/language.cpp:44
+msgid "Follow System"
 msgstr ""
 
 #: src/ui/listcontroller.cpp:214
@@ -666,7 +650,7 @@ msgstr ""
 msgid "Tools"
 msgstr ""
 
-#: src/ui/qml/Main.qml:124 src/ui/qml/SettingsPage.qml:13
+#: src/ui/qml/Main.qml:124 src/ui/qml/SettingsPage.qml:14
 #: src/ui/qml/ShortcutsPage.qml:35
 msgid "Settings"
 msgstr ""
@@ -721,114 +705,114 @@ msgstr ""
 msgid "Choose…"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:35 src/ui/qml/ShortcutsPage.qml:31
+#: src/ui/qml/SettingsPage.qml:36 src/ui/qml/ShortcutsPage.qml:31
 msgid "General"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:39
+#: src/ui/qml/SettingsPage.qml:40
 msgid "Editor"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:67
+#: src/ui/qml/SettingsPage.qml:68
 msgid "Reset Settings"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:68
+#: src/ui/qml/SettingsPage.qml:69
 msgid ""
 "Do you want to set all settings back to how they were at first, including "
 "the color theme and the language?"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:68
+#: src/ui/qml/SettingsPage.qml:69
 msgid "The lists of files stay."
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:72
+#: src/ui/qml/SettingsPage.qml:73
 msgid "Reset"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:85
+#: src/ui/qml/SettingsPage.qml:86
 msgid "Also reset the options of the tools"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:109
+#: src/ui/qml/SettingsPage.qml:110
 msgid "Language"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:120
+#: src/ui/qml/SettingsPage.qml:121
 msgid "Restart Now"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:121
+#: src/ui/qml/SettingsPage.qml:122
 msgid ""
 "The language changes when Caki starts again. Text that is not saved is lost."
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:128
+#: src/ui/qml/SettingsPage.qml:129
 msgid "First tool"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:129
+#: src/ui/qml/SettingsPage.qml:130
 msgid "What is shown when Caki starts"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:135
+#: src/ui/qml/SettingsPage.qml:136
 msgid "The last one used"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:149
+#: src/ui/qml/SettingsPage.qml:150
 msgid "Show text beside the icons"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:150
+#: src/ui/qml/SettingsPage.qml:151
 msgid "For the buttons of the toolbars"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:162
+#: src/ui/qml/SettingsPage.qml:163
 msgid "Reset Settings…"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:187
+#: src/ui/qml/SettingsPage.qml:188
 msgid "Wrap long lines"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:188
+#: src/ui/qml/SettingsPage.qml:189
 msgid "Only on the screen, and not in very large texts"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:195
+#: src/ui/qml/SettingsPage.qml:196
 msgid "Show line numbers"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:202
+#: src/ui/qml/SettingsPage.qml:203
 msgid "Width of tabs"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:212
+#: src/ui/qml/SettingsPage.qml:213
 msgid "Font"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:219
+#: src/ui/qml/SettingsPage.qml:220
 msgid "Use the monospace font of the system"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:227
+#: src/ui/qml/SettingsPage.qml:228
 msgid "Font and size of the text"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:235
+#: src/ui/qml/SettingsPage.qml:236
 msgid "Colors of the Code"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:242
+#: src/ui/qml/SettingsPage.qml:243
 msgid "Color the code after its language"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:250
+#: src/ui/qml/SettingsPage.qml:251
 msgid "Colors while the interface is dark"
 msgstr ""
 
-#: src/ui/qml/SettingsPage.qml:250
+#: src/ui/qml/SettingsPage.qml:251
 msgid "Colors while the interface is light"
 msgstr ""
 
@@ -892,7 +876,7 @@ msgstr ""
 msgid "Paste text or drop a file here…"
 msgstr ""
 
-#: src/ui/qml/ToolPage.qml:22
+#: src/ui/qml/ToolPage.qml:23
 msgid "Menu"
 msgstr ""
 
